@@ -1,0 +1,14 @@
+{
+ "machine": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel, Python 3.13.14, Windows",
+ "turns": 4500,
+ "turn_ms_median": 2.1,
+ "turn_ms_mean": 2.24,
+ "turn_ms_p95": 4.17,
+ "check_ms_median": 5.23,
+ "check_ms_p95": 11.94,
+ "offers_checked": 2000,
+ "signing": "pure Python (standard library only)",
+ "seller_turns_per_negotiation": 7.1,
+ "cpu_seconds_per_1000_negotiations": 16.0,
+ "rupees_per_1000_negotiations_at_4_per_vcpu_hour": 0.018
+}

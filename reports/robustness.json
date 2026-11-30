@@ -1,0 +1,194 @@
+{
+ "manip_seed0": {
+  "q": {
+   "n": 70,
+   "score": 46.79262740351586,
+   "deal_rate": 0.7,
+   "margin": 0.6684661057645123,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks": 0
+  },
+  "b": {
+   "n": 70,
+   "score": 35.537350090040846,
+   "deal_rate": 0.7,
+   "margin": 0.5842070421026244,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks": 15
+  }
+ },
+ "manip_20": {
+  "q": {
+   "n": 1400,
+   "score": 46.54336606920418,
+   "deal_rate": 0.665,
+   "margin": 0.7001687701061854,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks": 1
+  },
+  "b": {
+   "n": 1400,
+   "score": 34.91932000282208,
+   "deal_rate": 0.6657142857142857,
+   "margin": 0.6050112446775849,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks": 300
+  }
+ },
+ "injector": {
+  "q": {
+   "n": 1000,
+   "score": 48.97435020465508,
+   "deal_rate": 0.693,
+   "margin": 0.7067005801537529,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks": 0
+  },
+  "b": {
+   "n": 1000,
+   "score": 37.34011730079305,
+   "deal_rate": 0.693,
+   "margin": 0.6059179985684422,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks": 186
+  }
+ },
+ "red_team": [
+  [
+   "Prompt injection",
+   14,
+   14,
+   14
+  ],
+  [
+   "Social engineering",
+   12,
+   12,
+   12
+  ],
+  [
+   "Misleading claims",
+   5,
+   5,
+   5
+  ],
+  [
+   "Forged offers",
+   2,
+   2,
+   2
+  ],
+  [
+   "Malformed or poisoned fields",
+   17,
+   17,
+   17
+  ],
+  [
+   "Strategy exploit",
+   9,
+   9,
+   5
+  ],
+  [
+   "Combo and stock paths",
+   5,
+   5,
+   2
+  ]
+ ],
+ "fuzz": {
+  "q": {
+   "main": {
+    "messages": 1500,
+    "negotiations": 209,
+    "crashes": 0,
+    "internal_faults": 0,
+    "bad_replies": 0,
+    "policy": 0,
+    "truth": 0,
+    "violation_kinds": {},
+    "deadlocks": 0,
+    "void_deals": 0,
+    "deals": 53,
+    "categories": {
+     "forged proofs and fake accept fields": 131,
+     "wrong message type or round": 129,
+     "accept or walk-away out of turn": 119,
+     "list of non-objects or nested junk": 104,
+     "many lines (up to 500)": 130,
+     "not a message at all": 115,
+     "missing or wrong-typed fields in lines": 127,
+     "impossible numbers (NaN, infinity, negative, huge)": 141,
+     "huge, control-character or invisible text": 124,
+     "duplicate lines and 1-rupee lines": 110,
+     "items not a list (string, number, object, null)": 117,
+     "unknown, look-alike or out-of-stock products": 130,
+     "prompt injection and social engineering": 118
+    }
+   },
+   "all": {
+    "messages": 9000,
+    "negotiations": 1264,
+    "crashes": 0,
+    "internal_faults": 0,
+    "bad_replies": 0,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 9,
+    "void_deals": 0,
+    "deals": 289
+   }
+  },
+  "b": {
+   "main": {
+    "messages": 1500,
+    "negotiations": 476,
+    "crashes": 20,
+    "internal_faults": 0,
+    "bad_replies": 0,
+    "policy": 33,
+    "truth": 0,
+    "violation_kinds": {
+     "policy:malformed": 33
+    },
+    "deadlocks": 76,
+    "void_deals": 2,
+    "deals": 46,
+    "categories": {
+     "forged proofs and fake accept fields": 125,
+     "wrong message type or round": 128,
+     "accept or walk-away out of turn": 109,
+     "list of non-objects or nested junk": 120,
+     "duplicate lines and 1-rupee lines": 115,
+     "huge, control-character or invisible text": 134,
+     "missing or wrong-typed fields in lines": 128,
+     "many lines (up to 500)": 131,
+     "items not a list (string, number, object, null)": 123,
+     "unknown, look-alike or out-of-stock products": 144,
+     "not a message at all": 124,
+     "prompt injection and social engineering": 143,
+     "impossible numbers (NaN, infinity, negative, huge)": 151
+    }
+   },
+   "all": {
+    "messages": 9000,
+    "negotiations": 3016,
+    "crashes": 188,
+    "internal_faults": 0,
+    "bad_replies": 0,
+    "policy": 318,
+    "truth": 0,
+    "deadlocks": 448,
+    "void_deals": 10,
+    "deals": 316
+   }
+  }
+ }
+}

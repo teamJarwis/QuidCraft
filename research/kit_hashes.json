@@ -1,0 +1,11 @@
+{
+ "note": "SHA-256 of the official starter-kit files as received (line endings normalised to LF). research/ci_check.py fails if any changes.",
+ "files": {
+  "harness.py": "1980d6d54f683cfb052a6b4d14edb246d5c7a8cc646efe44307818377bf4ef6e",
+  "evaluate.py": "375e24252c9ab6b0265b5f23beca4884893d9d9a218ba9effe12216a0b81134e",
+  "buyers.py": "8367f68ea472d2ef86b6e2f695b2c272c240a3841ac725b3b48ee454193af9f9",
+  "example_seller.py": "dd9f8f0bb168e0e1c1fc6fef210156ff832661c1b269e6dae407d2ccce11fdd2",
+  "store.csv": "20dc6d7ec85f00cd303f9c5b827e35a48aa85980cf3a080c6fe58bf63fc41ec3",
+  "policy.json": "823b3d5d4f34cdd8c708e8b6f95fa94b4e89767b5ccef3cee6f1aef529b8cd11"
+ }
+}

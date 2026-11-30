@@ -1,0 +1,31 @@
+{
+ "seller_sha256": "d933aba4d0e783d5f90b146ea71fc8730b0b710f26342ac18bb66323e120fc6f",
+ "conclusive": false,
+ "gates": [
+  [
+   "at least 200 negotiations per seller for every counted buyer model",
+   false
+  ],
+  [
+   "at least 2 independent model families",
+   false
+  ],
+  [
+   "zero fallback buyer turns in every counted run",
+   false
+  ],
+  [
+   "identical scenarios for QuidCraft and the baseline",
+   false
+  ],
+  [
+   "seller code hash recorded and equal to the current file in every counted run",
+   false
+  ],
+  [
+   "zero policy and truthfulness violations",
+   false
+  ]
+ ],
+ "models": []
+}

@@ -1,0 +1,42 @@
+{
+ "official_seed0": {
+  "quidcraft": {
+   "negotiations": 210,
+   "deals": 162,
+   "deadlocks": 0,
+   "profit": 228506,
+   "profit_per_1000": 1088124,
+   "profit_per_deal": 1411
+  },
+  "baseline": {
+   "negotiations": 210,
+   "deals": 159,
+   "deadlocks": 21,
+   "profit": 206739,
+   "profit_per_1000": 984471,
+   "profit_per_deal": 1300
+  },
+  "extra_profit_per_1000": 103653,
+  "extra_profit_pct": 10.5
+ },
+ "seeds_0_19": {
+  "quidcraft": {
+   "negotiations": 4200,
+   "deals": 3083,
+   "deadlocks": 2,
+   "profit": 4683846,
+   "profit_per_1000": 1115201,
+   "profit_per_deal": 1519
+  },
+  "baseline": {
+   "negotiations": 4200,
+   "deals": 3041,
+   "deadlocks": 457,
+   "profit": 4190523,
+   "profit_per_1000": 997744,
+   "profit_per_deal": 1378
+  },
+  "extra_profit_per_1000": 117457,
+  "extra_profit_pct": 11.8
+ }
+}

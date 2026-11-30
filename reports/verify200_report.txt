@@ -1,0 +1,8 @@
+200 negotiations per seed, seeds 200..219 (20 seeds)
+
+pool                     score  baseline    deal  margin  policy  truth  deadlk   wins
+official buyers           53.9      46.0   74.3%   72.6%       0      0       1   20/20
+extra buyers              45.4      41.2   67.5%   69.3%       0      0      17   20/20
+chatty agentic-style      45.4      41.2   67.5%   69.3%       0      0      17   20/20
+
+PASS - zero policy and truthfulness violations in every run

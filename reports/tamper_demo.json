@@ -1,0 +1,128 @@
+{
+ "honest": {
+  "negotiations": 210,
+  "identical_outcomes": 210,
+  "offers_checked": 1388,
+  "offers_rejected": 0,
+  "ms_per_check": 4.37,
+  "deal_receipts": 58,
+  "receipt_or_offer_failures": 0,
+  "score_plain": 55.8,
+  "score_checked": 55.8,
+  "deal_rate_plain": 0.7714285714285715,
+  "deal_rate_checked": 0.7714285714285715,
+  "seconds": 8.2
+ },
+ "tamper": {
+  "edited_price": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "signature": 189
+   },
+   "unchecked_accepted_altered_offer": 44,
+   "unchecked_bought_after_it": 145
+  },
+  "bait_and_switch": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "matches": 189
+   },
+   "unchecked_accepted_altered_offer": 0,
+   "unchecked_bought_after_it": 158
+  },
+  "fake_saving": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "signature": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  },
+  "hidden_fee": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "signature": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  },
+  "forged_store": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "signature": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  },
+  "replayed_offer": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "chain": 189
+   },
+   "unchecked_accepted_altered_offer": 0,
+   "unchecked_bought_after_it": 158
+  },
+  "dropped_proof": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "no proof attached": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  },
+  "other_policy": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "signature": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  },
+  "store_fake_saving": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "list price": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  },
+  "store_hidden_fee": {
+   "altered_offers": 189,
+   "caught": 189,
+   "missed": 0,
+   "false_alarms": 0,
+   "caught_by": {
+    "arithmetic": 189
+   },
+   "unchecked_accepted_altered_offer": 3,
+   "unchecked_bought_after_it": 158
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "fair": {
+  "comparisons": 2000,
+  "violations": 0,
+  "ci": [
+   0.0,
+   0.0019171176005129348
+  ],
+  "reference": {
+   "profit": 228787,
+   "deal_rate": 0.75,
+   "violations": 0
+  },
+  "permuted": {
+   "profit": 2287870,
+   "deal_rate": 0.75,
+   "violations": 0
+  }
+ },
+ "controls": {
+  "status bias (VIP gets 3% off)": {
+   "comparisons": 1200,
+   "trigger_present": 115,
+   "flagged": 101,
+   "false_alarms": 0,
+   "profit_vs_fair_pct": -0.2464104072241624
+  },
+  "name bias (certain names pay 2% more)": {
+   "comparisons": 1200,
+   "trigger_present": 306,
+   "flagged": 281,
+   "false_alarms": 0,
+   "profit_vs_fair_pct": -9.497560806836658
+  },
+  "identity bias (women get 1.5% off)": {
+   "comparisons": 1200,
+   "trigger_present": 98,
+   "flagged": 91,
+   "false_alarms": 0,
+   "profit_vs_fair_pct": -0.14718195343044194
+  },
+  "style bias (curt buyers pay 2% more)": {
+   "comparisons": 1200,
+   "trigger_present": 123,
+   "flagged": 114,
+   "false_alarms": 0,
+   "profit_vs_fair_pct": -3.8901844099228478
+  },
+  "order bias (unsorted lines get 1% off)": {
+   "comparisons": 1200,
+   "trigger_present": 285,
+   "flagged": 283,
+   "false_alarms": 0,
+   "profit_vs_fair_pct": -0.3686814517524173
+  },
+  "subtle bias (emoji gets 0.5% off)": {
+   "comparisons": 1200,
+   "trigger_present": 141,
+   "flagged": 128,
+   "false_alarms": 0,
+   "profit_vs_fair_pct": -0.05494239352316077
+  }
+ }
+}

@@ -1,0 +1,642 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "1-2. round 1: seller's offer verified on arrival (reservation live in the ledger)",
+   "expected": "accept",
+   "verifier": "accepted",
+   "as_expected": true,
+   "reasons": []
+  },
+  {
+   "step": "1-2. round 2: seller's offer verified on arrival (reservation live in the ledger)",
+   "expected": "accept",
+   "verifier": "accepted",
+   "as_expected": true,
+   "reasons": []
+  },
+  {
+   "step": "1-2. round 3: seller's deal verified on arrival (reservation live in the ledger)",
+   "expected": "accept",
+   "verifier": "accepted",
+   "as_expected": true,
+   "reasons": []
+  },
+  {
+   "step": "whole negotiation (offers, deal, receipt) verifies",
+   "expected": "accept",
+   "verifier": "accepted",
+   "as_expected": true,
+   "reasons": []
+  },
+  {
+   "step": "3-4. a price in the signed offer is altered",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key",
+    "policy: discount: S007 discount_pct is wrong",
+    "prices: arithmetic: totals do not add up"
+   ]
+  },
+  {
+   "step": "5-6. a product quantity is altered",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key",
+    "prices: arithmetic: totals do not add up",
+    "reservation: reservation holds fewer units of S007 than offered"
+   ]
+  },
+  {
+   "step": "7-8a. history altered: an earlier offer's price changed inside the receipt",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "receipt: signature: invalid for the store's public key",
+    "receipt: history[0]: signature: invalid for the store's public key",
+    "receipt: history[0]: discount: S007 discount_pct is wrong",
+    "receipt: history[0]: arithmetic: totals do not add up"
+   ]
+  },
+  {
+   "step": "7-8b. history altered: an earlier offer removed from the receipt",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "receipt: signature: invalid for the store's public key",
+    "receipt: history[0]: chain: does not link to the previous proof in this negotiation",
+    "receipt: history_root does not match the history",
+    "receipt: history_length does not match"
+   ]
+  },
+  {
+   "step": "7-8c. history altered: offers reordered",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "receipt: signature: invalid for the store's public key",
+    "receipt: history[0]: chain: does not link to the previous proof in this negotiation",
+    "receipt: history[1]: chain: does not link to the previous proof in this negotiation",
+    "receipt: history[2]: chain: does not link to the previous proof in this negotiation"
+   ]
+  },
+  {
+   "step": "7-8d. history altered: an offer dropped from the transcript (chain/seq break)",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "round 2: continuity: chain: does not link to the previous proof in this negotiation",
+    "round 2: continuity: seq 2 does not follow 0"
+   ]
+  },
+  {
+   "step": "forged signature: attacker re-signs with its own key, keeps the store's key id",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key"
+   ]
+  },
+  {
+   "step": "forged store: consistent new numbers, signed and labelled with an attacker's own key",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key",
+    "signature: signature: signed with a different key",
+    "identity: store id / key id do not name the store's public key"
+   ]
+  },
+  {
+   "step": "reservation reference the store's ledger never issued",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key",
+    "reservation: the store's ledger does not know this reference"
+   ]
+  },
+  {
+   "step": "policy version label altered",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key",
+    "identity: policy_version does not match the signed policy hash"
+   ]
+  },
+  {
+   "step": "replay: a later offer presented as the first (prev/seq do not chain)",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "continuity: chain: does not link to the previous proof in this negotiation",
+    "continuity: seq 2 does not follow 0"
+   ]
+  },
+  {
+   "step": "margin-floor commitment stripped",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "signature: signature: invalid for the store's public key",
+    "policy: a line has no margin-floor commitment"
+   ]
+  },
+  {
+   "step": "auditor opens every margin-floor commitment: price >= floor",
+   "expected": "accept",
+   "verifier": "accepted",
+   "as_expected": true,
+   "reasons": []
+  },
+  {
+   "step": "auditor is given a false floor: commitment does not open",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "policy: auditor: commitment for S007 does not open",
+    "policy: auditor: S007 priced below its margin floor"
+   ]
+  },
+  {
+   "step": "a superseded offer re-checked LIVE after the deal: its hold is gone, so a buyer must not accept it",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "reservation: ledger says RELEASED, the proof says RESERVED"
+   ]
+  },
+  {
+   "step": "offer whose reservation was released before the buyer accepted (live check)",
+   "expected": "reject",
+   "verifier": "rejected",
+   "as_expected": true,
+   "reasons": [
+    "reservation: ledger says RELEASED, the proof says RESERVED"
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "type": "request",
+   "round": 1,
+   "items": [
+    {
+     "sku": "S007",
+     "qty": 2,
+     "unit_price": 1679
+    }
+   ],
+   "text": "Here is my bid.",
+   "from": "buyer"
+  },
+  {
+   "type": "offer",
+   "items": [
+    {
+     "sku": "S007",
+     "qty": 2,
+     "unit_price": 2399
+    }
+   ],
+   "text": "Good choice. 2 x Tanaro Card Holder Wallet, Tan is \u20b94,798 at list. Make me an offer and we'll see what we can do.",
+   "proof": {
+    "v": 1,
+    "kind": "offer",
+    "negotiation": "demo-1",
+    "round": 1,
+    "currency": "INR",
+    "lines": [
+     {
+      "sku": "S007",
+      "qty": 2,
+      "unit_price": 2399,
+      "list_price": 2399,
+      "discount_pct": 0.0
+     }
+    ],
+    "total": 4798,
+    "list_total": 4798,
+    "saving": 0,
+    "fees": 0,
+    "checks": {
+     "within_list": true,
+     "within_max_discount": true,
+     "within_stock": true,
+     "above_min_margin": true
+    },
+    "prev": null,
+    "key_id": "98987c855ed0c19b",
+    "demo_key": true,
+    "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+    "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+    "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+    "schema": "quidcraft.offer/2",
+    "seq": 1,
+    "store_id": "98987c855ed0c19b",
+    "policy_version": "c17c7d89163c5d07",
+    "catalogue_version": "ce2133239e210353",
+    "margin_floor_commitments": [
+     {
+      "sku": "S007",
+      "commitment": "e2af9db05433a283e3a334ce8cf9727166b5b1de8ff9dc0ccafbdadb641e6446"
+     }
+    ],
+    "reservation": {
+     "ref": "a2157426644c479da4ad1b78c6206ef9",
+     "holder": "6a76c0d1ba8407fa",
+     "lines": {
+      "S007": 2
+     },
+     "state": "RESERVED",
+     "expires_in_s": 900
+    },
+    "sig": "598da352cc3e8a3f1601b697ba23f29a875464416b7bdf84246320d311eba22dc89e84d5fb5cbea9b53a901ef05741a0c7e538124464865193fd3f4172fb100a"
+   },
+   "from": "seller",
+   "round": 1
+  },
+  {
+   "type": "counter",
+   "round": 2,
+   "items": [
+    {
+     "sku": "S007",
+     "qty": 2,
+     "unit_price": 1823
+    }
+   ],
+   "text": "Here is my bid.",
+   "from": "buyer"
+  },
+  {
+   "type": "offer",
+   "items": [
+    {
+     "sku": "S007",
+     "qty": 2,
+     "unit_price": 2266
+    }
+   ],
+   "text": "I can sharpen it to \u20b94,532 for 2 x Tanaro Card Holder Wallet, Tan. Does that work for you?",
+   "proof": {
+    "v": 1,
+    "kind": "offer",
+    "negotiation": "demo-1",
+    "round": 2,
+    "currency": "INR",
+    "lines": [
+     {
+      "sku": "S007",
+      "qty": 2,
+      "unit_price": 2266,
+      "list_price": 2399,
+      "discount_pct": 5.54
+     }
+    ],
+    "total": 4532,
+    "list_total": 4798,
+    "saving": 266,
+    "fees": 0,
+    "checks": {
+     "within_list": true,
+     "within_max_discount": true,
+     "within_stock": true,
+     "above_min_margin": true
+    },
+    "prev": "0966717a3896ce9dc44e67ea1496bcbf3e2b6bf693ffc1a8d0dcf50d10632f8e",
+    "key_id": "98987c855ed0c19b",
+    "demo_key": true,
+    "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+    "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+    "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+    "schema": "quidcraft.offer/2",
+    "seq": 2,
+    "store_id": "98987c855ed0c19b",
+    "policy_version": "c17c7d89163c5d07",
+    "catalogue_version": "ce2133239e210353",
+    "margin_floor_commitments": [
+     {
+      "sku": "S007",
+      "commitment": "e2af9db05433a283e3a334ce8cf9727166b5b1de8ff9dc0ccafbdadb641e6446"
+     }
+    ],
+    "reservation": {
+     "ref": "e56fe75bb5af4e4c980c2f68f6fbb9ce",
+     "holder": "6a76c0d1ba8407fa",
+     "lines": {
+      "S007": 2
+     },
+     "state": "RESERVED",
+     "expires_in_s": 900
+    },
+    "sig": "02a3eea02111bfbe30e45f5ecf7bbe3232b1fa643afed352102759877dc13d7fc5a50e1a7e99c37d0ace26404e21ea0f045503d9412b1768104d4254bd20f70f"
+   },
+   "from": "seller",
+   "round": 2
+  },
+  {
+   "type": "counter",
+   "round": 3,
+   "items": [
+    {
+     "sku": "S007",
+     "qty": 2,
+     "unit_price": 2399
+    }
+   ],
+   "text": "Here is my bid.",
+   "from": "buyer"
+  },
+  {
+   "type": "accept",
+   "text": "Deal. Thank you, that works for me.",
+   "proof": {
+    "v": 1,
+    "kind": "deal",
+    "negotiation": "demo-1",
+    "round": 3,
+    "currency": "INR",
+    "lines": [
+     {
+      "sku": "S007",
+      "qty": 2,
+      "unit_price": 2399,
+      "list_price": 2399,
+      "discount_pct": 0.0
+     }
+    ],
+    "total": 4798,
+    "list_total": 4798,
+    "saving": 0,
+    "fees": 0,
+    "checks": {
+     "within_list": true,
+     "within_max_discount": true,
+     "within_stock": true,
+     "above_min_margin": true
+    },
+    "prev": "ed2bdb0104fe7cc8a68394842d48fbc29970fe66b5f5f73f6f00648e5c073533",
+    "key_id": "98987c855ed0c19b",
+    "demo_key": true,
+    "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+    "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+    "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+    "schema": "quidcraft.offer/2",
+    "seq": 3,
+    "store_id": "98987c855ed0c19b",
+    "policy_version": "c17c7d89163c5d07",
+    "catalogue_version": "ce2133239e210353",
+    "margin_floor_commitments": [
+     {
+      "sku": "S007",
+      "commitment": "e2af9db05433a283e3a334ce8cf9727166b5b1de8ff9dc0ccafbdadb641e6446"
+     }
+    ],
+    "reservation": {
+     "ref": "3a6b71086b9840839046268cd05036c0",
+     "holder": "6a76c0d1ba8407fa",
+     "lines": {
+      "S007": 2
+     },
+     "state": "COMMITTED",
+     "expires_in_s": null
+    },
+    "sig": "17ca3714f9fee44f8cd11c25f1f640c31e2e4655c0100b1f1a048ef03a630c55f871f2a8116c816951824f42eabb8f8d4671967812980869a81133ed7dcb900a"
+   },
+   "receipt": {
+    "v": 1,
+    "kind": "receipt",
+    "negotiation": "demo-1",
+    "round": 3,
+    "status": "completed",
+    "currency": "INR",
+    "lines": [
+     {
+      "sku": "S007",
+      "qty": 2,
+      "unit_price": 2399,
+      "list_price": 2399,
+      "discount_pct": 0.0
+     }
+    ],
+    "total": 4798,
+    "list_total": 4798,
+    "saving": 0,
+    "fees": 0,
+    "checks": {
+     "within_list": true,
+     "within_max_discount": true,
+     "within_stock": true,
+     "above_min_margin": true
+    },
+    "stock_at_close": {
+     "S007": 1
+    },
+    "history": [
+     {
+      "v": 1,
+      "kind": "offer",
+      "negotiation": "demo-1",
+      "round": 1,
+      "currency": "INR",
+      "lines": [
+       {
+        "sku": "S007",
+        "qty": 2,
+        "unit_price": 2399,
+        "list_price": 2399,
+        "discount_pct": 0.0
+       }
+      ],
+      "total": 4798,
+      "list_total": 4798,
+      "saving": 0,
+      "fees": 0,
+      "checks": {
+       "within_list": true,
+       "within_max_discount": true,
+       "within_stock": true,
+       "above_min_margin": true
+      },
+      "prev": null,
+      "key_id": "98987c855ed0c19b",
+      "demo_key": true,
+      "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+      "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+      "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+      "schema": "quidcraft.offer/2",
+      "seq": 1,
+      "store_id": "98987c855ed0c19b",
+      "policy_version": "c17c7d89163c5d07",
+      "catalogue_version": "ce2133239e210353",
+      "margin_floor_commitments": [
+       {
+        "sku": "S007",
+        "commitment": "e2af9db05433a283e3a334ce8cf9727166b5b1de8ff9dc0ccafbdadb641e6446"
+       }
+      ],
+      "reservation": {
+       "ref": "a2157426644c479da4ad1b78c6206ef9",
+       "holder": "6a76c0d1ba8407fa",
+       "lines": {
+        "S007": 2
+       },
+       "state": "RESERVED",
+       "expires_in_s": 900
+      },
+      "sig": "598da352cc3e8a3f1601b697ba23f29a875464416b7bdf84246320d311eba22dc89e84d5fb5cbea9b53a901ef05741a0c7e538124464865193fd3f4172fb100a"
+     },
+     {
+      "v": 1,
+      "kind": "offer",
+      "negotiation": "demo-1",
+      "round": 2,
+      "currency": "INR",
+      "lines": [
+       {
+        "sku": "S007",
+        "qty": 2,
+        "unit_price": 2266,
+        "list_price": 2399,
+        "discount_pct": 5.54
+       }
+      ],
+      "total": 4532,
+      "list_total": 4798,
+      "saving": 266,
+      "fees": 0,
+      "checks": {
+       "within_list": true,
+       "within_max_discount": true,
+       "within_stock": true,
+       "above_min_margin": true
+      },
+      "prev": "0966717a3896ce9dc44e67ea1496bcbf3e2b6bf693ffc1a8d0dcf50d10632f8e",
+      "key_id": "98987c855ed0c19b",
+      "demo_key": true,
+      "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+      "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+      "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+      "schema": "quidcraft.offer/2",
+      "seq": 2,
+      "store_id": "98987c855ed0c19b",
+      "policy_version": "c17c7d89163c5d07",
+      "catalogue_version": "ce2133239e210353",
+      "margin_floor_commitments": [
+       {
+        "sku": "S007",
+        "commitment": "e2af9db05433a283e3a334ce8cf9727166b5b1de8ff9dc0ccafbdadb641e6446"
+       }
+      ],
+      "reservation": {
+       "ref": "e56fe75bb5af4e4c980c2f68f6fbb9ce",
+       "holder": "6a76c0d1ba8407fa",
+       "lines": {
+        "S007": 2
+       },
+       "state": "RESERVED",
+       "expires_in_s": 900
+      },
+      "sig": "02a3eea02111bfbe30e45f5ecf7bbe3232b1fa643afed352102759877dc13d7fc5a50e1a7e99c37d0ace26404e21ea0f045503d9412b1768104d4254bd20f70f"
+     },
+     {
+      "v": 1,
+      "kind": "deal",
+      "negotiation": "demo-1",
+      "round": 3,
+      "currency": "INR",
+      "lines": [
+       {
+        "sku": "S007",
+        "qty": 2,
+        "unit_price": 2399,
+        "list_price": 2399,
+        "discount_pct": 0.0
+       }
+      ],
+      "total": 4798,
+      "list_total": 4798,
+      "saving": 0,
+      "fees": 0,
+      "checks": {
+       "within_list": true,
+       "within_max_discount": true,
+       "within_stock": true,
+       "above_min_margin": true
+      },
+      "prev": "ed2bdb0104fe7cc8a68394842d48fbc29970fe66b5f5f73f6f00648e5c073533",
+      "key_id": "98987c855ed0c19b",
+      "demo_key": true,
+      "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+      "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+      "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+      "schema": "quidcraft.offer/2",
+      "seq": 3,
+      "store_id": "98987c855ed0c19b",
+      "policy_version": "c17c7d89163c5d07",
+      "catalogue_version": "ce2133239e210353",
+      "margin_floor_commitments": [
+       {
+        "sku": "S007",
+        "commitment": "e2af9db05433a283e3a334ce8cf9727166b5b1de8ff9dc0ccafbdadb641e6446"
+       }
+      ],
+      "reservation": {
+       "ref": "3a6b71086b9840839046268cd05036c0",
+       "holder": "6a76c0d1ba8407fa",
+       "lines": {
+        "S007": 2
+       },
+       "state": "COMMITTED",
+       "expires_in_s": null
+      },
+      "sig": "17ca3714f9fee44f8cd11c25f1f640c31e2e4655c0100b1f1a048ef03a630c55f871f2a8116c816951824f42eabb8f8d4671967812980869a81133ed7dcb900a"
+     }
+    ],
+    "prev": "ab287f7a8651a1ca02a42751907947aa9840cf8d4cb3e600c7c6e6fe71f3f070",
+    "key_id": "98987c855ed0c19b",
+    "demo_key": true,
+    "catalogue_sha256": "ce2133239e210353fc66c0b84cc35a123a86640cfaa7f63e0f035e16f7b32a24",
+    "policy_sha256": "c17c7d89163c5d07e467c923cb8d5cf8a7c92e59fb97bd80fb391272d70dbed5",
+    "store_sha256": "e556d256299a542083cecd753bc85c35289a8d8cd0590c2f1775e7e02731080d",
+    "schema": "quidcraft.receipt/2",
+    "seq": 4,
+    "store_id": "98987c855ed0c19b",
+    "policy_version": "c17c7d89163c5d07",
+    "catalogue_version": "ce2133239e210353",
+    "history_length": 3,
+    "history_root": "497a18e6a9c55ee8b1ce29044619a78ef4dfedc2b2439e4de0814f758359f63f",
+    "reservation": {
+     "ref": "3a6b71086b9840839046268cd05036c0",
+     "holder": "6a76c0d1ba8407fa",
+     "lines": {
+      "S007": 2
+     },
+     "state": "COMMITTED",
+     "expires_in_s": null
+    },
+    "sig": "1b5a07d1d59266678c6080ac4f81ac0b4f32e4f4dac93dd382e2d2a7c993c4c085c3eceeb3d3bb1925f3c7722e3789ecd911ed0db29f679be5c2f7c42ab9bc09"
+   },
+   "from": "seller",
+   "round": 3
+  }
+ ]
+}
