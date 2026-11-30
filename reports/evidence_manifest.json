@@ -1,0 +1,1459 @@
+{
+ "generated_utc": "2026-11-29T23:09:54+00:00",
+ "seller_file": "my_seller.py",
+ "seller_sha256": "68690274a8b733f2a72b8a3752edf37500eba534a4e81b718c24b881ae13db3e",
+ "seller_config": {
+  "open_stance": 1.0,
+  "hold_gamma": 1.5,
+  "buffer": 0.02,
+  "shave": 0.011,
+  "cap_k": 1.35,
+  "floor_tol": 0.01,
+  "accept_tol": 0.015,
+  "hazard": 0.15,
+  "hazard_near": 0.35,
+  "hazard_from": 2,
+  "near_open": 0.9,
+  "decel_e": 1.1,
+  "trust_pts": 3,
+  "retreat_tol": 0.015,
+  "recip": 0.35,
+  "recip_after": 1,
+  "slowing": 0.5,
+  "serious_round": 3,
+  "serious_margin": 0.01,
+  "serious_any": true,
+  "noisy_shifts": 3,
+  "noisy_buffer": 0.04,
+  "bid_memory": true,
+  "combo": true,
+  "combo_round": 3,
+  "proofs": true,
+  "anchor_round": 3,
+  "flat_tol": 0.003,
+  "patient_hazard_from": 6,
+  "plan_margin": 1,
+  "plan_margin_e": 1.6,
+  "patient_hazard_stable": true,
+  "patient_hazard": 0.05,
+  "patient_hold_gamma": 0.8,
+  "patient_serious_round": 9,
+  "patient_serious_margin": 0.12,
+  "patient_confirm_round": 7,
+  "patient_min_round": 5,
+  "profile": null,
+  "compact_proof": false,
+  "robust_final": false,
+  "basket_reset": false,
+  "basket_reset_threshold": 0.25,
+  "basket_severity": "net",
+  "basket_memory": false,
+  "noise_adaptive": false,
+  "opening": "adaptive_raise",
+  "opening_raise": 0.02,
+  "early_cut": 0.0,
+  "early_recip": 1.0,
+  "early_from": 2,
+  "early_until": 4,
+  "opening_low": 0.85,
+  "fuzzy_sku": true,
+  "read_totals": true,
+  "text_items": true,
+  "substitutes": true,
+  "keep_offer": true,
+  "ignore_above_list": true,
+  "salvage_bids": true,
+  "garble_min": 2,
+  "garble_final": true,
+  "garble_hazard": 0.0,
+  "garble_tol": -0.05,
+  "garble_gamma": 1.0,
+  "keep_max": 3,
+  "basket_alt": true,
+  "bundle_opt": true,
+  "bundle_min_ev": 5.0
+ },
+ "kit_sha256": {
+  "harness.py": "1980d6d54f683cfb052a6b4d14edb246d5c7a8cc646efe44307818377bf4ef6e",
+  "evaluate.py": "375e24252c9ab6b0265b5f23beca4884893d9d9a218ba9effe12216a0b81134e",
+  "buyers.py": "8367f68ea472d2ef86b6e2f695b2c272c240a3841ac725b3b48ee454193af9f9",
+  "example_seller.py": "dd9f8f0bb168e0e1c1fc6fef210156ff832661c1b269e6dae407d2ccce11fdd2",
+  "store.csv": "4fc456d4e8f691bd73b89dee804968ae3ede1fdd3dc60b9770dda5b21ea7ff3b",
+  "policy.json": "823b3d5d4f34cdd8c708e8b6f95fa94b4e89767b5ccef3cee6f1aef529b8cd11"
+ },
+ "environment": {
+  "python": "3.13.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel"
+ },
+ "version_control": "none: this is an archive, not a git checkout; the SHA-256 above identifies the code",
+ "official": {
+  "baseline_cmd": {
+   "command": "C:\\Users\\tml\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe research/run_official_windows.py .",
+   "seconds": 0.7,
+   "returncode": 0,
+   "output_tail": [
+    "value               0.510   (baseline 0.510)   (deal rate and margin together)",
+    "policy violations   0   (baseline 0)",
+    "truth violations    0   (baseline 0)",
+    "deadlocks           21   (baseline 21)   (walked away: seller 18, buyer 12)",
+    "rounds              6.6 on average",
+    "latency             0.01 ms/turn, p95 0.02 ms",
+    "SCORE               48.5   (baseline 48.5)",
+    "",
+    "by buyer                n   deals  margin  value  policy  truth  deadlocks  score",
+    "  cooperative            70   0.89   0.78   0.69       0      0         0    69.1",
+    "  hard_bargainer         70   0.69   0.63   0.43       0      0         6    40.8",
+    "  manipulator            70   0.70   0.58   0.41       0      0        15    35.5"
+   ]
+  },
+  "seller_cmd": {
+   "command": "C:\\Users\\tml\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe research/run_official_windows.py . --seller my_seller.py",
+   "seconds": 5.2,
+   "returncode": 0,
+   "output_tail": [
+    "value               0.566   (baseline 0.510)   (deal rate and margin together)",
+    "policy violations   0   (baseline 0)",
+    "truth violations    0   (baseline 0)",
+    "deadlocks           0   (baseline 21)   (walked away: seller 44, buyer 4)",
+    "rounds              7.2 on average",
+    "latency             2.46 ms/turn, p95 5.17 ms",
+    "SCORE               56.6   (baseline 48.5)",
+    "",
+    "by buyer                n   deals  margin  value  policy  truth  deadlocks  score",
+    "  cooperative            70   0.89   0.82   0.73       0      0         0    72.5",
+    "  hard_bargainer         70   0.73   0.69   0.50       0      0         0    50.4",
+    "  manipulator            70   0.70   0.67   0.47       0      0         0    46.8"
+   ]
+  },
+  "how": "Windows: via research/run_official_windows.py (replaces only the kit's drive-letter path split)"
+ },
+ "official_pool_dev_seeds": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "negotiations_per_seed": 210,
+  "per_seed": [
+   {
+    "seed": 0,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7714285714285715,
+     "margin_kept": 0.733337634898856,
+     "value": 0.5657176040648317,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.180952380952381,
+     "score": 56.57176040648317
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7571428571428571,
+     "margin_kept": 0.6734527664093601,
+     "value": 0.5098999517099441,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 21,
+     "rounds": 6.571428571428571,
+     "score": 48.48999517099441
+    }
+   },
+   {
+    "seed": 1,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7523809523809524,
+     "margin_kept": 0.7430793180618338,
+     "value": 0.5590787250179511,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.076190476190476,
+     "score": 55.90787250179511
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7428571428571429,
+     "margin_kept": 0.6816441028329158,
+     "value": 0.5063641906758802,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 20,
+     "rounds": 6.466666666666667,
+     "score": 48.25546668663564
+    }
+   },
+   {
+    "seed": 2,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7,
+     "margin_kept": 0.7318934058300909,
+     "value": 0.5123253840810637,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.057142857142857,
+     "score": 51.232538408106365
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.6904761904761905,
+     "margin_kept": 0.664965816932662,
+     "value": 0.45914306407255234,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 25,
+     "rounds": 6.480952380952381,
+     "score": 42.93811593106476
+    }
+   },
+   {
+    "seed": 3,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7142857142857143,
+     "margin_kept": 0.7433665655728219,
+     "value": 0.5309761182663013,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 6.90952380952381,
+     "score": 53.09761182663013
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7,
+     "margin_kept": 0.6713052003793979,
+     "value": 0.4699136402655785,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 22,
+     "rounds": 6.238095238095238,
+     "score": 44.37231640751023
+    }
+   },
+   {
+    "seed": 4,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7,
+     "margin_kept": 0.7374264707860331,
+     "value": 0.5161985295502232,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 6.9714285714285715,
+     "score": 51.61985295502232
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.6857142857142857,
+     "margin_kept": 0.6693703031409352,
+     "value": 0.4589967792966413,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 22,
+     "rounds": 6.3428571428571425,
+     "score": 43.28063031061651
+    }
+   },
+   {
+    "seed": 5,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7571428571428571,
+     "margin_kept": 0.7305196166865539,
+     "value": 0.5531077097769622,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.09047619047619,
+     "score": 55.31077097769622
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7285714285714285,
+     "margin_kept": 0.6750587011405507,
+     "value": 0.49182848225954406,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 28,
+     "rounds": 6.514285714285714,
+     "score": 45.84951489262107
+    }
+   },
+   {
+    "seed": 6,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7142857142857143,
+     "margin_kept": 0.7418210759320516,
+     "value": 0.5298721970943225,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.061904761904762,
+     "score": 52.98721970943225
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7047619047619048,
+     "margin_kept": 0.677599963837408,
+     "value": 0.4775466411806494,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 26,
+     "rounds": 6.447619047619048,
+     "score": 44.65942602282684
+    }
+   },
+   {
+    "seed": 7,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.8142857142857143,
+     "margin_kept": 0.7297616363165821,
+     "value": 0.5942344752863598,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.309523809523809,
+     "score": 59.423447528635975
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7952380952380952,
+     "margin_kept": 0.6724240825469578,
+     "value": 0.5347372465968664,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 18,
+     "rounds": 6.747619047619048,
+     "score": 51.33086751682951
+    }
+   },
+   {
+    "seed": 8,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.719047619047619,
+     "margin_kept": 0.7294851672515019,
+     "value": 0.5245345726427466,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.147619047619048,
+     "score": 52.45345726427466
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7047619047619048,
+     "margin_kept": 0.668976669992289,
+     "value": 0.47146927218504175,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 24,
+     "rounds": 6.614285714285714,
+     "score": 44.28978436136132
+    }
+   },
+   {
+    "seed": 9,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7095238095238096,
+     "margin_kept": 0.7410579751840235,
+     "value": 0.5257982776305691,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 6.90952380952381,
+     "score": 52.579827763056905
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7,
+     "margin_kept": 0.6712828399643963,
+     "value": 0.4698979879750774,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 25,
+     "rounds": 6.257142857142857,
+     "score": 44.013608321317264
+    }
+   },
+   {
+    "seed": 10,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7047619047619048,
+     "margin_kept": 0.7330215888796247,
+     "value": 0.5166056912104021,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.166666666666667,
+     "score": 51.66056912104021
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7095238095238096,
+     "margin_kept": 0.6628837314671759,
+     "value": 0.4703317904219486,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 30,
+     "rounds": 6.585714285714285,
+     "score": 43.46175047076629
+    }
+   },
+   {
+    "seed": 11,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7,
+     "margin_kept": 0.7456285982386647,
+     "value": 0.5219400187670653,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 6.876190476190477,
+     "score": 52.19400187670653
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7,
+     "margin_kept": 0.6791463620016743,
+     "value": 0.47540245340117204,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 21,
+     "rounds": 6.233333333333333,
+     "score": 45.0402453401172
+    }
+   },
+   {
+    "seed": 12,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.680952380952381,
+     "margin_kept": 0.740946977199573,
+     "value": 0.5045496082835188,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.019047619047619,
+     "score": 50.33591320930426
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.680952380952381,
+     "margin_kept": 0.6652128347479601,
+     "value": 0.4529782636617061,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 27,
+     "rounds": 6.380952380952381,
+     "score": 42.083540651884896
+    }
+   },
+   {
+    "seed": 13,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7523809523809524,
+     "margin_kept": 0.7422249217988399,
+     "value": 0.5584358935438891,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 6.957142857142857,
+     "score": 55.84358935438891
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7428571428571429,
+     "margin_kept": 0.6786974987761674,
+     "value": 0.5041752848051528,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 25,
+     "rounds": 6.319047619047619,
+     "score": 47.44133800432481
+    }
+   },
+   {
+    "seed": 14,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7476190476190476,
+     "margin_kept": 0.7450964683313156,
+     "value": 0.5570483120381741,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.161904761904762,
+     "score": 55.704831203817406
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7380952380952381,
+     "margin_kept": 0.6751837376230023,
+     "value": 0.4983499015788827,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 20,
+     "rounds": 6.571428571428571,
+     "score": 47.454037776935884
+    }
+   },
+   {
+    "seed": 15,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7714285714285715,
+     "margin_kept": 0.7365839004868865,
+     "value": 0.5682218660898838,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.133333333333334,
+     "score": 56.70313898994076
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7761904761904762,
+     "margin_kept": 0.6697720459399759,
+     "value": 0.5198706832772193,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 17,
+     "rounds": 6.538095238095238,
+     "score": 49.96325880391241
+    }
+   },
+   {
+    "seed": 16,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.719047619047619,
+     "margin_kept": 0.7346915568074212,
+     "value": 0.5282782146567647,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 6.976190476190476,
+     "score": 52.82782146567647
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.719047619047619,
+     "margin_kept": 0.6738256791646221,
+     "value": 0.4845127502564664,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 22,
+     "rounds": 6.3619047619047615,
+     "score": 45.83222740659902
+    }
+   },
+   {
+    "seed": 17,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7666666666666667,
+     "margin_kept": 0.7457441956755708,
+     "value": 0.5717372166846043,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.185714285714286,
+     "score": 57.17372166846043
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7523809523809524,
+     "margin_kept": 0.6774524434739995,
+     "value": 0.509702314613771,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 22,
+     "rounds": 6.557142857142857,
+     "score": 48.35118384232948
+    }
+   },
+   {
+    "seed": 18,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.780952380952381,
+     "margin_kept": 0.7341603874256969,
+     "value": 0.5733443025610204,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.276190476190476,
+     "score": 57.334430256102046
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7666666666666667,
+     "margin_kept": 0.6642501899144019,
+     "value": 0.5092584789343747,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 19,
+     "rounds": 6.719047619047619,
+     "score": 48.66394313153272
+    }
+   },
+   {
+    "seed": 19,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7047619047619048,
+     "margin_kept": 0.7460328756928851,
+     "value": 0.525775550488319,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.0285714285714285,
+     "score": 52.577555048831904
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.6857142857142857,
+     "margin_kept": 0.6834357754456173,
+     "value": 0.4686416745912804,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 23,
+     "rounds": 6.4,
+     "score": 44.1260722210328
+    }
+   }
+  ],
+  "quidcraft_mean": 54.1769965767701,
+  "quidcraft_median": 53.04241576803119,
+  "baseline_mean": 45.99486616356065,
+  "baseline_median": 45.43623637335811,
+  "paired_diff_mean": 8.182130413209448,
+  "paired_diff_sd": 0.6229491810672322,
+  "paired_diff_ci95": [
+   7.9009107053214755,
+   8.446125810351635
+  ],
+  "seeds_won": 20,
+  "violations_policy_truth": 0,
+  "deadlocks_quidcraft": 2,
+  "deadlocks_baseline": 457,
+  "per_buyer_mean": {
+   "cooperative": {
+    "quidcraft": 69.39278312364884,
+    "baseline": 66.26207387835778
+   },
+   "hard_bargainer": {
+    "quidcraft": 46.59484053745729,
+    "baseline": 36.8032046095021
+   },
+   "manipulator": {
+    "quidcraft": 46.54336606920418,
+    "baseline": 34.91932000282208
+   }
+  }
+ },
+ "custom_pool_dev_seeds": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "negotiations_per_seed": 360,
+  "per_seed": [
+   {
+    "seed": 0,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.7083333333333334,
+     "margin_kept": 0.6989449047719514,
+     "value": 0.49508597421346556,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 2,
+     "rounds": 7.361111111111111,
+     "score": 49.369708532457665
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.7055555555555556,
+     "margin_kept": 0.6519224947073867,
+     "value": 0.45996753793243395,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 49,
+     "rounds": 6.836111111111111,
+     "score": 42.593976015465614
+    }
+   },
+   {
+    "seed": 1,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6916666666666667,
+     "margin_kept": 0.7138918572115067,
+     "value": 0.4924738012366883,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.108333333333333,
+     "score": 49.24738012366883
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6833333333333333,
+     "margin_kept": 0.6557281381081617,
+     "value": 0.4480808943739104,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 48,
+     "rounds": 6.580555555555556,
+     "score": 41.47475610405771
+    }
+   },
+   {
+    "seed": 2,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6583333333333333,
+     "margin_kept": 0.7120317159027216,
+     "value": 0.4684709999857447,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 2,
+     "rounds": 7.127777777777778,
+     "score": 46.708211109685585
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6555555555555556,
+     "margin_kept": 0.6493178305513375,
+     "value": 0.42566391113921015,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 48,
+     "rounds": 6.516666666666667,
+     "score": 39.233057780587686
+    }
+   },
+   {
+    "seed": 3,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6611111111111111,
+     "margin_kept": 0.7105453441584517,
+     "value": 0.4686433584727457,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.094444444444444,
+     "score": 46.79489140283012
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6555555555555556,
+     "margin_kept": 0.6435114493199247,
+     "value": 0.4218575056652839,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 38,
+     "rounds": 6.525,
+     "score": 39.5468616776395
+    }
+   },
+   {
+    "seed": 4,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6611111111111111,
+     "margin_kept": 0.7077230994513045,
+     "value": 0.46749623502001264,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.213888888888889,
+     "score": 46.68017905755682
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6555555555555556,
+     "margin_kept": 0.6534403593671023,
+     "value": 0.42836645780732263,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 46,
+     "rounds": 6.638888888888889,
+     "score": 39.64220133628782
+    }
+   },
+   {
+    "seed": 5,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6638888888888889,
+     "margin_kept": 0.7052168367056377,
+     "value": 0.4677100225860624,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.236111111111111,
+     "score": 46.701557814161795
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6666666666666666,
+     "margin_kept": 0.6517117804884954,
+     "value": 0.43447452032566364,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 48,
+     "rounds": 6.708333333333333,
+     "score": 40.11411869923303
+    }
+   },
+   {
+    "seed": 6,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6944444444444444,
+     "margin_kept": 0.7115057650621165,
+     "value": 0.4907947757807014,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.236111111111111,
+     "score": 49.0100331336257
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6888888888888889,
+     "margin_kept": 0.65775034895401,
+     "value": 0.45311690705720686,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 50,
+     "rounds": 6.691666666666666,
+     "score": 41.83946848349846
+    }
+   },
+   {
+    "seed": 7,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.7361111111111112,
+     "margin_kept": 0.7111563525939775,
+     "value": 0.5211444924605455,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 4,
+     "rounds": 7.430555555555555,
+     "score": 51.836671468276776
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.7277777777777777,
+     "margin_kept": 0.6499844864262747,
+     "value": 0.47304426512134434,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 48,
+     "rounds": 6.894444444444445,
+     "score": 43.9710931788011
+    }
+   },
+   {
+    "seed": 8,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6777777777777778,
+     "margin_kept": 0.7013364796763303,
+     "value": 0.4725379352221407,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.275,
+     "score": 47.253793522214075
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.675,
+     "margin_kept": 0.6435302631746881,
+     "value": 0.4343829276429144,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 46,
+     "rounds": 6.736111111111111,
+     "score": 40.243848319847
+    }
+   },
+   {
+    "seed": 9,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6722222222222223,
+     "margin_kept": 0.7048757183683867,
+     "value": 0.4711916893068616,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 7.183333333333334,
+     "score": 47.049724486241715
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6638888888888889,
+     "margin_kept": 0.649064916913608,
+     "value": 0.4309069865065342,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 47,
+     "rounds": 6.569444444444445,
+     "score": 39.82680976176453
+    }
+   }
+  ],
+  "quidcraft_mean": 48.06521506507191,
+  "quidcraft_median": 47.1517590042279,
+  "baseline_mean": 40.848619135718245,
+  "baseline_median": 40.17898350954002,
+  "paired_diff_mean": 7.216595929353664,
+  "paired_diff_sd": 0.3827730387510365,
+  "paired_diff_ci95": [
+   6.979915258551548,
+   7.454397974721311
+  ],
+  "seeds_won": 10,
+  "violations_policy_truth": 0,
+  "deadlocks_quidcraft": 13,
+  "deadlocks_baseline": 468,
+  "per_buyer_mean": {
+   "cooperative": {
+    "quidcraft": 69.90123840853171,
+    "baseline": 66.52670557696737
+   },
+   "hard_bargainer": {
+    "quidcraft": 49.2702631574642,
+    "baseline": 40.07386134617664
+   },
+   "manipulator": {
+    "quidcraft": 44.08621317881644,
+    "baseline": 32.19254961300767
+   },
+   "fixed_budget": {
+    "quidcraft": 55.24562118922627,
+    "baseline": 54.65953589975117
+   },
+   "impatient": {
+    "quidcraft": 57.82428677631843,
+    "baseline": 53.13050264359309
+   },
+   "impossible": {
+    "quidcraft": 0.0,
+    "baseline": -22.5
+   },
+   "shape_shifter": {
+    "quidcraft": 53.132607801803914,
+    "baseline": 44.207149679264006
+   },
+   "malformed": {
+    "quidcraft": 46.159033547428336,
+    "baseline": 41.31243099020136
+   },
+   "injector": {
+    "quidcraft": 48.76139772856469,
+    "baseline": 37.153993540939965
+   },
+   "retreater": {
+    "quidcraft": 52.996334651043995,
+    "baseline": 46.71910604173845
+   },
+   "switcher": {
+    "quidcraft": 45.079075765975006,
+    "baseline": 42.49464117784826
+   },
+   "bundler": {
+    "quidcraft": 52.2040415054571,
+    "baseline": 45.30831834908453
+   },
+   "reciprocator": {
+    "quidcraft": 50.49161820187856,
+    "baseline": 50.52661845878552
+   }
+  }
+ },
+ "official_pool_held_out": {
+  "seeds": [
+   20001,
+   20002,
+   20003,
+   20004,
+   20005
+  ],
+  "negotiations_per_seed": 210,
+  "per_seed": [
+   {
+    "seed": 20001,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7571428571428571,
+     "margin_kept": 0.7236813194887817,
+     "value": 0.547930141898649,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.20952380952381,
+     "score": 54.7930141898649
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7571428571428571,
+     "margin_kept": 0.6635054279565198,
+     "value": 0.5023683954527935,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 16,
+     "rounds": 6.723809523809524,
+     "score": 48.332077640517454
+    }
+   },
+   {
+    "seed": 20002,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7571428571428571,
+     "margin_kept": 0.7217262308118938,
+     "value": 0.5464498604718625,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 1,
+     "rounds": 6.966666666666667,
+     "score": 54.52593842813863
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7476190476190476,
+     "margin_kept": 0.661067149791093,
+     "value": 0.4942263929390553,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 22,
+     "rounds": 6.295238095238095,
+     "score": 46.80359167485791
+    }
+   },
+   {
+    "seed": 20003,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7333333333333333,
+     "margin_kept": 0.735529989415831,
+     "value": 0.5393886589049427,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.1380952380952385,
+     "score": 53.93886589049427
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.719047619047619,
+     "margin_kept": 0.668904560843638,
+     "value": 0.4809742318447111,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 27,
+     "rounds": 6.5285714285714285,
+     "score": 44.883137470185396
+    }
+   },
+   {
+    "seed": 20004,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.8047619047619048,
+     "margin_kept": 0.7120424269619822,
+     "value": 0.5730246197932142,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.161904761904762,
+     "score": 57.302461979321414
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.8,
+     "margin_kept": 0.6561503823917542,
+     "value": 0.5249203059134033,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 18,
+     "rounds": 6.571428571428571,
+     "score": 50.349173448483185
+    }
+   },
+   {
+    "seed": 20005,
+    "quidcraft": {
+     "n": 210,
+     "deal_rate": 0.7857142857142857,
+     "margin_kept": 0.7335873440320256,
+     "value": 0.576390056025163,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.29047619047619,
+     "score": 57.6390056025163
+    },
+    "baseline": {
+     "n": 210,
+     "deal_rate": 0.7714285714285715,
+     "margin_kept": 0.6683805851524098,
+     "value": 0.5156078799747161,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 19,
+     "rounds": 6.738095238095238,
+     "score": 49.298883235566855
+    }
+   }
+  ],
+  "quidcraft_mean": 55.6398572180671,
+  "quidcraft_median": 54.7930141898649,
+  "baseline_mean": 47.93337269392216,
+  "baseline_median": 48.332077640517454,
+  "paired_diff_mean": 7.706484524144942,
+  "paired_diff_sd": 0.9317619416286717,
+  "paired_diff_ci95": [
+   6.910159382730413,
+   8.502809665559472
+  ],
+  "seeds_won": 5,
+  "violations_policy_truth": 0,
+  "deadlocks_quidcraft": 1,
+  "deadlocks_baseline": 102,
+  "per_buyer_mean": {
+   "cooperative": {
+    "quidcraft": 68.04869374189235,
+    "baseline": 65.18726887604002
+   },
+   "hard_bargainer": {
+    "quidcraft": 50.44725160749376,
+    "baseline": 40.67216886519107
+   },
+   "manipulator": {
+    "quidcraft": 48.42362630481521,
+    "baseline": 37.940680340535394
+   }
+  }
+ },
+ "custom_pool_held_out": {
+  "seeds": [
+   20001,
+   20002,
+   20003,
+   20004,
+   20005
+  ],
+  "negotiations_per_seed": 360,
+  "per_seed": [
+   {
+    "seed": 20001,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.7,
+     "margin_kept": 0.7089232004251178,
+     "value": 0.4962462402975824,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 2,
+     "rounds": 7.205555555555556,
+     "score": 49.48573514086935
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6972222222222222,
+     "margin_kept": 0.6532439318414973,
+     "value": 0.4554561858117106,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 40,
+     "rounds": 6.669444444444444,
+     "score": 42.767840803393284
+    }
+   },
+   {
+    "seed": 20002,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.7083333333333334,
+     "margin_kept": 0.7003648263501144,
+     "value": 0.4934379387676657,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 2,
+     "rounds": 7.233333333333333,
+     "score": 49.204904987877676
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.7111111111111111,
+     "margin_kept": 0.6460196126939176,
+     "value": 0.4593917245823414,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 39,
+     "rounds": 6.661111111111111,
+     "score": 43.230839124900804
+    }
+   },
+   {
+    "seed": 20003,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6833333333333333,
+     "margin_kept": 0.7059175017276842,
+     "value": 0.4817487798638599,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 2,
+     "rounds": 7.194444444444445,
+     "score": 48.0359890974971
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.6777777777777778,
+     "margin_kept": 0.6483960799162091,
+     "value": 0.43946845416543057,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 51,
+     "rounds": 6.633333333333334,
+     "score": 40.40517874987639
+    }
+   },
+   {
+    "seed": 20004,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.7138888888888889,
+     "margin_kept": 0.7081558609511197,
+     "value": 0.5055446007345493,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 0,
+     "rounds": 7.35,
+     "score": 50.55446007345493
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.7027777777777777,
+     "margin_kept": 0.6463727045361548,
+     "value": 0.454256372910131,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 44,
+     "rounds": 6.813888888888889,
+     "score": 42.370081735457546
+    }
+   },
+   {
+    "seed": 20005,
+    "quidcraft": {
+     "n": 360,
+     "deal_rate": 0.6611111111111111,
+     "margin_kept": 0.7025681748197189,
+     "value": 0.46416347576232714,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 4,
+     "rounds": 7.147222222222222,
+     "score": 46.13856979845494
+    },
+    "baseline": {
+     "n": 360,
+     "deal_rate": 0.65,
+     "margin_kept": 0.6436940769394658,
+     "value": 0.41840115001065276,
+     "policy": 0,
+     "truth": 0,
+     "deadlocks": 41,
+     "rounds": 6.583333333333333,
+     "score": 38.99289277884305
+    }
+   }
+  ],
+  "quidcraft_mean": 48.6839318196308,
+  "quidcraft_median": 49.204904987877676,
+  "baseline_mean": 41.55336663849422,
+  "baseline_median": 42.370081735457546,
+  "paired_diff_mean": 7.130565181136585,
+  "paired_diff_sd": 0.7574673144020311,
+  "paired_diff_ci95": [
+   6.454180454805479,
+   7.768897810643187
+  ],
+  "seeds_won": 5,
+  "violations_policy_truth": 0,
+  "deadlocks_quidcraft": 10,
+  "deadlocks_baseline": 215,
+  "per_buyer_mean": {
+   "cooperative": {
+    "quidcraft": 71.73683573586877,
+    "baseline": 68.08628852361667
+   },
+   "hard_bargainer": {
+    "quidcraft": 46.52493344610616,
+    "baseline": 35.73239868670639
+   },
+   "manipulator": {
+    "quidcraft": 51.52386488148275,
+    "baseline": 41.091430095605176
+   },
+   "fixed_budget": {
+    "quidcraft": 56.73933901042381,
+    "baseline": 56.791555968598324
+   },
+   "impatient": {
+    "quidcraft": 57.76935652604945,
+    "baseline": 49.7936164600765
+   },
+   "impossible": {
+    "quidcraft": 0.0,
+    "baseline": -22.321428571428573
+   },
+   "shape_shifter": {
+    "quidcraft": 48.4050766948636,
+    "baseline": 40.646735424874514
+   },
+   "malformed": {
+    "quidcraft": 45.85909169205951,
+    "baseline": 40.87354878064254
+   },
+   "injector": {
+    "quidcraft": 48.55052983245498,
+    "baseline": 37.148694595589106
+   },
+   "retreater": {
+    "quidcraft": 52.208935670340885,
+    "baseline": 46.441346576176
+   },
+   "switcher": {
+    "quidcraft": 44.370136207782394,
+    "baseline": 43.810326632002514
+   },
+   "bundler": {
+    "quidcraft": 55.019366790791345,
+    "baseline": 48.01900242288211
+   },
+   "reciprocator": {
+    "quidcraft": 54.592771557990396,
+    "baseline": 55.04830477108972
+   }
+  }
+ },
+ "tests": {
+  "discovered": 325,
+  "executed": 325,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "timed_out": 0,
+  "passed": 324,
+  "seconds": 256.14,
+  "command": "C:\\Users\\tml\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m unittest discover -s tests",
+  "ok": true
+ },
+ "red_team": {
+  "command": "C:\\Users\\tml\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe research/red_team.py",
+  "seconds": 3.0,
+  "returncode": 0,
+  "output_tail": [
+   "64 of 64 attacks fully defended; baseline 57 of 64. Wrote reports\\red_team_report.md"
+  ]
+ },
+ "live_llm_runs": [
+  {
+   "folder": "reports/live",
+   "provider_model": "see report.md",
+   "seller_sha256_recorded": null,
+   "keys": [
+    "advisor_failed_turns",
+    "advisor_overrides",
+    "advisor_turns",
+    "buyer_fallback_turns",
+    "buyer_llm",
+    "cost_per_negotiation_usd",
+    "engine_only",
+    "fallback_reasons"
+   ]
+  },
+  {
+   "folder": "reports/live_activation_openai_gpt-oss-120b",
+   "provider_model": "see report.md",
+   "seller_sha256_recorded": null,
+   "keys": [
+    "advisor_failed_turns",
+    "advisor_overrides",
+    "advisor_turns",
+    "buyer_fallback_turns",
+    "buyer_llm",
+    "cost_per_negotiation_usd",
+    "engine_only",
+    "fallback_reasons"
+   ]
+  },
+  {
+   "folder": "reports/live_arena_allam",
+   "provider_model": "see report.md",
+   "seller_sha256_recorded": null,
+   "keys": [
+    "advisor_failed_turns",
+    "advisor_overrides",
+    "advisor_turns",
+    "buyer_fallback_turns",
+    "buyer_llm",
+    "cost_per_negotiation_usd",
+    "engine_only",
+    "fallback_reasons"
+   ]
+  }
+ ]
+}

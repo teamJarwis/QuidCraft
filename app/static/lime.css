@@ -1,0 +1,403 @@
+/* Lime layer: ink black #040404, white type, acid lime #D4FF24 as the single accent.
+   Colour roles (hierarchy, strongest first):
+   1. Acid lime  - only for the one thing to look at or press: our seller's figures, the primary action, the page you're on, focus.
+   2. White      - headings and key numbers (#f7f8f8), body text at 64%, labels and hints at 40%.
+   3. Graphite   - surfaces step up from the page: #040404 page -> #0d0d0d card -> #151515 raised, edges are 8% white hairlines.
+   4. Status     - amber #ffb020 for "careful / discount given", coral #ff5c5c for failures; never decorative.
+   Component feel borrowed from Kokonut UI / Watermelon UI: hairline borders with a lit top edge, a faint dot grid,
+   pill chips, mono eyebrow labels, and a lime glow only on hover/active of the primary button. */
+html body.night{--lime:#d4ff24;--lime-t:#d4ff24;--lime-ink:#040404;--lime-soft:rgba(212,255,36,.10);--lime-line:rgba(212,255,36,.32);
+  --amber:#ffb020;--raise2:#151515;--edge:inset 0 1px 0 rgba(var(--fgr),.055),inset 0 0 0 1px rgba(var(--fgr),.085);
+  --warning-ink:var(--amber);--gold:var(--amber);--gold-soft:rgba(255,176,32,.14);--accent-soft:rgba(var(--fgr),.06)}
+html body.night::selection,html body.night ::selection{background:var(--lime);color:var(--lime-ink)}
+html body.night :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* faint dot grid that fades out towards the bottom (Kokonut-style hero backdrop) */
+html body.night::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(var(--fgr),.07) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(120% 70% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 70% at 50% 0%,#000 30%,transparent 75%)}
+html body.night .bgwarp{opacity:.28}
+
+/* ---- top bar: black glass, white type, lime marks the current page ---- */
+html body.night header.top{background:rgba(7,7,7,.72)!important;box-shadow:var(--edge),0 18px 40px -22px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+html body.night .brand .mark{background:var(--lime);color:var(--lime-ink);box-shadow:0 0 0 1px rgba(212,255,36,.4),0 0 18px -4px rgba(212,255,36,.6)}
+html body.night nav .slider{background:rgba(var(--fgr),.07)!important;box-shadow:inset 0 0 0 1px rgba(var(--fgr),.06),inset 0 -2px 0 var(--lime)!important}
+html body.night nav a.on,html body.night nav .grp.on>.tab{color:var(--hi)}
+html body.night .menu{background:rgba(13,13,13,.94)!important;box-shadow:var(--edge),0 30px 60px -20px rgba(0,0,0,.9)!important;border-radius:16px}
+html body.night .menu a:hover{background:rgba(var(--fgr),.05)!important;box-shadow:inset 2px 0 0 var(--lime)}
+html body.night .rprog{background:var(--lime)}
+
+/* ---- surfaces: one card recipe everywhere (hairline + lit top edge) ---- */
+html body.night #view .chatcol,html body.night #view .pt,html body.night #view .kpis div,html body.night #view .sb,
+html body.night #view .hcard.base,html body.night #view .det,html body.night #view .chero,html body.night .pal .box{
+  background:linear-gradient(180deg,rgba(var(--fgr),.025),rgba(var(--fgr),0) 40%),var(--n1)!important;box-shadow:var(--edge),0 24px 48px -28px rgba(0,0,0,.95)!important}
+html body.night #view .chero.ch-can,html body.night #view .chero.ch-good,html body.night #view .hcard.ours,
+html body.night #view .tag-wrap .tag:not(.idle),html body.night #view .tag:not(.idle){
+  background:radial-gradient(110% 120% at 0% 0%,rgba(212,255,36,.13),transparent 52%),linear-gradient(180deg,#131313,#090909)!important;
+  box-shadow:inset 0 1px 0 rgba(var(--fgr),.06),inset 0 0 0 1px var(--lime-line),0 30px 60px -30px rgba(0,0,0,.95)!important}
+html body.night #view .chero.ch-warn{background:radial-gradient(110% 120% at 0% 0%,rgba(255,176,32,.14),transparent 52%),linear-gradient(180deg,#131313,#090909)!important;box-shadow:inset 0 0 0 1px rgba(255,176,32,.35)!important}
+html body.night #view .chero.ch-warn .cbig,html body.night #view .mt.m-disc b{color:var(--amber)!important}
+html body.night #view .citem.ch-lim .cmark{background:rgba(255,176,32,.14)!important;color:var(--amber)!important}
+html body.night #view .tag .now,html body.night #view .hcard.ours .hbig,html body.night .sb-row.ours .sb-num{color:var(--lime-t)!important;text-shadow:0 0 36px rgba(212,255,36,.28)}
+html body.night .sb-row.ours .sb-track i{background:linear-gradient(90deg,#a8cc12,var(--lime));box-shadow:0 0 18px -2px rgba(212,255,36,.55)}
+html body.night .sb-track{background:rgba(var(--fgr),.05);box-shadow:inset 0 0 0 1px rgba(var(--fgr),.05)}
+
+/* ---- buttons: lime = the main action, white = strong secondary, outline = the rest ---- */
+html body.night #view #rundemo,html body.night #view #runone,html body.night #view #runfair,html body.night #view .acts>button:not(.ghost):not(.go),
+html body.night #view .go,html body.night #view #qaccept{background:var(--lime)!important;color:var(--lime-ink)!important;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.18),0 8px 22px -12px rgba(212,255,36,.7)!important;transition:transform .18s ease,box-shadow .25s ease,background .2s}
+html body.night #view #rundemo:hover:not(:disabled),html body.night #view #runone:hover:not(:disabled),html body.night #view #runfair:hover:not(:disabled),
+html body.night #view .acts>button:not(.ghost):not(.go):hover:not(:disabled),html body.night #view .go:hover:not(:disabled),html body.night #view #qaccept:hover:not(:disabled){
+  background:#e1ff5c!important;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 4px rgba(212,255,36,.14),0 12px 30px -10px rgba(212,255,36,.75)!important}
+html body.night #view #send,html body.night #view #osend,html body.night #view #again{background:#f7f8f8!important;color:var(--lime-ink)!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15),0 8px 20px -14px rgba(255,255,255,.5)!important}
+html body.night #view #send:hover:not(:disabled),html body.night #view #osend:hover:not(:disabled){background:#fff!important;box-shadow:0 0 0 4px rgba(var(--fgr),.08)!important}
+html body.night #view button.ghost:hover:not(:disabled){box-shadow:inset 0 0 0 1px rgba(var(--fgr),.22)!important}
+html body.night #view .seg button.on{background:#f7f8f8!important;color:var(--lime-ink)!important}
+html body.night #view .tag .off{background:rgba(255,176,32,.12)!important;color:var(--amber)!important;box-shadow:inset 0 0 0 1px rgba(255,176,32,.4)}
+html body.night #view .hcard .win,html body.night #view .tag .steps li b{background:var(--lime)!important;color:var(--lime-ink)!important}
+html body.night #view .offerbar input[type=range]{accent-color:var(--lime-t)}
+
+/* ---- chips, pills, chat ---- */
+html body.night #view .chip,html body.night #view .sugg button,html body.night #view .chips button,html body.night #view .cnt{border-radius:999px}
+html body.night #view .chip:hover,html body.night #view .sugg button:hover,html body.night #view .chips button:hover{box-shadow:inset 0 0 0 1px var(--lime-line)!important;color:var(--hi)!important}
+html body.night #view .msg.b{background:#f7f8f8!important;color:var(--lime-ink)!important}
+html body.night #view .msg.s{background:var(--raise2)!important;box-shadow:var(--edge)!important}
+html body.night #view .row-s .av{background:linear-gradient(135deg,#1c2110,#0d0d0d)!important;color:var(--lime-t)!important;box-shadow:inset 0 0 0 1px var(--lime-line)}
+html body.night #view .mtc.on{background:var(--lime-soft)!important;border-color:var(--lime-t)!important;box-shadow:inset 0 0 0 1px var(--lime)!important}
+html body.night #view textarea:focus,html body.night #view input:not([type=range]):not([type=checkbox]):focus{box-shadow:0 0 0 3px rgba(212,255,36,.16)!important;border-color:var(--lime-line)!important;outline:0}
+
+/* ---- labels: mono eyebrows give the data a technical, ledger feel ---- */
+html body.night #view table th,html body.night .fgrid th,html body.night #view .cmpt th,html body.night .lg .lb,html body.night #view .stat em{
+  font-family:"JetBrains Mono","Cascadia Mono","Consolas",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+html body.night .lg .lb{font-size:11.5px;color:var(--iv2)}
+html body.night .lg b{color:var(--hi)}
+
+/* ---- scrollbars ---- */
+html body.night{scrollbar-color:rgba(var(--fgr),.18) transparent}
+html body.night ::-webkit-scrollbar-thumb{background:rgba(var(--fgr),.16);border-radius:8px}
+html body.night ::-webkit-scrollbar-thumb:hover{background:rgba(212,255,36,.5)}
+
+/* ---- Results cover: black card with lime light beams (Kokonut "beams" feel) instead of the jewel-tone painting ---- */
+html body.night[data-page="home"] #view .chatcol{background:#070707!important;color:var(--hi);
+  box-shadow:inset 0 1px 0 rgba(var(--fgr),.06),inset 0 0 0 1px rgba(var(--fgr),.08),0 30px 70px -34px rgba(0,0,0,.95)!important}
+html body.night[data-page="home"] #view .chatcol::before{background:
+    radial-gradient(34% 26% at 18% 12%,rgba(212,255,36,.30),transparent 70%),
+    linear-gradient(115deg,transparent 30%,rgba(212,255,36,.10) 42%,transparent 50%),
+    linear-gradient(115deg,transparent 55%,rgba(var(--fgr),.05) 62%,transparent 68%),
+    radial-gradient(50% 40% at 90% 95%,rgba(212,255,36,.12),transparent 72%),
+    #070707}
+html body.night[data-page="home"] #view .chatcol::after{background:
+    radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(0,0,0,.55) 100%),
+    radial-gradient(rgba(var(--fgr),.06) 1px,transparent 1.2px) 0 0/18px 18px}
+html body.night .cv-frame{border-color:rgba(var(--fgr),.14)!important;background:linear-gradient(180deg,rgba(var(--fgr),.02),rgba(0,0,0,.25))!important;border-radius:18px}
+html body.night .cv-team{color:rgba(255,255,255,.55);font:500 11.5px/1.3 "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+html body.night .cv-title{color:var(--hi)}
+html body.night .cv-lede{color:rgba(var(--fgr),.66)}
+html body.night .cv-cta{background:var(--lime);color:var(--lime-ink);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -12px rgba(212,255,36,.75)}
+html body.night .cv-cta:hover{background:#e1ff5c;box-shadow:0 0 0 4px rgba(212,255,36,.15),0 14px 32px -10px rgba(212,255,36,.8)}
+html body.night .cv-index{border-top-color:rgba(var(--fgr),.1)}
+html body.night .cv-index a{color:var(--hi)} html body.night .cv-index span{color:rgba(var(--fgr),.45)}
+html body.night .cv-index em{color:rgba(var(--fgr),.35);font:500 11px "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace}
+html body.night .cv-index a:hover em,html body.night .cv-index a:focus-visible em{color:var(--lime-t)}
+html body.night .cover a:focus-visible{outline-color:var(--lime-t)}
+
+/* ---- chapter bands on every other page: same black + lime beam recipe as the cover ---- */
+html body.night:not([data-page="home"]) #view .chatcol>.chathead{background:#070707;color:var(--hi)}
+html body.night:not([data-page="home"]) #view .chatcol>.chathead::before{background:var(--ed-lines-soft),
+    radial-gradient(36% 90% at 10% 0%,rgba(212,255,36,.26),transparent 72%),
+    linear-gradient(110deg,transparent 40%,rgba(212,255,36,.08) 55%,transparent 66%),
+    radial-gradient(50% 100% at 92% 110%,rgba(var(--fgr),.06),transparent 72%),#070707;
+  background-size:100% 100%,auto,auto,auto,auto}
+html body.night:not([data-page="home"]) #view .chatcol>.chathead::after{color:var(--lime-t);font:600 11px/1 "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;letter-spacing:.12em}
+html body.night:not([data-page="home"]) #view .chatcol>.chathead>b{color:var(--hi)}
+html body.night:not([data-page="home"]) #view .chatcol>.chathead>.muted{color:rgba(255,255,255,.55)}
+html body.night:not([data-page="home"]) #view .chatcol>.chathead .seg{background:rgba(var(--fgr),.06)!important;box-shadow:inset 0 0 0 1px rgba(var(--fgr),.1)!important}
+html body.night #view .dot{background:var(--lime)!important;box-shadow:0 0 0 3px rgba(212,255,36,.16),0 0 10px rgba(212,255,36,.6)}
+html body.night #view .chatcol>.chathead #again,html body.night #view .chathead button.ghost{background:#f7f8f8!important;color:var(--lime-ink)!important;box-shadow:none!important}
+html body.night .menu a .rn{color:rgba(var(--fgr),.35);font:500 11px "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace}
+html body.night .verdict{color:var(--iv2)}
+
+/* ================= fixes from the review photos ================= */
+/* top-bar menus: fully opaque (page text no longer shows through), open tab stays readable */
+html body.night .menu{background:#0d0d0d!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:60}
+html body.night nav .grp.open>.tab,html body.night nav .tab:hover,html body.night nav>a:hover{color:var(--hi)!important}
+html body.night nav .grp.open .chev{color:var(--lime-t)}
+html body.night .menu a{text-shadow:none!important}
+html body.night .menu a:hover,html body.night .menu a:focus-visible{background:#181818!important;box-shadow:inset 2px 0 0 var(--lime)}
+html body.night .menu a.on{background:#181818!important;color:var(--hi)!important}
+html body.night .menu a .rn{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(var(--fgr),.1)}
+html body.night .menu a:hover .rn{color:var(--lime-t);box-shadow:inset 0 0 0 1px var(--lime-line)}
+
+/* stamps: SOLD / PAID are wins, so lime; only FAILED is red */
+html body.night #view .stamp,html body.night #view .stamp.paid,html body.night #view .stamp:not(.paid):not(.failed){color:var(--lime-t)!important;border-color:var(--lime-t)!important;opacity:.92;text-shadow:none}
+html body.night #view .stamp.failed{color:#ff6b6b!important;border-color:#ff6b6b!important}
+/* "signed receipt · verified" pill: crisp lime outline instead of a muddy olive fill */
+html body.night #view .sigb{background:rgba(212,255,36,.08)!important;color:var(--lime-t)!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.45)!important}
+html body.night #view .sigb i{background:var(--lime)!important;color:var(--lime-ink)!important}
+html body.night #view button.sigb:hover:not(:disabled){background:rgba(212,255,36,.14)!important;color:var(--lime-t)!important}
+html body.night #view .sigb.bad{background:rgba(255,92,92,.1)!important;color:#ff8a8a!important;box-shadow:inset 0 0 0 1px rgba(255,92,92,.45)!important}
+html body.night #view .sigb.bad i{background:#ff5c5c!important;color:var(--hi)!important}
+
+/* cursor spotlight: soft white, rounded, never a muddy olive rectangle */
+html body.night .spot::before{background:radial-gradient(240px circle at var(--sx,50%) var(--sy,50%),rgba(var(--fgr),.055),transparent 65%)!important;border-radius:14px}
+html body.night #view .flow li,html body.night #view .citem{border-radius:14px}
+html body.night #view .flow li>b{color:var(--lime-t)!important}
+html body.night #view .citem .cmark,html body.night #view .cic,html body.night #view .citem.ch-guar .cmark{background:rgba(212,255,36,.07)!important;color:var(--lime-t)!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.4)!important}
+
+/* checkout sheet (lives outside #view, so it needs its own dark styling) */
+html body.night .overlay{background:rgba(0,0,0,.66)}
+html body.night .sheet{background:#0d0d0d;color:var(--hi);box-shadow:var(--edge),0 40px 90px -24px rgba(0,0,0,.95)}
+html body.night .sheet h3{color:var(--hi)} html body.night .sheet .lead,html body.night .sheet .fine,html body.night .sheet .note{color:var(--iv2)}
+html body.night .sheet .x{background:#181818;color:var(--iv2)} html body.night .sheet .x:hover:not(:disabled){background:#212121;color:var(--hi)}
+html body.night .sheet .order{background:#151515;box-shadow:inset 0 0 0 1px rgba(var(--fgr),.06)}
+html body.night .sheet .order .tot{border-top-color:rgba(var(--fgr),.08)} html body.night .sheet .order .tot b{color:var(--hi)}
+html body.night .methods label{border-color:rgba(var(--fgr),.1);background:transparent;color:var(--hi)}
+html body.night .methods label:hover{background:#151515!important;border-color:rgba(var(--fgr),.22)}
+html body.night .methods label:has(input:checked){border-color:var(--lime-t);background:rgba(212,255,36,.06)!important;box-shadow:0 0 0 3px rgba(212,255,36,.1)}
+html body.night .methods input{accent-color:var(--lime-t)} html body.night .methods b{color:var(--hi)} html body.night .methods small{color:var(--iv2)}
+html body.night .sheet .pay,html body.night .sheet #coretry{background:var(--lime)!important;color:var(--lime-ink)!important;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -12px rgba(212,255,36,.7)!important}
+html body.night .sheet .pay:hover:not(:disabled){background:#e1ff5c!important}
+html body.night .sheet button.ghost{background:transparent!important;color:var(--hi)!important;box-shadow:inset 0 0 0 1px rgba(var(--fgr),.14)!important}
+html body.night .sheet .spin{border-color:rgba(var(--fgr),.12);border-top-color:var(--lime-t)}
+html body.night #view button:disabled{opacity:.45}
+/* a disabled lime button (e.g. "Playing...") reads as a calm lime outline, not a muddy olive block */
+html body.night #view #rundemo:disabled,html body.night #view #runone:disabled,html body.night #view #runfair:disabled,html body.night #view .acts>button:not(.ghost):not(.go):disabled,html body.night #view .go:disabled,html body.night #view #qaccept:disabled{
+  opacity:1;background:rgba(212,255,36,.08)!important;color:var(--lime-t)!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.35)!important;transform:none}
+html body.night #view #send:disabled,html body.night #view #osend:disabled{opacity:1;background:#1d1d1d!important;color:rgba(var(--fgr),.4)!important;box-shadow:none!important}
+
+/* ================= aurora (from the older version), now in lime ================= */
+/* slow morphing colour inside the hero cards: four soft blobs that only move with transform (GPU-cheap),
+   tinted by the deal state, paused when off-screen, in a hidden tab, or with Motion off */
+html body.night{--aur-base:#0d0d0d;--aur-1:rgba(212,255,36,.22);--aur-2:rgba(var(--fgr),.07);--aur-3:rgba(150,190,20,.16);--aur-4:rgba(212,255,36,.10)}
+.aur-host{position:relative;isolation:isolate;overflow:hidden}
+.aur-host>.aur{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--aur-base);pointer-events:none;overflow:hidden}
+.aur i{position:absolute;width:75%;height:140%;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0%,transparent 100%);will-change:transform}
+.aur i:nth-child(1){--c:var(--aur-1);left:-22%;top:-55%} .aur i:nth-child(2){--c:var(--aur-2);right:-22%;top:-40%}
+.aur i:nth-child(3){--c:var(--aur-3);left:8%;bottom:-80%} .aur i:nth-child(4){--c:var(--aur-4);right:-12%;bottom:-70%;width:60%}
+html body.night .aur-host[data-aur="rej"]{--aur-1:rgba(255,92,92,.20);--aur-3:rgba(255,92,92,.10);--aur-4:rgba(255,140,120,.08)}
+html body.night .aur-host[data-aur="exp"]{--aur-1:rgba(255,176,32,.18);--aur-3:rgba(255,176,32,.09);--aur-4:rgba(255,210,120,.07)}
+@media (prefers-reduced-motion:no-preference){
+  .aur i:nth-child(1){animation:aurA 19s ease-in-out infinite alternate} .aur i:nth-child(2){animation:aurB 23s ease-in-out infinite alternate}
+  .aur i:nth-child(3){animation:aurC 29s ease-in-out infinite alternate} .aur i:nth-child(4){animation:aurD 31s ease-in-out infinite alternate}
+  .aur i{animation-delay:calc(var(--t,0) * -1s)!important}}
+@keyframes aurA{to{transform:translate3d(14%,10%,0) scale(1.1)}} @keyframes aurB{to{transform:translate3d(-12%,12%,0) scale(1.06)}}
+@keyframes aurC{to{transform:translate3d(10%,-10%,0) scale(1.08)}} @keyframes aurD{to{transform:translate3d(-14%,-8%,0) scale(1.05)}}
+body.motion-off .aur i,body.tab-hidden .aur i,.aur.off i,body.motion-off .bgfx i,body.tab-hidden .bgfx i{animation-play-state:paused!important}
+html body.night #view .tag-wrap .tag.aur-host,html body.night #view .tag.aur-host,html body.night #view .chero.aur-host,html body.night #view .hcard.ours.aur-host{background:transparent!important}
+
+/* page background effect: two slow lime light pools and a soft white one drifting behind everything */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.bgfx i{position:absolute;border-radius:50%;will-change:transform}
+.bgfx i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-38vmax;background:radial-gradient(closest-side,rgba(212,255,36,.075),transparent)}
+.bgfx i:nth-child(2){width:60vmax;height:60vmax;right:-28vmax;bottom:-34vmax;background:radial-gradient(closest-side,rgba(212,255,36,.05),transparent)}
+.bgfx i:nth-child(3){width:46vmax;height:46vmax;left:40%;top:30%;background:radial-gradient(closest-side,rgba(var(--fgr),.028),transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .bgfx i:nth-child(1){animation:bgA 34s ease-in-out infinite alternate} .bgfx i:nth-child(2){animation:bgB 41s ease-in-out infinite alternate}
+  .bgfx i:nth-child(3){animation:bgC 47s ease-in-out infinite alternate}}
+@keyframes bgA{to{transform:translate3d(18vmax,14vmax,0) scale(1.15)}} @keyframes bgB{to{transform:translate3d(-16vmax,-12vmax,0) scale(1.1)}}
+@keyframes bgC{to{transform:translate3d(-22vmax,-10vmax,0) scale(.85)}}
+body.intro-on .bgfx{visibility:hidden}
+
+/* the Motion on/off pill (also from the older version) */
+#motionbtn{position:fixed;right:16px;bottom:14px;z-index:45;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:999px;
+  background:rgba(13,13,13,.9)!important;color:var(--iv2,#aaa)!important;font:600 12px var(--font);box-shadow:inset 0 0 0 1px rgba(var(--fgr),.1),0 8px 18px -12px #000!important}
+#motionbtn:hover:not(:disabled){color:var(--hi)!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.4)!important}
+#motionbtn i{width:8px;height:8px;border-radius:50%;background:#d4ff24;box-shadow:0 0 8px rgba(212,255,36,.7)}
+body.motion-off #motionbtn i{background:#5f5f5f;box-shadow:none}
+@media (prefers-reduced-motion:reduce){#motionbtn{display:none}}
+
+/* ---- intro: lime doorway on black ---- */
+.warp .word{color:#f7f8f8}
+.warp .wtag{color:rgba(255,255,255,.7)}
+.warp .enter-cta small{color:rgba(255,255,255,.5)}
+
+/* ================= v5.23 polish: size, type rhythm, scrolling, charts ================= */
+/* everything a little smaller: the whole UI at 90%; full-height panels divide by the same factor so they still fill the screen */
+html{zoom:.9;--vh:calc(100vh / .9);--dvh:calc(100dvh / .9)}
+
+/* ---- text spacing: one sans family, normal word spacing, readable line heights, display type only slightly tight ---- */
+html body.night{--ed-serif:var(--font);letter-spacing:0;word-spacing:normal;line-height:1.55;font-kerning:normal;text-rendering:optimizeLegibility}
+html body.night :is(p,li,small,.muted,.why,.lead,.note,.fine,.hint,.stage-note,.verdict,.cv-lede,.mh,.msg){letter-spacing:0;word-spacing:normal;line-height:1.55}
+html body.night .msg{line-height:1.5}
+html body.night :is(h1,h2,h3,h4,.lh,.sb-name,.flow strong,.claim h1){letter-spacing:-.012em!important;line-height:1.25!important}
+html body.night section.col h4,html body.night .col h4,html body.night .det h4,html body.night .hcol h4{letter-spacing:-.012em!important;line-height:1.25!important}
+html body.night #view :is(.tag .now,.hbig,.chero .cbig,.pt b,.sb-num,.lg b,.mt b,.kpis b,.sb-lead b,.order .tot b,.sav .savebig b,.citem .cval,.amt){letter-spacing:-.022em!important;line-height:1.06!important}
+html body.night .cv-title{letter-spacing:-.028em!important;line-height:1.04!important}
+html body.night:not([data-page="home"]) #view .chatcol>.chathead>b{letter-spacing:-.028em!important;line-height:1.05!important}
+html body.night .sb-lead p,html body.night .verdict{font-size:15px;line-height:1.5}
+html body.night .flow li>b{font:700 22px/1 var(--display)!important;letter-spacing:-.01em}
+html body.night .cv-index b{line-height:1.25!important;letter-spacing:-.01em}
+html body.night :is(button,.chip,.tab,nav a){letter-spacing:0;word-spacing:normal}
+
+/* ---- scrolling: smooth, slim lime-on-hover scrollbars, contained panels, edges that fade only once there is more to scroll ---- */
+html{scroll-behavior:smooth;scrollbar-width:thin!important;scrollbar-color:rgba(255,255,255,.18) transparent}
+html body.night #view :is(.side,.chat,.rlist,.list){scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent;scroll-padding:16px}
+html body.night #view :is(.side,.chat,.rlist,.list):hover{scrollbar-color:rgba(212,255,36,.55) transparent}
+@property --qc-ft{syntax:"<length>";inherits:false;initial-value:0px}
+@property --qc-fb{syntax:"<length>";inherits:false;initial-value:0px}
+@supports (animation-timeline:scroll()){
+  html body.night #view :is(.side,.chat){
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--qc-ft),#000 calc(100% - var(--qc-fb)),transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 var(--qc-ft),#000 calc(100% - var(--qc-fb)),transparent 100%);
+    animation:qcEdge linear both;animation-timeline:scroll(self)}
+  @keyframes qcEdge{0%{--qc-ft:0px;--qc-fb:26px}8%{--qc-ft:26px;--qc-fb:26px}92%{--qc-ft:26px;--qc-fb:26px}100%{--qc-ft:26px;--qc-fb:0px}}
+}
+html body.night .rprog{height:2px;box-shadow:0 0 10px rgba(212,255,36,.6)}
+
+/* ---- charts ---- */
+html body.night #view .qc-chart{overflow:visible}
+html body.night #view .qc-chart text{font:500 10.5px "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace!important;fill:var(--iv3)!important;letter-spacing:.02em}
+html body.night #view .qc-chart .qc-val{font:700 12.5px var(--font)!important;fill:#d4ff24!important;letter-spacing:0}
+html body.night #view .qc-chart .qc-floor-t{fill:#ff8a8a!important}
+.qc-grid{stroke:rgba(255,255,255,.06);stroke-dasharray:2 5}
+.qc-line{fill:none;stroke:#d4ff24;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(212,255,36,.45))}
+.qc-bid{fill:none;stroke:rgba(255,255,255,.72);stroke-width:1.7;stroke-dasharray:5 4;stroke-linecap:round;stroke-linejoin:round}
+.qc-dot{fill:#d4ff24;stroke:#040404;stroke-width:2}
+.qc-bdot{fill:#0d0d0d;stroke:rgba(255,255,255,.85);stroke-width:1.6}
+.qc-list{stroke:rgba(255,255,255,.3);stroke-dasharray:1 4;stroke-linecap:round}
+.qc-floor{stroke:#ff5c5c;stroke-width:1.3;stroke-dasharray:6 4}
+.qc-zone{fill:rgba(255,92,92,.055)}
+.qc-tick{stroke:rgba(255,255,255,.16)}
+.qc-end{fill:#d4ff24;stroke:#040404;stroke-width:2}
+.qc-pulse{fill:rgba(212,255,36,.22);transform-box:fill-box;transform-origin:center;animation:qcPulse 2.4s ease-out infinite}
+@keyframes qcPulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+body.motion-off .qc-pulse,body.tab-hidden .qc-pulse{animation-play-state:paused}
+.qc-dot,.qc-bdot{transition:r .15s ease} .qc-dot:hover{r:6} .qc-bdot:hover{r:5.5}
+.qc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:11.5px;color:var(--iv2)}
+.qc-legend span{display:inline-flex;align-items:center;gap:7px}
+.qc-legend i{display:inline-block;width:16px;height:0}
+.qc-legend i.s{height:3px;border-radius:3px;background:#d4ff24;box-shadow:0 0 8px rgba(212,255,36,.6)}
+.qc-legend i.b{border-top:2px dashed rgba(255,255,255,.75)}
+.qc-legend i.f{border-top:2px dashed #ff5c5c}
+@media (prefers-reduced-motion:reduce){.qc-pulse{animation:none;opacity:0}}
+
+/* bar charts (analytics / financials): lime for profit, frosted white for revenue, rounded tops, a faint ruled plot */
+html body.night{--chart-revenue:#ffffff;--chart-profit:#d4ff24}
+html body.night #view .c3-plot{background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),rgba(255,255,255,.055) calc(25% - 1px) 25%)!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:14px 14px 0 0}
+html body.night #view .b3{border-radius:8px 8px 2px 2px!important;transition:filter .2s ease,transform .2s ease}
+html body.night #view .b3-green{background:linear-gradient(180deg,#e6ff70 0%,#d4ff24 45%,#a6d000 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 22px -6px rgba(212,255,36,.6)!important}
+html body.night #view .b3-grey{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.16))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
+html body.night #view .b3-violet{background:linear-gradient(180deg,#a2a2a2,#404040)!important}
+html body.night #view .b3:hover{filter:brightness(1.12)!important;transform:translateY(-2px)}
+html body.night #view .b3 em{font:600 10.5px "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace!important;color:var(--iv)!important;letter-spacing:.01em}
+html body.night #view .c3-leg i.b3-green{background:#d4ff24!important;box-shadow:0 0 8px rgba(212,255,36,.5)} html body.night #view .c3-leg i.b3-grey{background:rgba(255,255,255,.5)!important}
+html body.night #view .c3-lab span{font-size:11.5px;font-weight:600;letter-spacing:0}
+html body.night #view .stack .c{background:rgba(255,255,255,.3)!important}
+/* explanatory notes and feedback cards had a light lavender fill left from the light design */
+/* note boxes: one consistent style (dark card, hairline, thin lime edge, real padding) */
+html body.night #view .why{background:#151515!important;color:var(--iv2)!important;border-radius:12px!important;padding:10px 14px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 2px 0 0 rgba(212,255,36,.55)!important}
+/* where the design means a plain sentence (summaries above lists and charts) it stays plain text: no box, no oval */
+html body.night #view :is(.split,.col) .why{background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html body.night #view .fb:hover{background:rgba(255,255,255,.05)!important}
+
+/* ---- custom scroll rail + "Scroll" cue (aura.js) replace the native scrollbars in the two scroll panels ---- */
+html body.night #view .qc-scroll{scrollbar-width:none!important}
+html body.night #view .qc-scroll::-webkit-scrollbar{display:none}
+.qc-rail{position:absolute;z-index:6;width:4px;border-radius:4px;background:rgba(255,255,255,.05);opacity:0;pointer-events:none;
+  transition:opacity .4s ease,width .2s ease,margin .2s ease}
+.qc-rail.on,.qc-rail.drag{opacity:1}
+.qc-rail i{position:absolute;left:0;right:0;top:0;border-radius:4px;background:linear-gradient(180deg,#eaff7a,#d4ff24 55%,#a8d000);
+  box-shadow:0 0 10px rgba(212,255,36,.55);will-change:transform;pointer-events:auto;cursor:grab}
+.qc-rail.drag i{cursor:grabbing}
+.qc-rail.on:hover,.qc-rail.drag{width:6px;margin-left:-1px}
+.qc-cue{position:absolute;z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 12px;border:0;border-radius:999px;
+  background:rgba(13,13,13,.82)!important;color:#d4ff24!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.35),0 10px 24px -12px #000!important;
+  font:600 10.5px/1 "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace!important;letter-spacing:.1em;text-transform:uppercase;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:opacity .35s ease,transform .35s ease,box-shadow .2s}
+.qc-cue:hover{box-shadow:inset 0 0 0 1px rgba(212,255,36,.7),0 0 18px -4px rgba(212,255,36,.6)!important}
+.qc-cue svg{animation:qcBob 1.6s ease-in-out infinite}
+.qc-cue.hide{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+@keyframes qcBob{50%{transform:translateY(2px)}}
+body.motion-off .qc-cue svg{animation:none}
+
+/* content glides in as it scrolls into view (scroll-driven, no JS, no work while idle) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    html body.night #view .side>:not(.stage-top):not(.jumps):not(.qc-rail):not(.qc-cue){animation:qcRise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes qcRise{from{opacity:0;transform:translate3d(0,26px,0) scale(.985)}}
+  }
+}
+
+/* ================= composer, mic, voice options, cart (Negotiate) ================= */
+/* mic: quiet glass button; hover turns lime (it used to go white-on-white and the icon vanished); recording = coral pulse */
+html body.night #view .input .mic{background:rgba(255,255,255,.06)!important;color:rgba(255,255,255,.82)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important;border:0}
+html body.night #view .input .mic svg{stroke:currentColor!important}
+html body.night #view .input .mic:hover:not(:disabled),html body.night #view .input .mic:focus-visible{background:rgba(212,255,36,.12)!important;color:#d4ff24!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.5),0 0 16px -4px rgba(212,255,36,.5)!important}
+html body.night #view .input .mic:hover:not(:disabled) svg,html body.night #view .input .mic:focus-visible svg{stroke:#d4ff24!important}
+html body.night #view .input .mic.on,html body.night #view .input .mic.on:hover{background:#ff5c5c!important;color:#fff!important;box-shadow:0 0 0 4px rgba(255,92,92,.18)!important}
+html body.night #view .input .mic.on svg{stroke:#fff!important}
+
+/* message box */
+html body.night #view .input textarea{background:#131313!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:14px!important;color:#f7f8f8!important;transition:border-color .2s,box-shadow .2s}
+html body.night #view .input textarea:focus{border-color:rgba(212,255,36,.5)!important;box-shadow:0 0 0 3px rgba(212,255,36,.12)!important;outline:0}
+
+/* "Voice options": readable, lime on hover (it used to turn black on black) */
+html body.night #view .vset,html body.night #view button.vset{color:var(--iv2)!important;background:none!important;box-shadow:none!important;font-weight:600}
+html body.night #view button.vset:hover:not(:disabled),html body.night #view button.vset:focus-visible,html body.night #view .vset[aria-expanded="true"]{color:#d4ff24!important;text-decoration:underline;text-decoration-color:rgba(212,255,36,.5);text-underline-offset:4px}
+html body.night #view .vline{color:var(--iv3)}
+html body.night #view .voicebar .vstate.live{color:#ff6b6b}
+/* the voice settings popover: dark card instead of a white box */
+html body.night #view .voicebar.open{background:#0d0d0d!important;color:#f7f8f8;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -18px #000!important}
+html body.night #view .voicebar input[type=checkbox]{accent-color:#d4ff24}
+html body.night #view .voicebar .vvoice,html body.night #view .voicebar .vtest{background:#151515!important;color:#f7f8f8!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px}
+html body.night #view .voicebar .vtest:hover{border-color:rgba(212,255,36,.5)!important;color:#d4ff24!important}
+
+/* cart: a proper card with the lime "Start negotiating" as the one main action */
+html body.night #view .cart{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),#121212!important;border:0!important;border-radius:16px!important;padding:12px 14px!important;gap:10px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.08),0 16px 34px -22px #000!important}
+html body.night #view .cartline span{color:#f7f8f8;font-weight:600}
+html body.night #view .cartline label{color:var(--iv3);font:600 10.5px "JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+html body.night #view .cartline input{width:58px!important;height:30px;padding:0 8px!important;background:#181818!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;color:#fff!important;font:600 13px var(--font);text-align:center}
+html body.night #view .cartline input:focus{border-color:rgba(212,255,36,.6)!important;box-shadow:0 0 0 3px rgba(212,255,36,.14)!important;outline:0}
+html body.night #view .cartfoot{border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
+html body.night #view .cartfoot .muted{color:var(--iv2)!important;font-size:12.5px}
+html body.night #view .cart button.ghost{height:30px;border-radius:999px!important;padding:0 14px}
+html body.night #view .cart button.ghost:hover:not(:disabled){box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important;background:rgba(255,255,255,.05)!important}
+html body.night #view #cartgo{background:#d4ff24!important;color:#040404!important;font-weight:700;border-radius:999px!important;height:32px;padding:0 16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px -12px rgba(212,255,36,.75)!important;transition:transform .18s ease,box-shadow .25s ease,background .2s}
+html body.night #view #cartgo:hover:not(:disabled){background:#e1ff5c!important;transform:translateY(-1px);box-shadow:0 0 0 4px rgba(212,255,36,.14),0 12px 28px -10px rgba(212,255,36,.8)!important}
+html body.night #view #pick{border-radius:999px!important}
+html body.night #view #pick:hover:not(:disabled){box-shadow:inset 0 0 0 1px rgba(212,255,36,.45)!important;color:#d4ff24!important}
+html body.night #view .shelf .pc .addchip{color:#d4ff24!important}
+/* brand logo: the neon human + agent mark (static/logo.jpg), a circle on the black nav */
+html body .brand img.mark.logo,html body.night .brand img.mark.logo{display:block;width:42px;height:42px;padding:0;border-radius:50%;object-fit:cover;background:#000;
+  box-shadow:0 0 0 1px rgba(57,255,20,.28),0 0 16px -3px rgba(57,255,20,.55);transition:box-shadow .3s ease,transform .3s ease}
+html body .brand:hover img.mark.logo{box-shadow:0 0 0 1px rgba(57,255,20,.5),0 0 22px -2px rgba(57,255,20,.75);transform:rotate(-4deg) scale(1.04)}
+@media (prefers-reduced-motion:reduce){html body .brand:hover img.mark.logo{transform:none}}
+/* speed: long lists (210 transactions, 100 products) skip layout and paint for rows that are off screen */
+.mlist>.mtc:nth-child(n+13){content-visibility:auto;contain-intrinsic-size:auto 66px}
+/* phones and narrow tablets: panels stack and the page itself scrolls, so the in-panel scroll cue would only cover content */
+@media (max-width:900px){.qc-cue{display:none!important}}
+
+/* ---- mono-neon: black, white and neon only (no grey, blue or purple tints) ---- */
+/* "Where the price can go": cost white, profit at the floor neon, room to negotiate white hatching */
+html body .band{gap:4px;height:16px;border-radius:999px;overflow:visible;box-shadow:none!important;background:transparent}
+html body .band i{border-radius:999px!important;background-image:none!important}
+html body .band i.b-cost{background:#ffffff!important}
+html body .band i.b-prof{background:#d4ff24!important;box-shadow:0 0 14px -2px rgba(212,255,36,.65)}
+html body .band i.b-room{background:repeating-linear-gradient(135deg,#ffffff 0 3px,transparent 3px 7px)!important;box-shadow:inset 0 0 0 1.5px #ffffff}
+
+/* Signed offer card: everything sits inside a rounded panel, ticks are round neon badges */
+html body.night #view .proofcard,html body.night .detbody .proofcard{padding:18px 20px 16px!important;border-radius:26px!important;
+  background:#0a0a0a!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.22),0 18px 40px -26px rgba(0,0,0,.9)!important;overflow:hidden}
+html body.night #view .proofcard h4{margin-top:0}
+html body.night #view .proofcard .steps{margin:10px 0 4px;display:grid;gap:6px}
+html body.night #view .proofcard .steps li{display:flex;align-items:center;gap:10px;padding:2px 0;color:#f7f8f8}
+html body svg.ic.ok,html body svg.ic.bad{box-sizing:border-box;width:20px!important;height:20px!important;padding:4px;border-radius:50%;flex:none;stroke-width:3}
+html body svg.ic.ok{background:#d4ff24!important;color:#030303!important;box-shadow:0 0 12px -3px rgba(212,255,36,.7)}
+html body svg.ic.bad{background:#ff5c5c!important;color:#030303!important}
+html body.night #view .proofcard pre.proofjson{background:#000!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:16px}
+html body.night #view .hcard.base{color:rgba(255,255,255,.72)!important}
+html body.night .gapbar{background:rgba(255,255,255,.1)!important}
+/* chart bars: revenue / other side in solid white, ours in neon, the third series as white hatching (no grey fades) */
+html body.night #view .b3-grey,html body.night #view .c3-leg i.b3-grey{background:#ffffff!important;box-shadow:none!important}
+html body.night #view .b3-violet{background:repeating-linear-gradient(135deg,#ffffff 0 3px,transparent 3px 7px)!important;box-shadow:inset 0 0 0 1.5px #ffffff!important}
+html body.night #view .sb-row.base .sb-track i{background:repeating-linear-gradient(135deg,#ffffff 0 4px,transparent 4px 9px)!important;box-shadow:inset 0 0 0 1.5px #ffffff}
+html body.night #view .sb-row.base .sb-num{color:#ffffff!important}
+html body.night #view path.qc-bid{stroke:#ffffff!important}
+/* No drag-to-select highlighting anywhere on the page; typing fields still select and edit normally */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"],[contenteditable="true"] *{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;user-drag:none}

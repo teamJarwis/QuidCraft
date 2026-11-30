@@ -1,0 +1,236 @@
+/* Night theme: the Results scoreboard, the night palette on every tab, and the page-opening choreography. */
+/* ================= Results page: the night scoreboard =================
+   The doorway's night sky carries on behind the page (the warp, slowed to a drift, in warm ivory), but the page itself
+   is a scoreboard, not a glow effect: a race of two bars, one big lead figure, and a ledger whose proof is counted out
+   in dots. Colours are festival pigments rather than neon: marigold for our seller, peacock for "proved", vermilion for
+   the baseline's failures, lapis and ivory for the rest. Now the whole site's theme: body.night is set on every page. */
+body.night{--n0:#040404;--n1:#0d0d0d;--iv:#f7f8f8;--iv2:rgba(var(--fgr),.64);--iv3:rgba(var(--fgr),.40);--ln:rgba(var(--fgr),.085);
+  --mg:#d4ff24;--pk:#d4ff24;--fgr:255,255,255;--mg-t:#d4ff24;--pk-t:#d4ff24;--hi:#fff;--vm:#ff5c5c;--lp:#a2a2a2;
+  background:radial-gradient(60% 45% at 50% -12%,rgba(212,255,36,.07) 0%,rgba(212,255,36,0) 70%),var(--n0) fixed!important;color-scheme:dark}
+body.night::before{opacity:.35}
+.bgwarp{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+body.night .bgwarp{opacity:.55}
+
+/* top bar: dark glass, ivory type, marigold underline for the page you're on */
+body.night header.top{background:rgba(9,9,9,.72)!important;box-shadow:inset 0 0 0 1px var(--ln),0 18px 40px -20px rgba(0,0,0,.8)!important}
+body.night header.top::after,body.night header.top::before{opacity:0}
+body.night .brand{color:var(--iv)} body.night .brand .nm::after{color:var(--iv3)}
+body.night .brand .mark{background:var(--mg);color:var(--n0)}
+body.night nav a,body.night nav .tab{color:var(--iv2)}
+body.night nav a:hover,body.night nav a.on,body.night nav .grp.on>.tab{color:var(--iv)}
+body.night nav .slider{background:rgba(212,255,36,.14);box-shadow:inset 0 -2px 0 var(--mg)}
+body.night .kbtn{background:rgba(var(--fgr),.08);color:var(--iv2)} body.night .kbtn kbd{background:rgba(var(--fgr),.12);color:var(--iv);box-shadow:none}
+body.night .rprog{background:var(--mg);box-shadow:none}
+
+/* right panel base */
+body.night #view .side{--ink:var(--iv);--muted:var(--iv2);--rule:var(--ln);--sheet:transparent;color:var(--iv);scrollbar-color:var(--iv3) transparent}
+body.night #view .side .stat{background:transparent;color:var(--iv);box-shadow:inset 0 0 0 1px var(--ln)}
+body.night #view .side .stat i{background:var(--pk);box-shadow:0 0 0 4px rgba(212,255,36,.2)}
+body.night #view .side .stat em{border-left-color:var(--ln);color:var(--iv2)}
+body.night #view .side .muted{color:var(--iv2)}
+body.night #view .side .jumps button{background:transparent;color:var(--iv2);box-shadow:inset 0 0 0 1px var(--ln)}
+body.night #view .side .jumps button:hover{background:var(--iv);color:var(--n0)}
+
+/* ---- the race ---- */
+.sb{margin-top:6px;padding:22px 24px 0;border-radius:20px;background:var(--n1);box-shadow:inset 0 0 0 1px var(--ln)}
+.sb-row{display:grid;grid-template-columns:minmax(180px,250px) 1fr auto;align-items:center;column-gap:20px;padding:6px 0}
+.sb-name{font:700 15px/1.2 var(--display);color:var(--iv)} .sb-name small{display:block;margin-top:3px;font:400 12.5px/1.3 var(--font);color:var(--iv2)}
+.sb-track{position:relative;height:16px;border-radius:3px;background:rgba(var(--fgr),.06)}
+.sb-track i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;transform-origin:0 50%}
+.sb-row.ours .sb-track i{background:var(--mg)}
+.sb-row.base .sb-track i{background:repeating-linear-gradient(135deg,rgba(var(--fgr),.42) 0 6px,rgba(var(--fgr),.24) 6px 12px)}
+.sb-num{font:800 clamp(44px,4.6vw,72px)/1 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.sb-row.ours .sb-num{color:var(--mg-t)} .sb-row.base .sb-num{color:var(--iv3)}
+.sb-lead{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:16px;margin:16px -24px 0;padding:16px 24px 18px;border-top:1px solid var(--ln)}
+.sb-lead b{font:800 30px/1 var(--display);letter-spacing:-.03em;color:var(--iv)}
+.sb-lead p{margin:0;font:400 17px/1.4 var(--ed-serif);color:var(--iv2)} .sb-lead p em{font-style:normal;color:var(--iv)}
+.sb.enter .sb-track i{animation:sbGrow 1.3s cubic-bezier(.2,.8,.2,1) both} .sb.enter .sb-row.base .sb-track i{animation-delay:.18s}
+.sb.enter .sb-lead{animation:edFade .8s var(--ed-ease) .9s both}
+@keyframes sbGrow{from{transform:scaleX(0)}}
+
+/* ---- the ledger: four proofs, counted out in dots ---- */
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.lg>div{padding:18px 18px 16px;display:grid;align-content:start;gap:4px;min-width:0}
+.lg>div+div{border-left:1px solid var(--ln)}
+.lg b{font:800 clamp(36px,3.4vw,52px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--iv)}
+.lg b i{font-style:normal;font-size:.42em;letter-spacing:0;color:var(--iv3);margin-left:2px}
+.lg .lb{font:700 14px var(--display);color:var(--iv)} .lg small{font-size:12.5px;color:var(--iv2)}
+.lg .dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.lg .dots s{width:7px;height:7px;border-radius:50%;text-decoration:none}
+.lg .dots s.y{background:var(--pk)} .lg .dots s.n{box-shadow:inset 0 0 0 1.5px var(--vm)} .lg .dots s.f{background:var(--iv);opacity:.85}
+.lg .dots.sm{display:grid;grid-template-columns:repeat(20,5px);gap:4px} .lg .dots.sm s{width:5px;height:5px} .lg .zero{color:var(--pk-t)}
+.lg.enter .dots s{animation:dotIn .4s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.35s + var(--k)*22ms)}
+@keyframes dotIn{from{transform:scale(0);opacity:0}}
+@media (max-width:1180px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}.lg>div:nth-child(3){border-left:0}.lg>div:nth-child(n+3){border-top:1px solid var(--ln)}}
+@media (max-width:640px){.sb-row{grid-template-columns:1fr auto;row-gap:8px}.sb-track{grid-column:1/-1;grid-row:2}.sb{padding:18px 16px 0}.sb-lead{margin:14px -16px 0;padding:14px 16px}}
+
+/* ---- sections below: same night, ruled like a ledger ---- */
+body.night #view .side section.col h4{color:var(--iv)!important}
+body.night #view .side .cnt{background:transparent;color:var(--iv2);box-shadow:inset 0 0 0 1px var(--ln)}
+body.night .fgrid th{color:var(--iv3)!important}
+body.night .fgrid td{color:var(--iv);background:transparent;border-top:1px solid var(--ln)}
+body.night .fgrid tbody tr:hover td{background:rgba(var(--fgr),.04)}
+body.night .dl{background:transparent!important;box-shadow:none!important;font-weight:700;padding-left:14px;position:relative}
+body.night .dl::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%}
+body.night .dl.up{color:var(--mg-t)} body.night .dl.up::before{background:var(--mg)}
+body.night .dl.eq{color:var(--iv2)} body.night .dl.eq::before{box-shadow:inset 0 0 0 1.5px var(--iv3)}
+body.night .dl.dn{color:var(--vm)} body.night .dl.dn::before{background:var(--vm)}
+body.night .flow li{background:transparent;box-shadow:none;border-top:1px solid var(--ln);border-radius:0}
+body.night .flow li>b{background:transparent;color:var(--mg-t);font:400 28px/1 var(--ed-serif);width:auto;height:auto;justify-self:start;place-self:start;text-align:left;box-shadow:none}
+body.night .flow li:last-child>b{background:transparent;color:var(--pk-t)}
+body.night .flow li:not(:last-child)::after{display:none}
+body.night .flow strong{color:var(--iv)} body.night .flow span{color:var(--iv2)}
+body.night .citem{border-top-color:var(--ln)}
+body.night .citem.ch-guar .cmark{background:transparent;color:var(--pk-t);box-shadow:inset 0 0 0 1.5px rgba(212,255,36,.5)}
+body.night .citem p{color:var(--iv)}
+body.night .stage-note{color:var(--iv2)}
+body.night .spot::before{background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(212,255,36,.12),transparent 60%)}
+@media (prefers-reduced-motion:reduce){.sb.enter .sb-track i,.sb.enter .sb-lead,.lg.enter .dots s{animation:none}}
+
+/* ================= The night theme on every tab =================
+   Same tokens the light design was built on, re-pointed at night pigments, so most components follow automatically;
+   the overrides below catch the pieces that had their own hard-coded light colours. */
+body.night{--paper:var(--n0);--sheet:var(--n1);--raise:rgba(var(--fgr),.06);--ink:var(--iv);--muted:var(--iv2);--rule:var(--ln);
+  --accent:var(--iv);--accent-deep:#fff;--accent-ink:var(--n0);--accent-soft:rgba(var(--fgr),.08);--accent-line:var(--ln);
+  --tag:#161b07;--tag-ink:var(--iv);--text-faint:var(--iv3);--success-ink:#d4ff24;--accept-ink:#d4ff24;--warning-ink:var(--mg);
+  --danger-ink:#ff8a8a;--gold:var(--mg);--green:#d4ff24;--green-soft:rgba(212,255,36,.18);--gold-soft:rgba(212,255,36,.16);--red:var(--vm);--red-soft:rgba(255,92,92,.16);
+  --shadow:0 1px 0 rgba(var(--fgr),.04) inset,0 20px 40px -24px rgba(0,0,0,.7);--shadow-lg:0 30px 60px -30px rgba(0,0,0,.8);color:var(--iv)}
+
+/* -- surfaces: columns, chat, composer -- */
+body.night #view .chatcol{background:var(--n1)!important;box-shadow:inset 0 0 0 1px var(--ln),0 30px 60px -30px rgba(0,0,0,.8)!important;color:var(--iv)}
+body.night #view .chatcol>.chathead:not([data-n]){background:transparent}
+body.night[data-page="negotiate"] #view .chatcol>.chathead,body.night #view .chathead{border-bottom-color:var(--ln)}
+body.night #view .chat,body.night #view .composer,body.night #view .activity{background:transparent!important;color:var(--iv)}
+body.night #view .composer{border-top:1px solid var(--ln)}
+body.night #view .activity{color:var(--iv2)}
+body.night #view textarea,body.night #view input:not([type=range]):not([type=checkbox]),body.night #view select{background:rgba(var(--fgr),.06)!important;color:var(--iv)!important;border-color:var(--ln)!important;box-shadow:none!important}
+body.night #view textarea::placeholder,body.night #view input::placeholder{color:var(--iv3)}
+
+body.night #view .composer::before{background:linear-gradient(180deg,rgba(9,9,9,0),var(--n1))!important}
+body.night #view .stamp{color:#ff6b6b!important;border-color:#ff6b6b!important;opacity:.95}
+/* -- buttons -- */
+body.night #view button.ghost,body.night #view .ghost{background:transparent!important;color:var(--iv)!important;box-shadow:inset 0 0 0 1px var(--ln)!important;border-color:var(--ln)!important}
+body.night #view button.ghost:hover:not(:disabled){background:rgba(var(--fgr),.08)!important}
+body.night #view #send,body.night #view #osend,body.night #view #rundemo,body.night #view #runone,body.night #view #runfair,body.night #view .acts>button:not(.ghost):not(.go){background:var(--mg)!important;color:var(--n0)!important;box-shadow:0 10px 24px -14px rgba(212,255,36,.8)!important}
+body.night #view .go,body.night #view #qaccept{background:linear-gradient(180deg,#e1ff5c,#d4ff24)!important;color:#040404!important;border-color:transparent!important;box-shadow:0 10px 24px -14px rgba(212,255,36,.9)!important}
+body.night #view .offerbar{background:rgba(var(--fgr),.05)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .offerbar button:not(#osend){background:rgba(var(--fgr),.1)!important;color:var(--iv)!important}
+body.night #view .offerbar input[type=range]{accent-color:var(--mg-t)}
+body.night #view .seg,body.night .seg{background:rgba(var(--fgr),.06)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .seg button{color:var(--iv2)!important;background:transparent!important}
+body.night #view .seg button.on{background:var(--iv)!important;color:var(--n0)!important}
+body.night #view #again{background:var(--iv)!important;color:var(--n0)!important}
+
+/* -- chat bubbles -- */
+body.night #view .msg.s{background:rgba(var(--fgr),.07)!important;color:var(--iv)!important;box-shadow:inset 0 0 0 1px var(--ln)}
+body.night #view .msg.b{background:var(--iv)!important;color:var(--n0)!important}
+body.night #view .row-s .av{background:linear-gradient(135deg,var(--lp),#3f3f3f)!important;color:#fff}
+body.night #view .mh,body.night #view .mh *{color:var(--iv2)}
+body.night #view .mh b{color:var(--iv)}
+body.night #view .flag{background:rgba(255,92,92,.18)!important;color:#ffb4b4!important}
+body.night #view .offchip,body.night #view .offchip *{color:var(--iv)!important}
+body.night #view .chip,body.night #view .sugg button,body.night #view .chips button{background:transparent!important;color:var(--iv)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .pcard,body.night #view .prod{background:rgba(var(--fgr),.05)!important;color:var(--iv)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+
+/* -- left lists: scene intro + selectable cards -- */
+body.night #view .scenecard{background:rgba(var(--fgr),.12)!important;color:var(--iv);box-shadow:inset 0 0 0 1px rgba(var(--fgr),.25)}
+body.night #view .scenecard p{color:var(--iv2)!important} body.night #view .scenecard b{color:var(--iv)}
+body.night #view .mtc{background:rgba(var(--fgr),.045)!important;color:var(--iv)!important;border-color:transparent!important}
+body.night #view .mtc:hover{background:rgba(var(--fgr),.08)!important}
+body.night #view .mtc.on{background:rgba(212,255,36,.1)!important;border-color:var(--mg-t)!important;box-shadow:0 0 0 1px var(--mg) inset}
+body.night #view .mtc small,body.night #view .mtc .mtop span,body.night #view .mtc span{color:var(--iv2)!important}
+body.night #view .mtc b,body.night #view .mtc .mtop b{color:var(--iv)!important}
+body.night #view .mres .mp{background:rgba(var(--fgr),.06)!important;color:var(--iv)!important}
+body.night #view .mres .mp.ok{background:rgba(212,255,36,.16)!important;color:#ecffa8!important}
+body.night #view .mres .mp em{color:var(--iv2)!important}
+
+/* -- the big figure cards (price, chapter heroes, head-to-head) -- */
+body.night #view .tag-wrap .tag:not(.idle),body.night #view .tag:not(.idle){background:radial-gradient(120% 140% at 0% 0%,rgba(212,255,36,.22),transparent 55%),linear-gradient(160deg,#131313,#090909)!important;
+  color:var(--iv)!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.28),0 30px 60px -30px rgba(0,0,0,.8)!important}
+body.night #view .tag .now{color:var(--mg-t)!important;text-shadow:0 0 40px rgba(212,255,36,.25)}
+body.night #view .tag .what,body.night #view .tag .was,body.night #view .tag .gap,body.night #view .tag .gap *{color:var(--iv2)!important}
+body.night #view .tag .was s{color:var(--iv3)!important}
+body.night #view .tag .off{background:var(--mg)!important;color:var(--n0)!important}
+body.night #view .tag .full{background:rgba(var(--fgr),.1)!important;color:var(--iv)!important}
+body.night #view .sigb{background:rgba(212,255,36,.16)!important;color:#ecffa8!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.4)!important}
+body.night #view .sigb.bad{background:rgba(255,92,92,.16)!important;color:#ffb4b4!important}
+body.night #view .tag.idle,body.night #view .tag.blank{background:transparent!important;box-shadow:inset 0 0 0 1px var(--ln)!important;color:var(--iv)!important}
+body.night #view .tag.idle::after{opacity:.18}
+body.night #view .tag .orb{background:radial-gradient(circle,rgba(212,255,36,.35),rgba(212,255,36,.05))!important;box-shadow:0 0 0 1px rgba(212,255,36,.35)!important;color:var(--mg-t)!important}
+body.night #view .tag .what,body.night #view .tag.idle .what{color:var(--iv)!important}
+body.night #view .tag .steps li{background:rgba(var(--fgr),.06)!important;color:var(--iv)!important}
+body.night #view .tag .steps li b{background:var(--mg)!important;color:var(--n0)!important}
+body.night #view .chero{background:linear-gradient(160deg,#131313,#090909)!important;color:var(--iv)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .chero.ch-can,body.night #view .chero.ch-good{box-shadow:inset 0 0 0 1px rgba(212,255,36,.45)!important;background:radial-gradient(120% 140% at 0% 0%,rgba(212,255,36,.25),transparent 55%),linear-gradient(160deg,#11150b,#090909)!important}
+body.night #view .chero.ch-warn{box-shadow:inset 0 0 0 1px rgba(212,255,36,.45)!important;background:radial-gradient(120% 140% at 0% 0%,rgba(212,255,36,.25),transparent 55%),linear-gradient(160deg,#17140c,#090909)!important}
+body.night #view .chero .cbig{color:var(--iv)!important} body.night #view .chero.ch-can .cbig{color:#d4ff24!important} body.night #view .chero.ch-warn .cbig{color:var(--mg-t)!important}
+body.night #view .chero .what,body.night #view .chero .was,body.night #view .chero span:not(.cbig){color:var(--iv2)!important}
+body.night #view .hcard.ours{background:radial-gradient(120% 140% at 0% 0%,rgba(212,255,36,.24),transparent 60%),var(--n1)!important;box-shadow:inset 0 0 0 1px rgba(212,255,36,.35)!important}
+body.night #view .hcard.base{background:var(--n1)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .hcard .hl,body.night #view .hcard .hrow span{color:var(--iv2)!important}
+body.night #view .hcard.ours .hbig{color:var(--mg-t)!important} body.night #view .hcard.base .hbig{color:var(--iv3)!important}
+body.night #view .hcard .win{background:var(--mg)!important;color:var(--n0)!important}
+body.night #view .verdict{color:var(--iv2)!important} body.night #view .verdict b{color:var(--iv)}
+
+/* -- metrics, forecast, rounds, tracks, charts -- */
+body.night #view .mt b{color:var(--iv)!important} body.night #view .mt.m-prof b{color:#d4ff24!important} body.night #view .mt.m-disc b{color:var(--mg-t)!important}
+body.night #view .mt span,body.night #view .mt small{color:var(--iv2)!important}
+body.night #view .forecast{background:rgba(var(--fgr),.1)!important;box-shadow:inset 0 0 0 1px rgba(var(--fgr),.25)!important;color:var(--iv2)!important}
+body.night #view .forecast b{color:#ffffff!important} body.night #view .forecast span,body.night #view .forecast em{color:var(--iv2)!important} body.night #view .forecast strong{color:var(--iv)!important}
+body.night #view .why,body.night #view p.why,body.night #view .rwhy{color:var(--iv2)!important} body.night #view .why b{color:var(--iv)!important}
+body.night #view .rr .rn{background:var(--iv)!important;color:var(--n0)!important}
+body.night #view .rr .rb{background:rgba(var(--fgr),.05)!important;box-shadow:inset 0 0 0 1px var(--ln)!important;color:var(--iv)!important}
+body.night #view .track{background:rgba(var(--fgr),.08)!important}
+body.night #view .track .zone{background:repeating-linear-gradient(135deg,rgba(255,92,92,.45) 0 5px,rgba(255,92,92,.18) 5px 10px)!important}
+body.night #view .track .tk.now{background:var(--iv)!important;box-shadow:0 0 0 3px var(--n0)!important}
+body.night #view .track-l,body.night #view .legend,body.night #view .legend span{color:var(--iv2)!important}
+body.night #view .stack .c{background:rgba(var(--fgr),.28)!important} body.night #view .stack .p{background:var(--pk)!important} body.night #view .stack .d{background:var(--mg)!important}
+body.night #view .stack .pay{background:var(--lp)!important} body.night #view .stack .sv{background:var(--mg)!important}
+body.night #view svg text{fill:var(--iv2)}
+body.night #view .b3 em,body.night #view .c3-lab,body.night #view .c3-lab span{color:var(--iv2)!important}
+
+/* -- tables everywhere -- */
+body.night #view table th,body.night #view .cmpt th,body.night #view .fgrid th{color:var(--iv3)!important}
+body.night #view table td{color:var(--iv);background:transparent!important;border-top:1px solid var(--ln)}
+body.night #view td.win{background:rgba(212,255,36,.14)!important;color:#ecffa8!important}
+body.night #view tbody tr:hover td{background:rgba(var(--fgr),.04)!important}
+body.night #view .det{background:transparent!important;box-shadow:inset 0 0 0 1px var(--ln)!important;color:var(--iv)}
+body.night #view .det summary span{color:var(--iv2)}
+body.night #view .cnt{background:transparent!important;color:var(--iv2)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view section.col h4,body.night #view .det h4,body.night #view .hcol h4{color:var(--iv)!important}
+body.night #view .stat{background:transparent!important;color:var(--iv)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .stat em{color:var(--iv2)!important}
+body.night #view .jumps button{background:transparent!important;color:var(--iv2)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .jumps button:hover{background:var(--iv)!important;color:var(--n0)!important}
+body.night #view .citem .cmark,body.night #view .cic{background:rgba(212,255,36,.16)!important;color:#d4ff24!important}
+body.night #view .citem.ch-cannot .cmark{background:rgba(255,92,92,.16)!important;color:#ffb4b4!important}
+body.night #view .citem.ch-lim .cmark{background:rgba(212,255,36,.16)!important;color:var(--mg-t)!important}
+body.night #view .citem p,body.night #view .clist p{color:var(--iv)!important}
+body.night #view .pt{background:var(--n1)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+body.night #view .kpis div{background:var(--n1)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+
+/* -- top-bar menus, pay sheet, palette -- */
+body.night .menu{background:rgba(9,9,9,.96)!important;box-shadow:inset 0 0 0 1px var(--ln),0 30px 60px -20px rgba(0,0,0,.8)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.night .menu a{color:var(--iv)!important} body.night .menu a small{color:var(--iv2)!important} body.night .menu a:hover{background:rgba(var(--fgr),.07)!important}
+body.night .pal .box{background:var(--n1);box-shadow:inset 0 0 0 1px var(--ln),0 40px 90px -30px rgba(0,0,0,.9)}
+body.night .pal input{background:transparent;color:var(--iv);border-bottom-color:var(--ln)}
+body.night .pal li b{color:var(--iv)} body.night .pal li small,body.night .pal .foot{color:var(--iv2)} body.night .pal .foot{border-top-color:var(--ln)}
+body.night .pal li kbd{background:rgba(var(--fgr),.08);color:var(--iv2)}
+body.night .pal li[aria-selected="true"]{background:rgba(212,255,36,.12);box-shadow:inset 3px 0 0 var(--mg)}
+body.night .pal{background:rgba(0,0,0,.62)}
+/* ---- page-opening choreography, shared by every tab (only for the first moment after a page change) ----
+   table rows deal in from the left one after another like a card dealer; side-list cards settle in a cascade;
+   the four metric figures tick up from below. Data refreshes later in the page's life don't replay it. */
+body.opening #view .side .fgrid tbody tr,body.opening #view .side .cmpt tbody tr{animation:opRow .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0ms) + 220ms)}
+body.opening #view .metrics .mt{animation:opTick .7s cubic-bezier(.2,.9,.2,1) both}
+body.opening #view .metrics .mt:nth-child(2){animation-delay:.08s} body.opening #view .metrics .mt:nth-child(3){animation-delay:.16s} body.opening #view .metrics .mt:nth-child(4){animation-delay:.24s}
+body.opening #view .stage-top{animation:opDrop .55s cubic-bezier(.2,.9,.2,1) .12s both}
+body.opening.night #view .hcard.ours,body.opening.night #view .tag-wrap .tag:not(.idle),body.opening.night #view .chero{animation:opGlow 1.6s ease-out .25s both}
+body.opening.night #view .hcard.base{animation:opTick .7s cubic-bezier(.2,.9,.2,1) .15s both}
+@keyframes opGlow{0%{filter:drop-shadow(0 0 0 rgba(212,255,36,0))}35%{filter:drop-shadow(0 0 34px rgba(212,255,36,.45))}100%{filter:drop-shadow(0 0 0 rgba(212,255,36,0))}}
+@keyframes opRow{from{opacity:0;transform:translate3d(-26px,0,0);clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes opTick{from{opacity:0;transform:translate3d(0,14px,0)}}
+@keyframes opDrop{from{opacity:0;transform:translate3d(0,-10px,0)}}
+@media (prefers-reduced-motion:reduce){body.opening #view *{animation:none!important}}
+
+@media (prefers-reduced-motion:reduce){.tilt,.tilt.live{transform:none!important;transition:none}.mag{transform:none!important}.pal .box{animation:none}}

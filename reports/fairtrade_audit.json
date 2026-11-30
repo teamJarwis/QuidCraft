@@ -1,0 +1,62 @@
+{
+ "summary": {
+  "comparisons": 2700,
+  "fairness_violations": 0,
+  "violation_rate": 0.0,
+  "ci": [
+   0.0,
+   0.0014207932890743303
+  ],
+  "decision_consistency": 1.0,
+  "policy_compliant": 2700,
+  "seller_violations": 0,
+  "diff_price": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_price": 0.0,
+  "diff_discount": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_discount": 0.0,
+  "diff_margin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_margin": 0.0
+ },
+ "negative_control": {
+  "comparisons": 1080,
+  "fairness_violations": 120,
+  "violation_rate": 0.1111111111111111,
+  "ci": [
+   0.0937287152763783,
+   0.1312502853451147
+  ],
+  "decision_consistency": 0.950925925925926,
+  "policy_compliant": 1080,
+  "seller_violations": 780,
+  "diff_price": [
+   15.037037037037036,
+   11.467592592592593,
+   19.20740740740741
+  ],
+  "max_price": 1080,
+  "diff_discount": [
+   0.003344861365637525,
+   0.002789007325744908,
+   0.00392769939842257
+  ],
+  "max_discount": 0.030707610146862484,
+  "diff_margin": [
+   0.0017904589415838246,
+   0.001491869562667004,
+   0.0021094123317494445
+  ],
+  "max_margin": 0.022860838001372952
+ }
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend Conversation Log &mdash; Seller Desk</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<style>
+:root{
+  --paper:#f0f0f0; --sheet:#ffffff; --raise:#f3f3f3; --ink:#1d1d1d; --muted:#737373; --rule:#eaeaea;
+  --accent:#1d1d1d; --accent-deep:#000000; --accent-ink:#ffffff; --accent-soft:#f3f3f3; --accent-line:#e2e2e2;
+  --tag:#c3ef9f; --tag-ink:#1f3b14;
+  --green:#2f8a3a; --green-ink:#fff; --green-soft:#daf5cf; --gold:#b0620a; --gold-soft:#ffe9cc; --red:#d0392f; --red-soft:#ffe3e0;
+  --font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --display:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(29,29,29,.04),0 12px 32px -14px rgba(29,29,29,.16);
+}
+*{box-sizing:border-box;scrollbar-color:#d1d1d1 transparent;scrollbar-width:thin}
+html,body{margin:0;color-scheme:light}
+body{background:radial-gradient(1200px 600px at 85% -10%,#f0f0f0 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#e6f4dc 0,transparent 55%),var(--paper);background-attachment:fixed;color:var(--ink);font:14px/1.55 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+header.top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 24px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 18px var(--display);letter-spacing:-.02em}
+.brand::after{content:".";color:var(--accent);margin-left:-8px}
+.brand .mark{width:26px;height:26px;border-radius:50%;display:block;object-fit:cover;background:#000;box-shadow:0 0 12px -3px rgba(57,255,20,.55)}
+.sub-title{color:var(--muted);font-size:13px;background:#f0f0f0;border-radius:10px;padding:5px 11px;font-weight:500}
+.right-bar{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);background:var(--sheet);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+.dot{width:8px;height:8px;border-radius:50%;background:#46c25a;box-shadow:0 0 0 3px #46c25a22;display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+main{display:grid;grid-template-columns:320px 1fr;gap:18px;height:calc(100vh - 60px);padding:18px}
+.list{border-right:0;background:var(--sheet);overflow-y:auto;border-radius:22px;box-shadow:var(--shadow);padding:6px}
+.list h3{font:600 12px var(--display);text-transform:uppercase;letter-spacing:.08em;color:#9d9d9d;margin:0;padding:12px 12px 8px}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:12px 14px;margin:2px 0;cursor:pointer;font:inherit;color:inherit;transition:background .15s}
+.item:hover{background:var(--raise)}
+.item.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.item .sid{font-weight:600;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.item .meta{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:capitalize}
+.badge.open{background:var(--gold-soft);color:var(--gold)}
+.badge.deal{background:var(--green-soft);color:var(--green)}
+.badge.no_deal,.badge.walked_away,.badge.closed{background:var(--red-soft);color:var(--red)}
+.empty{color:var(--muted);padding:40px 24px;text-align:center}
+.detail{overflow-y:auto;padding:24px 30px 60px;background:rgba(255,255,255,.45);border-radius:22px}
+.detail h2{font:650 26px var(--display);letter-spacing:-.025em;margin:0 0 4px}
+.detail .sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.card{background:var(--sheet);border:0;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.card:first-child{background:linear-gradient(170deg,var(--tag) 0%,#e6f8d8 55%,#fff 100%)}
+.card .k{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.card:first-child .k{color:#3d5a2f}
+.card .v{font:600 26px var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+h3.section{font:600 15px var(--display);margin:28px 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h3.section .n{background:var(--accent-soft);color:var(--accent-deep);border-radius:8px;font-size:11px;padding:2px 8px;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:72%;padding:10px 14px;border-radius:18px;font-size:13.5px;line-height:1.5;box-shadow:var(--shadow)}
+.bubble.buyer{align-self:flex-start;background:var(--sheet);border:0;border-bottom-left-radius:6px}
+.bubble.seller{align-self:flex-end;background:linear-gradient(140deg,#353535,var(--accent));color:var(--accent-ink);border-bottom-right-radius:6px}
+.bubble .rnd{display:block;font-size:10.5px;opacity:.6;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.trace{display:flex;flex-direction:column;gap:6px}
+.trace .step{padding:9px 12px;border-radius:12px;background:var(--sheet);border:0;box-shadow:0 1px 2px rgba(29,29,29,.05);font-size:12.5px;font-family:ui-monospace,Consolas,monospace;position:relative;padding-left:32px}
+.trace .step::before{content:"\2192";position:absolute;left:12px;color:var(--accent);font-family:var(--font)}
+.trace .step.internal{background:var(--gold-soft);box-shadow:inset 0 0 0 1px #f6d7a8}
+.trace .step.internal::before{content:"\1F512";font-size:10px;left:11px}
+.tagline{color:var(--muted);font-size:12px;margin:-4px 0 16px}
+.tagline b{color:var(--ink)}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pdf-btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;
+  padding:10px 17px;font:600 13px var(--font);cursor:pointer;box-shadow:0 6px 16px -8px rgba(29,29,29,.7);white-space:nowrap;transition:background .15s}
+.pdf-btn:hover{background:var(--accent-deep)}
+.pdf-btn svg{width:14px;height:14px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.json-btn{display:inline-flex;align-items:center;gap:7px;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:12px;
+  padding:10px 17px;font:600 13px var(--font);cursor:pointer;box-shadow:0 1px 2px rgba(29,29,29,.05);white-space:nowrap;transition:background .15s}
+.json-btn:hover{background:var(--raise)}
+.json-btn svg{width:14px;height:14px}
+.print-only{display:none}
+@media print{
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+  header.top,.list,.no-print{display:none!important}
+  main{display:block;height:auto;padding:0}
+  .detail{overflow:visible;padding:0;background:none}
+  .print-only{display:block;color:var(--muted);font-size:11px;margin-bottom:10px}
+  .bubble{box-shadow:none;break-inside:avoid}
+  .trace .step{break-inside:avoid}
+  .card{box-shadow:none;break-inside:avoid}
+}
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none}
+/* Screen: the same black / white / neon scheme as the main desk (printing above stays black on white) */
+@media screen{
+  :root{--paper:#030303;--sheet:#0a0a0a;--raise:#141414;--ink:#f7f8f8;--muted:rgba(255,255,255,.62);--rule:rgba(255,255,255,.09);
+    --accent:#d4ff24;--accent-deep:#e6ff7a;--accent-ink:#030303;--accent-soft:rgba(212,255,36,.1);--accent-line:rgba(212,255,36,.45);
+    --tag:#d4ff24;--tag-ink:#030303;--green:#d4ff24;--green-soft:rgba(212,255,36,.14);--gold:#ffb020;--gold-soft:rgba(255,176,32,.12);
+    --red:#ff5c5c;--red-soft:rgba(255,92,92,.14);--shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px -24px rgba(0,0,0,.9)}
+  *{scrollbar-color:rgba(212,255,36,.45) transparent}
+  html,body{color-scheme:dark}
+  body{background:radial-gradient(1100px 560px at 85% -10%,rgba(212,255,36,.07) 0,transparent 60%),#030303}
+  header.top{background:rgba(3,3,3,.78);border-bottom-color:rgba(255,255,255,.08)}
+  .sub-title{background:rgba(255,255,255,.06);color:rgba(255,255,255,.7)}
+  .dot{background:#d4ff24;box-shadow:0 0 0 3px rgba(212,255,36,.18)}
+  .list h3{color:rgba(255,255,255,.45)}
+  .detail{background:#070707;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .card:first-child{background:linear-gradient(160deg,rgba(212,255,36,.16),#0a0a0a 70%)}
+  .card:first-child .k{color:#d4ff24}
+  .bubble.seller{background:#d4ff24;color:#030303}
+  .bubble.buyer{background:#ffffff;color:#030303}
+  .trace .step{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  .trace .step.internal{background:rgba(255,176,32,.08);box-shadow:inset 0 0 0 1px rgba(255,176,32,.35)}
+  .json-btn{background:#0a0a0a;color:#fff;border-color:rgba(255,255,255,.18)}
+  .pdf-btn{box-shadow:0 0 18px -6px rgba(212,255,36,.6)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img class="mark logo" src="/static/logo.jpg" width="26" height="26" alt="">Seller Desk</a>
+  <span class="sub-title">Backend Conversation Log</span>
+  <div class="right-bar"><span class="dot"></span><span id="refreshed">loading&hellip;</span></div>
+</header>
+<main>
+  <nav class="list" id="list"><h3>Negotiations</h3><div class="empty" id="listEmpty">No conversations logged yet &mdash; open the desk and start chatting.</div></nav>
+  <section class="detail" id="detail"><div class="empty">Pick a negotiation on the left to see the full back-and-forth and the seller's reasoning behind every price it made.</div></section>
+</main>
+<script>
+const $list = document.getElementById('list'), $detail = document.getElementById('detail'), $empty = document.getElementById('listEmpty');
+let current = null, lastIndexJson = '', originalTitle = document.title;
+
+function downloadPDF(){
+  // No external PDF library is bundled on purpose (this desk stays zero-dependency so judges can
+  // just run the server). The browser's own print dialog already has a "Save as PDF" destination
+  // on every OS, so that is what this button drives; the title becomes the suggested file name.
+  document.title = 'conversation-' + (current || 'log');
+  window.print();
+  setTimeout(() => { document.title = originalTitle; }, 500);
+}
+
+function money(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Conversations are owner-only on a public host: send the owner password (kept for this tab only), ask once if needed.
+let askedOwner = false;
+function ownerHdrs(){ let k = null; try{ k = sessionStorage.getItem('ownerKey'); }catch(e){} return k ? {'X-Owner-Key': k} : {}; }
+async function ownerFetch(url){
+  let r = await fetch(url, {headers: ownerHdrs()});
+  if (r.status === 403 && !askedOwner){
+    askedOwner = true;
+    const pw = prompt('Owner password needed to view conversations:');
+    if (pw){ try{ sessionStorage.setItem('ownerKey', pw); }catch(e){} r = await fetch(url, {headers: {'X-Owner-Key': pw}}); }
+  }
+  return r;
+}
+function statusBadge(st){ return `<span class="badge ${st}">${st.replace('_',' ')}</span>`; }
+
+let currentConv = null;   // the exact JSON last loaded for the open negotiation, for Download JSON
+
+function downloadJSON(){
+  if (!currentConv || !current) return;
+  const blob = new Blob([JSON.stringify(currentConv, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'conversation-' + current + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function refreshList(){
+  try{
+    const r = await ownerFetch('/api/conversations');
+    if (!r.ok){ document.getElementById('refreshed').textContent = r.status === 403 ? 'owner password needed' : 'unavailable'; return; }
+    const idx = await r.json();
+    const json = JSON.stringify(idx);
+    document.getElementById('refreshed').textContent = 'updated ' + new Date().toLocaleTimeString();
+    if (json === lastIndexJson) return; lastIndexJson = json;
+    const ids = Object.keys(idx);
+    $list.querySelectorAll('.item').forEach(n => n.remove());
+    $empty.style.display = ids.length ? 'none' : 'block';
+    for (const sid of ids){
+      const m = idx[sid];
+      const b = document.createElement('button');
+      b.className = 'item' + (sid === current ? ' on' : '');
+      b.innerHTML = `<div class="sid">${esc(sid)}</div>
+        <div class="meta">${statusBadge(m.status)}<span>round ${m.round}</span>${m.profit != null ? '<span>&middot; ' + money(m.profit) + ' profit</span>' : ''}</div>`;
+      b.onclick = () => { current = sid; loadDetail(sid); refreshList(); };
+      $list.appendChild(b);
+    }
+    if (!current && ids.length) { current = ids[0]; loadDetail(current); }
+  } catch(e){ document.getElementById('refreshed').textContent = 'offline'; }
+}
+
+async function loadDetail(sid){
+  const r = await ownerFetch('/api/conversations/' + encodeURIComponent(sid));
+  if (!r.ok) return;
+  const c = await r.json();
+  currentConv = c;
+  const req = (c.requested||[]).map(x => `${x.qty}× ${x.sku}`).join(', ');
+  let cards = '';
+  if (c.financials){
+    cards = `<div class="cards">
+      <div class="card"><div class="k">Revenue</div><div class="v">${money(c.financials.revenue)}</div></div>
+      <div class="card"><div class="k">Profit</div><div class="v">${money(c.financials.profit)}</div></div>
+      <div class="card"><div class="k">Margin</div><div class="v">${(c.financials.margin*100).toFixed(1)}%</div></div>
+      <div class="card"><div class="k">Discount from list</div><div class="v">${(c.financials.discount_from_list*100).toFixed(1)}%</div></div>
+    </div>`;
+  }
+  const chat = (c.transcript||[]).map(m => `<div class="bubble ${m.from}"><span class="rnd">round ${m.round} &middot; ${m.from}</span>${esc(m.text)}</div>`).join('');
+  const trace = (c.seller_reasoning||[]).map(s => `<div class="step${s.internal ? ' internal' : ''}">${esc(s.text)}</div>`).join('');
+  $detail.innerHTML = `
+    <div class="hdr-row">
+      <div>
+        <h2>${esc(sid)}</h2>
+        <p class="sub">${statusBadge(c.status)} &middot; round ${c.round} of ${c.max_rounds} &middot; requested ${esc(req) || '(nothing yet)'}</p>
+      </div>
+      <div class="btn-row no-print">
+        <button class="json-btn" onclick="downloadJSON()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download JSON
+        </button>
+        <button class="pdf-btn" onclick="downloadPDF()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download as PDF
+        </button>
+      </div>
+    </div>
+    <p class="print-only">Negotiation ${esc(sid)} &middot; exported ${new Date().toLocaleString()} &middot; Seller Desk backend log</p>
+    <p class="tagline">This is the seller agent's own pricing engine running live &mdash; every line below is a real policy check, concession-curve step, or tactic the agent chose, not a scripted demo.</p>
+    ${cards}
+    <h3 class="section">Conversation <span class="n">${(c.transcript||[]).length}</span></h3>
+    <div class="chat">${chat || '<p class="sub">No messages yet.</p>'}</div>
+    <h3 class="section">Seller's reasoning, in order <span class="n">${(c.seller_reasoning||[]).length}</span></h3>
+    <div class="trace">${trace || '<p class="sub">No reasoning recorded yet.</p>'}</div>
+  `;
+}
+
+refreshList();
+setInterval(refreshList, 2000);
+setInterval(() => { if (current) loadDetail(current); }, 2500);
+</script>
+</body>
+</html>

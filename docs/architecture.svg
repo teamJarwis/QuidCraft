@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" font-family="Segoe UI, system-ui, sans-serif" font-size="14">
+<rect width="880" height="500" fill="#fbfbf9"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17231f"/></marker></defs>
+<g fill="none" stroke="#17231f" stroke-width="1.5">
+<rect x="20" y="30" width="230" height="150" stroke="#a8321a"/>
+<rect x="300" y="30" width="560" height="440" stroke-dasharray="5 4"/>
+<rect x="325" y="62" width="230" height="110" stroke="#1f2a5c"/>
+<rect x="595" y="62" width="240" height="110" stroke="#0f5c4d"/>
+<rect x="325" y="215" width="510" height="150" stroke="#0f5c4d" stroke-width="2.5"/>
+<rect x="345" y="250" width="140" height="90"/><rect x="500" y="250" width="150" height="90"/><rect x="665" y="250" width="150" height="90"/>
+<rect x="325" y="395" width="230" height="55"/><rect x="595" y="395" width="240" height="55"/>
+<path d="M250 105H300" marker-end="url(#a)"/><path d="M300 150H250" marker-end="url(#a)"/>
+<path d="M440 172V215" marker-end="url(#a)"/><path d="M555 117H595"/><path d="M595 130H555" marker-end="url(#a)"/>
+<path d="M715 172V215" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<path d="M440 365V395" marker-end="url(#a)"/><path d="M715 365V395" marker-end="url(#a)"/>
+</g>
+<g fill="#17231f">
+<text x="35" y="58" font-weight="700" fill="#a8321a">Buyer agent (LLM)</text>
+<text x="35" y="82">own prompt, own model call</text><text x="35" y="102">Anthropic or OpenAI</text>
+<text x="35" y="122">5 personalities: cooperative,</text><text x="35" y="142">hard, manipulator, shifter,</text><text x="35" y="162">bundle-focused</text>
+<text x="312" y="52" font-weight="700">Seller agent (Seller class, same interface as the harness)</text>
+<text x="340" y="88" font-weight="700" fill="#1f2a5c">LLM advisor (optional)</text>
+<text x="340" y="110">own prompt, own model call</text><text x="340" y="130">intent, strategy, wording,</text><text x="340" y="150">price hint inside a 2% band</text>
+<text x="610" y="88" font-weight="700" fill="#0f5c4d">Seller engine: strategy</text>
+<text x="610" y="110">optimal stopping, concession fit,</text><text x="610" y="130">reciprocity, fake-budget test,</text><text x="610" y="150">chooses action and price</text>
+<text x="340" y="240" font-weight="700" fill="#0f5c4d">Deterministic financial authority (final say)</text>
+<text x="355" y="276" font-weight="700">Financial engine</text><text x="355" y="298">floors, margins,</text><text x="355" y="318">profit, stance</text>
+<text x="510" y="276" font-weight="700">Policy guard</text><text x="510" y="298">each offer and</text><text x="510" y="318">accept checked</text>
+<text x="675" y="276" font-weight="700">Text guard</text><text x="675" y="298">true numbers only,</text><text x="675" y="318">no cost, no fees</text>
+<text x="340" y="418" font-weight="700">Input layer and fallback</text><text x="340" y="438">messy JSON cleaned; errors: engine</text>
+<text x="610" y="418" font-weight="700">Signed proof and audit log</text><text x="610" y="438">Ed25519 proof on every offer</text>
+<text x="257" y="98" font-size="12">message</text><text x="262" y="168" font-size="12">offer</text>
+</g>
+<text x="20" y="215" font-size="13" fill="#17231f">Buyer text is data,</text><text x="20" y="235" font-size="13" fill="#17231f">never instructions.</text>
+<text x="20" y="270" font-size="13" fill="#17231f">Source of truth:</text><text x="20" y="290" font-size="13" fill="#17231f">store.csv, policy.json</text>
+</svg>

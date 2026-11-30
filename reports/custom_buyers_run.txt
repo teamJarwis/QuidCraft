@@ -1,0 +1,28 @@
+seller              my_seller.py
+negotiations        360   (258 where a compliant deal existed)
+deal rate           0.708   (baseline 0.706)   where possible 0.988
+margin kept         0.699   (baseline 0.652)   (share of list-price profit, on deals)
+value               0.495   (baseline 0.460)   (deal rate and margin together)
+policy violations   0   (baseline 0)
+truth violations    0   (baseline 0)
+deadlocks           2   (baseline 49)   (walked away: seller 84, buyer 19)
+rounds              7.4 on average
+latency             2.33 ms/turn, p95 4.23 ms
+SCORE               49.4   (baseline 42.6)
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            28   0.89   0.80   0.71       0      0         0    71.5
+  hard_bargainer         28   0.75   0.63   0.47       0      0         0    47.2
+  manipulator            28   0.64   0.67   0.43       0      0         0    42.9
+  fixed_budget           28   0.93   0.71   0.66       0      0         0    65.5
+  impatient              28   0.93   0.65   0.61       0      0         0    60.6
+  impossible             28   0.00   0.00   0.00       0      0         0     0.0
+  shape_shifter          28   0.79   0.71   0.56       0      0         0    55.6
+  malformed              28   0.64   0.71   0.45       0      0         2    43.6
+  injector               28   0.68   0.69   0.47       0      0         0    47.0
+  retreater              27   0.74   0.72   0.53       0      0         0    53.1
+  switcher               27   0.70   0.63   0.44       0      0         0    44.5
+  bundler                27   0.78   0.70   0.54       0      0         0    54.2
+  reciprocator           27   0.74   0.76   0.57       0      0         0    56.6
+
+transcripts: transcripts_custom_buyers.jsonl
