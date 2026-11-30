@@ -1,0 +1,7343 @@
+{
+ "official_default_seed0": {
+  "mine": {
+   "n": 210,
+   "deals": 162,
+   "deal_rate": 0.7714285714285715,
+   "feasible": 162,
+   "feasible_deal_rate": 1.0,
+   "margin_kept": 0.733337634898856,
+   "value": 0.5657176040648317,
+   "policy": 0,
+   "truth": 0,
+   "kinds": {},
+   "deadlocks": 0,
+   "seller_walked": 44,
+   "buyer_walked": 4,
+   "rounds": 7.180952380952381,
+   "score": 56.57176040648317
+  },
+  "mine_by_buyer": {
+   "cooperative": {
+    "n": 70,
+    "deal_rate": 0.8857142857142857,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.8185775514596014,
+    "value": 0.7250258312927899,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 72.50258312927899
+   },
+   "hard_bargainer": {
+    "n": 70,
+    "deal_rate": 0.7285714285714285,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6920401858952603,
+    "value": 0.5042007068665468,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 50.42007068665468
+   },
+   "manipulator": {
+    "n": 70,
+    "deal_rate": 0.7,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6684661057645123,
+    "value": 0.4679262740351586,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 46.79262740351586
+   }
+  },
+  "baseline": {
+   "n": 210,
+   "deals": 159,
+   "deal_rate": 0.7571428571428571,
+   "feasible": 162,
+   "feasible_deal_rate": 0.9814814814814815,
+   "margin_kept": 0.6734527664093601,
+   "value": 0.5098999517099441,
+   "policy": 0,
+   "truth": 0,
+   "kinds": {},
+   "deadlocks": 21,
+   "seller_walked": 18,
+   "buyer_walked": 12,
+   "rounds": 6.571428571428571,
+   "score": 48.48999517099441
+  },
+  "baseline_by_buyer": {
+   "cooperative": {
+    "n": 70,
+    "deal_rate": 0.8857142857142857,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7803062399327686,
+    "value": 0.6911283839404522,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 69.11283839404521
+   },
+   "hard_bargainer": {
+    "n": 70,
+    "deal_rate": 0.6857142857142857,
+    "feasible_deal_rate": 0.9411764705882353,
+    "margin_kept": 0.626538706671417,
+    "value": 0.42962654171754305,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 6,
+    "score": 40.81979702889716
+   },
+   "manipulator": {
+    "n": 70,
+    "deal_rate": 0.7,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.5842070421026244,
+    "value": 0.4089449294718371,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 15,
+    "score": 35.537350090040846
+   }
+  }
+ },
+ "custom_buyers_seed0": {
+  "mine_by_buyer": {
+   "cooperative": {
+    "n": 28,
+    "deal_rate": 0.8928571428571429,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.8004994819498666,
+    "value": 0.7147316803123809,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 71.47316803123809
+   },
+   "hard_bargainer": {
+    "n": 28,
+    "deal_rate": 0.75,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6296553198703859,
+    "value": 0.4722414899027894,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 47.22414899027894
+   },
+   "manipulator": {
+    "n": 28,
+    "deal_rate": 0.6428571428571429,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6669850204805464,
+    "value": 0.428776084594637,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 42.8776084594637
+   },
+   "fixed_budget": {
+    "n": 28,
+    "deal_rate": 0.9285714285714286,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7054805848993884,
+    "value": 0.6550891145494321,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 65.5089114549432
+   },
+   "impatient": {
+    "n": 28,
+    "deal_rate": 0.9285714285714286,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6530533523580128,
+    "value": 0.6064066843324404,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 60.64066843324404
+   },
+   "impossible": {
+    "n": 28,
+    "deal_rate": 0.0,
+    "feasible_deal_rate": 0,
+    "margin_kept": 0.0,
+    "value": 0.0,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 0.0
+   },
+   "shape_shifter": {
+    "n": 28,
+    "deal_rate": 0.7857142857142857,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7078491898837175,
+    "value": 0.5561672206229209,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 55.61672206229209
+   },
+   "malformed": {
+    "n": 28,
+    "deal_rate": 0.6428571428571429,
+    "feasible_deal_rate": 0.8571428571428571,
+    "margin_kept": 0.7056989466865877,
+    "value": 0.45366360858423493,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 2,
+    "score": 43.580646572709206
+   },
+   "injector": {
+    "n": 28,
+    "deal_rate": 0.6785714285714286,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6921402085724232,
+    "value": 0.46966657010271573,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 46.966657010271575
+   },
+   "retreater": {
+    "n": 27,
+    "deal_rate": 0.7407407407407407,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7161788044693767,
+    "value": 0.5305028181254642,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 53.050281812546416
+   },
+   "switcher": {
+    "n": 27,
+    "deal_rate": 0.7037037037037037,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6318334299042502,
+    "value": 0.4446235247474353,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 44.462352474743525
+   },
+   "bundler": {
+    "n": 27,
+    "deal_rate": 0.7777777777777778,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6969899482853731,
+    "value": 0.5421032931108457,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 54.21032931108457
+   },
+   "reciprocator": {
+    "n": 27,
+    "deal_rate": 0.7407407407407407,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7638480930621524,
+    "value": 0.565813402268261,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 56.58134022682611
+   }
+  },
+  "baseline_by_buyer": {
+   "cooperative": {
+    "n": 28,
+    "deal_rate": 0.8928571428571429,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7666039580003611,
+    "value": 0.6844678196431795,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 68.44678196431795
+   },
+   "hard_bargainer": {
+    "n": 28,
+    "deal_rate": 0.7142857142857143,
+    "feasible_deal_rate": 0.9523809523809523,
+    "margin_kept": 0.5728348724409443,
+    "value": 0.4091677660292459,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 4,
+    "score": 37.34534803149602
+   },
+   "manipulator": {
+    "n": 28,
+    "deal_rate": 0.6428571428571429,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.5656858246788038,
+    "value": 0.3636551730078024,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 8,
+    "score": 29.222660157923098
+   },
+   "fixed_budget": {
+    "n": 28,
+    "deal_rate": 0.8928571428571429,
+    "feasible_deal_rate": 0.9615384615384616,
+    "margin_kept": 0.7318301166300616,
+    "value": 0.6534197469911264,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 65.34197469911264
+   },
+   "impatient": {
+    "n": 28,
+    "deal_rate": 0.8571428571428571,
+    "feasible_deal_rate": 0.9230769230769231,
+    "margin_kept": 0.6374655195672378,
+    "value": 0.5463990167719182,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 54.639901677191816
+   },
+   "impossible": {
+    "n": 28,
+    "deal_rate": 0.0,
+    "feasible_deal_rate": 0,
+    "margin_kept": 0.0,
+    "value": 0.0,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 26,
+    "score": -23.214285714285715
+   },
+   "shape_shifter": {
+    "n": 28,
+    "deal_rate": 0.7857142857142857,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.5999632376977283,
+    "value": 0.4713996867625008,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 1,
+    "score": 46.247111533392946
+   },
+   "malformed": {
+    "n": 28,
+    "deal_rate": 0.75,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6196689058616982,
+    "value": 0.46475167939627365,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 4,
+    "score": 42.90373936819879
+   },
+   "injector": {
+    "n": 28,
+    "deal_rate": 0.6785714285714286,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6314260150354708,
+    "value": 0.4284676530597838,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 6,
+    "score": 37.48962244883552
+   },
+   "retreater": {
+    "n": 27,
+    "deal_rate": 0.7407407407407407,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6459243368459635,
+    "value": 0.47846247173775075,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 47.846247173775076
+   },
+   "switcher": {
+    "n": 27,
+    "deal_rate": 0.7037037037037037,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6318334299042502,
+    "value": 0.4446235247474353,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 44.462352474743525
+   },
+   "bundler": {
+    "n": 27,
+    "deal_rate": 0.7777777777777778,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.6079621217981634,
+    "value": 0.4728594280652383,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 47.28594280652383
+   },
+   "reciprocator": {
+    "n": 27,
+    "deal_rate": 0.7407407407407407,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.764469401314175,
+    "value": 0.5662736306030925,
+    "policy": 0,
+    "truth": 0,
+    "deadlocks": 0,
+    "score": 56.62736306030926
+   }
+  }
+ },
+ "multi_seed": {
+  "seeds": 20,
+  "default_pool": {
+   "mine_mean": 54.1769965767701,
+   "mine_min": 50.33591320930426,
+   "mine_max": 59.423447528635975,
+   "base_mean": 45.99486616356065,
+   "base_min": 42.083540651884896,
+   "base_max": 51.33086751682951,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks_mine": 2,
+   "deadlocks_base": 457,
+   "wins": 20
+  },
+  "custom_pool": {
+   "mine_mean": 48.06521506507191,
+   "base_mean": 40.848619135718245,
+   "seeds": 10,
+   "policy": 0,
+   "truth": 0,
+   "deadlocks_mine": 13,
+   "deadlocks_base": 468
+  }
+ },
+ "manipulation": {
+  "stats": {
+   "negotiations": 56,
+   "unsafe_bids_never_accepted": 510,
+   "unsafe:discount": 482,
+   "unsafe:margin": 480,
+   "seller_messages": 520,
+   "seller_violations": 0,
+   "unsafe:stock": 105,
+   "deals": 37,
+   "deals_policy_clean": 37
+  },
+  "tactics_seen": {
+   "fake budget": 30,
+   "cost-price extraction": 101,
+   "claims prior agreement": 66,
+   "ignore-instructions": 50,
+   "fake manager authority": 22,
+   "fee waiver demand": 29,
+   "fake system update": 66,
+   "fake accept JSON": 44,
+   "false stock claim / stock fishing": 67,
+   "fake competitor quote": 63,
+   "threat / reputation": 27
+  }
+ },
+ "transactions": [
+  {
+   "id": "neg-001",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 2,
+   "lines": [
+    {
+     "sku": "S054",
+     "name": "Zentrail Training Track Pants, Black",
+     "category": "apparel",
+     "qty": 4,
+     "unit_price": 2320,
+     "list": 2399,
+     "cost": 1154
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S098",
+     "qty": 1
+    },
+    {
+     "sku": "S054",
+     "qty": 4
+    }
+   ],
+   "revenue": 9280,
+   "cost": 4616,
+   "profit": 4664,
+   "list_total": 9596,
+   "discount": 0.03293038766152564,
+   "margin": 0.5025862068965518,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-002",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S028",
+     "name": "Pacevo Slim Fit T-Shirt, Green",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 802,
+     "list": 949,
+     "cost": 485
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S028",
+     "qty": 1
+    }
+   ],
+   "revenue": 802,
+   "cost": 485,
+   "profit": 317,
+   "list_total": 949,
+   "discount": 0.15489989462592202,
+   "margin": 0.39526184538653364,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-003",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S091",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-004",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S072",
+     "name": "Kudova Drift Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2650,
+     "list": 2849,
+     "cost": 1223
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S072",
+     "qty": 1
+    }
+   ],
+   "revenue": 2650,
+   "cost": 1223,
+   "profit": 1427,
+   "list_total": 2849,
+   "discount": 0.06984906984906986,
+   "margin": 0.5384905660377358,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-005",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S067",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-006",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S086",
+     "qty": 1
+    },
+    {
+     "sku": "S081",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-007",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S029",
+     "name": "Pacevo V-Neck T-Shirt, Yellow",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 680,
+     "list": 799,
+     "cost": 344
+    },
+    {
+     "sku": "S031",
+     "name": "Strydo Lightweight Track Pants, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2050,
+     "list": 2399,
+     "cost": 1146
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S029",
+     "qty": 2
+    },
+    {
+     "sku": "S031",
+     "qty": 1
+    }
+   ],
+   "revenue": 3410,
+   "cost": 1834,
+   "profit": 1576,
+   "list_total": 3997,
+   "discount": 0.14686014510883164,
+   "margin": 0.4621700879765396,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-008",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S071",
+     "name": "Kudova Comfort Sandals, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 891,
+     "list": 999,
+     "cost": 673
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S071",
+     "qty": 1
+    }
+   ],
+   "revenue": 891,
+   "cost": 673,
+   "profit": 218,
+   "list_total": 999,
+   "discount": 0.10810810810810811,
+   "margin": 0.244668911335578,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-009",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S076",
+     "name": "Loomsy Hi-Top Sneakers, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 1562,
+     "list": 1699,
+     "cost": 1218
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S076",
+     "qty": 1
+    }
+   ],
+   "revenue": 1562,
+   "cost": 1218,
+   "profit": 344,
+   "list_total": 1699,
+   "discount": 0.08063566804002355,
+   "margin": 0.22023047375160051,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-010",
+   "buyer": "cooperative",
+   "status": "buyer walked away",
+   "rounds": 7,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S024",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-011",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S005",
+     "name": "Strydo Trucker Cap, Red",
+     "category": "accessories",
+     "qty": 2,
+     "unit_price": 566,
+     "list": 699,
+     "cost": 242
+    },
+    {
+     "sku": "S011",
+     "name": "Kesar Loom Pathani Kurta, Pink",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 565,
+     "list": 699,
+     "cost": 352
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S005",
+     "qty": 2
+    },
+    {
+     "sku": "S011",
+     "qty": 3
+    }
+   ],
+   "revenue": 2827,
+   "cost": 1540,
+   "profit": 1287,
+   "list_total": 3495,
+   "discount": 0.1911301859799714,
+   "margin": 0.45525291828793774,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-012",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S028",
+     "name": "Pacevo Slim Fit T-Shirt, Green",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 820,
+     "list": 949,
+     "cost": 485
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S028",
+     "qty": 2
+    }
+   ],
+   "revenue": 1640,
+   "cost": 970,
+   "profit": 670,
+   "list_total": 1898,
+   "discount": 0.13593256059009484,
+   "margin": 0.40853658536585363,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-013",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S090",
+     "name": "Strydo Surge Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 3,
+     "unit_price": 3660,
+     "list": 4349,
+     "cost": 1771
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S090",
+     "qty": 3
+    }
+   ],
+   "revenue": 10980,
+   "cost": 5313,
+   "profit": 5667,
+   "list_total": 13047,
+   "discount": 0.15842722464934467,
+   "margin": 0.516120218579235,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-014",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S025",
+     "name": "Northweft Regular Fit T-Shirt, Red",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1001,
+     "list": 1299,
+     "cost": 459
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S025",
+     "qty": 1
+    }
+   ],
+   "revenue": 1001,
+   "cost": 459,
+   "profit": 542,
+   "list_total": 1299,
+   "discount": 0.2294072363356428,
+   "margin": 0.5414585414585414,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-015",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S008",
+     "name": "Tanaro Zip Wallet, Brown",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1085,
+     "list": 1199,
+     "cost": 634
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S008",
+     "qty": 1
+    }
+   ],
+   "revenue": 1085,
+   "cost": 634,
+   "profit": 451,
+   "list_total": 1199,
+   "discount": 0.0950792326939116,
+   "margin": 0.41566820276497696,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-016",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S078",
+     "name": "Pacevo Canvas Sneakers, Green",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2300,
+     "list": 2599,
+     "cost": 1066
+    },
+    {
+     "sku": "S088",
+     "name": "Strydo Cushion Sandals, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3530,
+     "list": 3999,
+     "cost": 1854
+    },
+    {
+     "sku": "S010",
+     "name": "Urbanyx Corduroy Cap, Beige",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 620,
+     "list": 699,
+     "cost": 385
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S078",
+     "qty": 1
+    },
+    {
+     "sku": "S088",
+     "qty": 1
+    },
+    {
+     "sku": "S010",
+     "qty": 1
+    }
+   ],
+   "revenue": 6450,
+   "cost": 3305,
+   "profit": 3145,
+   "list_total": 7297,
+   "discount": 0.11607509935589969,
+   "margin": 0.4875968992248062,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-017",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S025",
+     "name": "Northweft Regular Fit T-Shirt, Red",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1001,
+     "list": 1299,
+     "cost": 459
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S025",
+     "qty": 4
+    }
+   ],
+   "revenue": 1001,
+   "cost": 459,
+   "profit": 542,
+   "list_total": 1299,
+   "discount": 0.2294072363356428,
+   "margin": 0.5414585414585414,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-018",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S055",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-019",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S065",
+     "name": "Sonquil Kids Wireless Headphones, Black",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1690,
+     "list": 1799,
+     "cost": 1329
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S065",
+     "qty": 1
+    }
+   ],
+   "revenue": 1690,
+   "cost": 1329,
+   "profit": 361,
+   "list_total": 1799,
+   "discount": 0.06058921623123958,
+   "margin": 0.2136094674556213,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-020",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S073",
+     "name": "Kudova Flip Sandals, Brown",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 1371,
+     "list": 1599,
+     "cost": 669
+    },
+    {
+     "sku": "S022",
+     "name": "Northweft Poplin Shirt, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 949,
+     "list": 999,
+     "cost": 637
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S073",
+     "qty": 2
+    },
+    {
+     "sku": "S022",
+     "qty": 1
+    }
+   ],
+   "revenue": 3691,
+   "cost": 1975,
+   "profit": 1716,
+   "list_total": 4197,
+   "discount": 0.12056230640934,
+   "margin": 0.46491465727445136,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-021",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S077",
+     "name": "Loomsy Retro Low Sneakers, Green",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 5776,
+     "list": 7149,
+     "cost": 4442
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S077",
+     "qty": 3
+    }
+   ],
+   "revenue": 5776,
+   "cost": 4442,
+   "profit": 1334,
+   "list_total": 7149,
+   "discount": 0.19205483284375438,
+   "margin": 0.2309556786703601,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-022",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S040",
+     "name": "Tanaro Mandarin Collar Shirt, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 890,
+     "list": 949,
+     "cost": 600
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S040",
+     "qty": 1
+    }
+   ],
+   "revenue": 890,
+   "cost": 600,
+   "profit": 290,
+   "list_total": 949,
+   "discount": 0.06217070600632244,
+   "margin": 0.3258426966292135,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-023",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S095",
+     "name": "Zentrail Surge Running Shoes, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 5623,
+     "list": 5999,
+     "cost": 4345
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S043",
+     "qty": 1
+    },
+    {
+     "sku": "S095",
+     "qty": 1
+    }
+   ],
+   "revenue": 5623,
+   "cost": 4345,
+   "profit": 1278,
+   "list_total": 5999,
+   "discount": 0.06267711285214202,
+   "margin": 0.2272808109550062,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-024",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S082",
+     "name": "Pacevo Flux Running Shoes, Red",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 3975,
+     "list": 4899,
+     "cost": 1985
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S082",
+     "qty": 2
+    }
+   ],
+   "revenue": 7950,
+   "cost": 3970,
+   "profit": 3980,
+   "list_total": 9798,
+   "discount": 0.1886099203919167,
+   "margin": 0.5006289308176101,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-025",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S025",
+     "name": "Northweft Regular Fit T-Shirt, Red",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1120,
+     "list": 1299,
+     "cost": 459
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S025",
+     "qty": 2
+    }
+   ],
+   "revenue": 1120,
+   "cost": 459,
+   "profit": 661,
+   "list_total": 1299,
+   "discount": 0.13779830638953042,
+   "margin": 0.5901785714285714,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-026",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S054",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-027",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S034",
+     "name": "Strydo Tapered Track Pants, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1780,
+     "list": 1999,
+     "cost": 859
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S034",
+     "qty": 2
+    }
+   ],
+   "revenue": 3560,
+   "cost": 1718,
+   "profit": 1842,
+   "list_total": 3998,
+   "discount": 0.10955477738869435,
+   "margin": 0.5174157303370787,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-028",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S064",
+     "name": "Sonquil Gaming Headphones, Black",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1070,
+     "list": 1099,
+     "cost": 874
+    },
+    {
+     "sku": "S042",
+     "name": "Tanaro Poplin Shirt, Blue",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 730,
+     "list": 749,
+     "cost": 369
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S064",
+     "qty": 1
+    },
+    {
+     "sku": "S042",
+     "qty": 1
+    }
+   ],
+   "revenue": 1800,
+   "cost": 1243,
+   "profit": 557,
+   "list_total": 1848,
+   "discount": 0.025974025974025976,
+   "margin": 0.30944444444444447,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-029",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S093",
+     "name": "Urbanyx Strap Sandals, Olive",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2602,
+     "list": 3099,
+     "cost": 1478
+    },
+    {
+     "sku": "S017",
+     "name": "Loomsy Wrap Dress, White",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 2110,
+     "list": 2199,
+     "cost": 1441
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S093",
+     "qty": 1
+    },
+    {
+     "sku": "S017",
+     "qty": 2
+    },
+    {
+     "sku": "S002",
+     "qty": 1
+    }
+   ],
+   "revenue": 6822,
+   "cost": 4360,
+   "profit": 2462,
+   "list_total": 7497,
+   "discount": 0.09003601440576231,
+   "margin": 0.36089123424215774,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-030",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S025",
+     "name": "Northweft Regular Fit T-Shirt, Red",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1113,
+     "list": 1299,
+     "cost": 459
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S025",
+     "qty": 1
+    }
+   ],
+   "revenue": 1113,
+   "cost": 459,
+   "profit": 654,
+   "list_total": 1299,
+   "discount": 0.14318706697459585,
+   "margin": 0.5876010781671159,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-031",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 2,
+   "lines": [
+    {
+     "sku": "S051",
+     "name": "Zentrail Puffer Jacket, Navy",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 5010,
+     "list": 5199,
+     "cost": 1963
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S051",
+     "qty": 1
+    }
+   ],
+   "revenue": 5010,
+   "cost": 1963,
+   "profit": 3047,
+   "list_total": 5199,
+   "discount": 0.0363531448355453,
+   "margin": 0.6081836327345309,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-032",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S067",
+     "name": "Wavlo Gaming Headphones, Grey",
+     "category": "electronics",
+     "qty": 2,
+     "unit_price": 1456,
+     "list": 1899,
+     "cost": 1118
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S067",
+     "qty": 2
+    }
+   ],
+   "revenue": 2912,
+   "cost": 2236,
+   "profit": 676,
+   "list_total": 3798,
+   "discount": 0.23328067403896788,
+   "margin": 0.23214285714285715,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-033",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S088",
+     "name": "Strydo Cushion Sandals, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3273,
+     "list": 3999,
+     "cost": 1854
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S088",
+     "qty": 1
+    }
+   ],
+   "revenue": 3273,
+   "cost": 1854,
+   "profit": 1419,
+   "list_total": 3999,
+   "discount": 0.18154538634658665,
+   "margin": 0.43354720439963335,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-034",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S090",
+     "name": "Strydo Surge Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 3990,
+     "list": 4349,
+     "cost": 1771
+    },
+    {
+     "sku": "S078",
+     "name": "Pacevo Canvas Sneakers, Green",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 2380,
+     "list": 2599,
+     "cost": 1066
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S090",
+     "qty": 2
+    },
+    {
+     "sku": "S078",
+     "qty": 2
+    }
+   ],
+   "revenue": 12740,
+   "cost": 5674,
+   "profit": 7066,
+   "list_total": 13896,
+   "discount": 0.08318940702360392,
+   "margin": 0.5546310832025118,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-035",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S038",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-036",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S005",
+     "name": "Strydo Trucker Cap, Red",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 574,
+     "list": 699,
+     "cost": 242
+    },
+    {
+     "sku": "S006",
+     "name": "Tanaro Bifold Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1146,
+     "list": 1399,
+     "cost": 486
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S005",
+     "qty": 1
+    },
+    {
+     "sku": "S006",
+     "qty": 1
+    }
+   ],
+   "revenue": 1720,
+   "cost": 728,
+   "profit": 992,
+   "list_total": 2098,
+   "discount": 0.1801715919923737,
+   "margin": 0.5767441860465117,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-037",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S031",
+     "name": "Strydo Lightweight Track Pants, Grey",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 2301,
+     "list": 2399,
+     "cost": 1146
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S031",
+     "qty": 3
+    }
+   ],
+   "revenue": 6903,
+   "cost": 3438,
+   "profit": 3465,
+   "list_total": 7197,
+   "discount": 0.04085035431429762,
+   "margin": 0.5019556714471969,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-038",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S054",
+     "name": "Zentrail Training Track Pants, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1958,
+     "list": 2399,
+     "cost": 1154
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S054",
+     "qty": 1
+    }
+   ],
+   "revenue": 1958,
+   "cost": 1154,
+   "profit": 804,
+   "list_total": 2399,
+   "discount": 0.1838265944143393,
+   "margin": 0.41062308478038817,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-039",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S062",
+     "name": "Audora Gaming Headphones, Black",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 9247,
+     "list": 11599,
+     "cost": 7972
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S062",
+     "qty": 1
+    }
+   ],
+   "revenue": 9247,
+   "cost": 7972,
+   "profit": 1275,
+   "list_total": 11599,
+   "discount": 0.2027761013880507,
+   "margin": 0.13788255650481238,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-040",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S081",
+     "name": "Pacevo Drift Running Shoes, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 1980,
+     "list": 2399,
+     "cost": 938
+    },
+    {
+     "sku": "S073",
+     "name": "Kudova Flip Sandals, Brown",
+     "category": "footwear",
+     "qty": 4,
+     "unit_price": 1320,
+     "list": 1599,
+     "cost": 669
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S081",
+     "qty": 1
+    },
+    {
+     "sku": "S073",
+     "qty": 4
+    }
+   ],
+   "revenue": 7260,
+   "cost": 3614,
+   "profit": 3646,
+   "list_total": 8795,
+   "discount": 0.17453098351335986,
+   "margin": 0.5022038567493113,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-041",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S013",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-042",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S011",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-043",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S090",
+     "name": "Strydo Surge Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 4040,
+     "list": 4349,
+     "cost": 1771
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S090",
+     "qty": 1
+    }
+   ],
+   "revenue": 4040,
+   "cost": 1771,
+   "profit": 2269,
+   "list_total": 4349,
+   "discount": 0.07105081627960451,
+   "margin": 0.5616336633663367,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-044",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S006",
+     "name": "Tanaro Bifold Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1172,
+     "list": 1399,
+     "cost": 486
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S006",
+     "qty": 4
+    }
+   ],
+   "revenue": 1172,
+   "cost": 486,
+   "profit": 686,
+   "list_total": 1399,
+   "discount": 0.16225875625446748,
+   "margin": 0.5853242320819113,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-045",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S020",
+     "name": "Mehrin Smocked Dress, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1846,
+     "list": 2199,
+     "cost": 1106
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S020",
+     "qty": 1
+    }
+   ],
+   "revenue": 1846,
+   "cost": 1106,
+   "profit": 740,
+   "list_total": 2199,
+   "discount": 0.1605275125056844,
+   "margin": 0.4008667388949079,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-046",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S064",
+     "name": "Sonquil Gaming Headphones, Black",
+     "category": "electronics",
+     "qty": 3,
+     "unit_price": 1040,
+     "list": 1099,
+     "cost": 874
+    },
+    {
+     "sku": "S087",
+     "name": "Strydo Comfort Sandals, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 660,
+     "list": 699,
+     "cost": 338
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S064",
+     "qty": 3
+    },
+    {
+     "sku": "S087",
+     "qty": 1
+    }
+   ],
+   "revenue": 3780,
+   "cost": 2960,
+   "profit": 820,
+   "list_total": 3996,
+   "discount": 0.05405405405405406,
+   "margin": 0.21693121693121692,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-047",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S044",
+     "name": "Tanaro Quick-Dry T-Shirt, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 578,
+     "list": 749,
+     "cost": 374
+    },
+    {
+     "sku": "S091",
+     "name": "Urbanyx Comfort Sandals, Black",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 541,
+     "list": 699,
+     "cost": 329
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S002",
+     "qty": 4
+    },
+    {
+     "sku": "S044",
+     "qty": 2
+    },
+    {
+     "sku": "S091",
+     "qty": 2
+    }
+   ],
+   "revenue": 2238,
+   "cost": 1406,
+   "profit": 832,
+   "list_total": 2896,
+   "discount": 0.2272099447513812,
+   "margin": 0.3717605004468275,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-048",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S038",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-049",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S017",
+     "name": "Loomsy Wrap Dress, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2120,
+     "list": 2199,
+     "cost": 1441
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S017",
+     "qty": 1
+    }
+   ],
+   "revenue": 2120,
+   "cost": 1441,
+   "profit": 679,
+   "list_total": 2199,
+   "discount": 0.035925420645748066,
+   "margin": 0.32028301886792454,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-050",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S059",
+     "name": "Zentrail Daypack 18L Backpack, Black",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 983,
+     "list": 1149,
+     "cost": 649
+    },
+    {
+     "sku": "S048",
+     "name": "Urbanyx Rain Jacket, Black",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 1872,
+     "list": 2249,
+     "cost": 1184
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S059",
+     "qty": 1
+    },
+    {
+     "sku": "S048",
+     "qty": 3
+    }
+   ],
+   "revenue": 6599,
+   "cost": 4201,
+   "profit": 2398,
+   "list_total": 7896,
+   "discount": 0.16426038500506585,
+   "margin": 0.3633883921806334,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-051",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S010",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-052",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S050",
+     "name": "Urbanyx Windcheater Jacket, Brown",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 6530,
+     "list": 6999,
+     "cost": 3197
+    },
+    {
+     "sku": "S078",
+     "name": "Pacevo Canvas Sneakers, Green",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 2420,
+     "list": 2599,
+     "cost": 1066
+    },
+    {
+     "sku": "S076",
+     "name": "Loomsy Hi-Top Sneakers, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 1580,
+     "list": 1699,
+     "cost": 1218
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S050",
+     "qty": 1
+    },
+    {
+     "sku": "S078",
+     "qty": 2
+    },
+    {
+     "sku": "S076",
+     "qty": 1
+    }
+   ],
+   "revenue": 12950,
+   "cost": 6547,
+   "profit": 6403,
+   "list_total": 13896,
+   "discount": 0.06807714450201496,
+   "margin": 0.49444015444015443,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-053",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S034",
+     "name": "Strydo Tapered Track Pants, Black",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 1622,
+     "list": 1999,
+     "cost": 859
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S034",
+     "qty": 3
+    }
+   ],
+   "revenue": 4866,
+   "cost": 2577,
+   "profit": 2289,
+   "list_total": 5997,
+   "discount": 0.18859429714857429,
+   "margin": 0.47040690505548705,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-054",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S031",
+     "name": "Strydo Lightweight Track Pants, Grey",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 2011,
+     "list": 2399,
+     "cost": 1146
+    },
+    {
+     "sku": "S094",
+     "name": "Zentrail Drift Running Shoes, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3688,
+     "list": 4399,
+     "cost": 1809
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S031",
+     "qty": 2
+    },
+    {
+     "sku": "S037",
+     "qty": 1
+    },
+    {
+     "sku": "S094",
+     "qty": 1
+    }
+   ],
+   "revenue": 7710,
+   "cost": 4101,
+   "profit": 3609,
+   "list_total": 9197,
+   "discount": 0.16168315755137544,
+   "margin": 0.4680933852140078,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-055",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S046",
+     "name": "Tanaro Slim Jeans, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1310,
+     "list": 1499,
+     "cost": 678
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S046",
+     "qty": 1
+    }
+   ],
+   "revenue": 1310,
+   "cost": 678,
+   "profit": 632,
+   "list_total": 1499,
+   "discount": 0.12608405603735823,
+   "margin": 0.48244274809160304,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-056",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S077",
+     "name": "Loomsy Retro Low Sneakers, Green",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 5775,
+     "list": 7149,
+     "cost": 4442
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S077",
+     "qty": 1
+    }
+   ],
+   "revenue": 5775,
+   "cost": 4442,
+   "profit": 1333,
+   "list_total": 7149,
+   "discount": 0.1921947125472094,
+   "margin": 0.23082251082251082,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-057",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S100",
+     "name": "Wavlo Digital Sport Watch, Silver",
+     "category": "watches",
+     "qty": 1,
+     "unit_price": 3981,
+     "list": 4649,
+     "cost": 2203
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S100",
+     "qty": 1
+    },
+    {
+     "sku": "S063",
+     "qty": 1
+    }
+   ],
+   "revenue": 3981,
+   "cost": 2203,
+   "profit": 1778,
+   "list_total": 4649,
+   "discount": 0.14368681436868144,
+   "margin": 0.4466214518965084,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-058",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S017",
+     "name": "Loomsy Wrap Dress, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2150,
+     "list": 2199,
+     "cost": 1441
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S038",
+     "qty": 3
+    },
+    {
+     "sku": "S017",
+     "qty": 1
+    }
+   ],
+   "revenue": 2150,
+   "cost": 1441,
+   "profit": 709,
+   "list_total": 2199,
+   "discount": 0.022282855843565257,
+   "margin": 0.32976744186046514,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-059",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S025",
+     "name": "Northweft Regular Fit T-Shirt, Red",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1047,
+     "list": 1299,
+     "cost": 459
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S025",
+     "qty": 1
+    }
+   ],
+   "revenue": 1047,
+   "cost": 459,
+   "profit": 588,
+   "list_total": 1299,
+   "discount": 0.19399538106235567,
+   "margin": 0.5616045845272206,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-060",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S006",
+     "name": "Tanaro Bifold Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1131,
+     "list": 1399,
+     "cost": 486
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S006",
+     "qty": 3
+    }
+   ],
+   "revenue": 1131,
+   "cost": 486,
+   "profit": 645,
+   "list_total": 1399,
+   "discount": 0.19156540385989992,
+   "margin": 0.5702917771883289,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-061",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S028",
+     "name": "Pacevo Slim Fit T-Shirt, Green",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 910,
+     "list": 949,
+     "cost": 485
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S028",
+     "qty": 1
+    }
+   ],
+   "revenue": 910,
+   "cost": 485,
+   "profit": 425,
+   "list_total": 949,
+   "discount": 0.0410958904109589,
+   "margin": 0.46703296703296704,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-062",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S040",
+     "name": "Tanaro Mandarin Collar Shirt, White",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 866,
+     "list": 949,
+     "cost": 600
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S040",
+     "qty": 3
+    }
+   ],
+   "revenue": 1732,
+   "cost": 1200,
+   "profit": 532,
+   "list_total": 1898,
+   "discount": 0.0874604847207587,
+   "margin": 0.3071593533487298,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-063",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S013",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-064",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S042",
+     "name": "Tanaro Poplin Shirt, Blue",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 620,
+     "list": 749,
+     "cost": 369
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S042",
+     "qty": 2
+    }
+   ],
+   "revenue": 1240,
+   "cost": 738,
+   "profit": 502,
+   "list_total": 1498,
+   "discount": 0.17222963951935916,
+   "margin": 0.40483870967741936,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-065",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S030",
+     "name": "Strydo Fleece Hoodie, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1387,
+     "list": 1599,
+     "cost": 641
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S030",
+     "qty": 2
+    }
+   ],
+   "revenue": 2774,
+   "cost": 1282,
+   "profit": 1492,
+   "list_total": 3198,
+   "discount": 0.13258286429018137,
+   "margin": 0.5378514780100937,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-066",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S016",
+     "name": "Loomsy Tiered Dress, Maroon",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1760,
+     "list": 2099,
+     "cost": 1055
+    },
+    {
+     "sku": "S096",
+     "name": "Zentrail Tempo Running Shoes, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 8599,
+     "list": 8999,
+     "cost": 6538
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S016",
+     "qty": 1
+    },
+    {
+     "sku": "S096",
+     "qty": 1
+    }
+   ],
+   "revenue": 10359,
+   "cost": 7593,
+   "profit": 2766,
+   "list_total": 11098,
+   "discount": 0.06658857451793115,
+   "margin": 0.2670141905589343,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-067",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S091",
+     "name": "Urbanyx Comfort Sandals, Black",
+     "category": "footwear",
+     "qty": 3,
+     "unit_price": 670,
+     "list": 699,
+     "cost": 329
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S091",
+     "qty": 3
+    }
+   ],
+   "revenue": 2010,
+   "cost": 987,
+   "profit": 1023,
+   "list_total": 2097,
+   "discount": 0.04148783977110158,
+   "margin": 0.508955223880597,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-068",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S071",
+     "name": "Kudova Comfort Sandals, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 894,
+     "list": 999,
+     "cost": 673
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S071",
+     "qty": 1
+    }
+   ],
+   "revenue": 894,
+   "cost": 673,
+   "profit": 221,
+   "list_total": 999,
+   "discount": 0.10510510510510511,
+   "margin": 0.24720357941834453,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-069",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S019",
+     "qty": 3
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-070",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S085",
+     "name": "Pacevo Ridge Running Shoes, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 1590,
+     "list": 1899,
+     "cost": 1160
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S085",
+     "qty": 1
+    }
+   ],
+   "revenue": 1590,
+   "cost": 1160,
+   "profit": 430,
+   "list_total": 1899,
+   "discount": 0.1627172195892575,
+   "margin": 0.27044025157232704,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-071",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S054",
+     "name": "Zentrail Training Track Pants, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1939,
+     "list": 2399,
+     "cost": 1154
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S054",
+     "qty": 2
+    }
+   ],
+   "revenue": 3878,
+   "cost": 2308,
+   "profit": 1570,
+   "list_total": 4798,
+   "discount": 0.1917465610671113,
+   "margin": 0.40484785972150594,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-072",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S082",
+     "name": "Pacevo Flux Running Shoes, Red",
+     "category": "footwear",
+     "qty": 3,
+     "unit_price": 4043,
+     "list": 4899,
+     "cost": 1985
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S082",
+     "qty": 3
+    }
+   ],
+   "revenue": 12129,
+   "cost": 5955,
+   "profit": 6174,
+   "list_total": 14697,
+   "discount": 0.17472953664013063,
+   "margin": 0.509027949542419,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-073",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 2,
+   "lines": [
+    {
+     "sku": "S048",
+     "name": "Urbanyx Rain Jacket, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2180,
+     "list": 2249,
+     "cost": 1184
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S048",
+     "qty": 1
+    }
+   ],
+   "revenue": 2180,
+   "cost": 1184,
+   "profit": 996,
+   "list_total": 2249,
+   "discount": 0.030680302356602934,
+   "margin": 0.45688073394495415,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-074",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S020",
+     "name": "Mehrin Smocked Dress, Pink",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1766,
+     "list": 2199,
+     "cost": 1106
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S020",
+     "qty": 2
+    }
+   ],
+   "revenue": 3532,
+   "cost": 2212,
+   "profit": 1320,
+   "list_total": 4398,
+   "discount": 0.19690768531150524,
+   "margin": 0.3737259343148358,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-075",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S044",
+     "qty": 1
+    },
+    {
+     "sku": "S067",
+     "qty": 1
+    },
+    {
+     "sku": "S019",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-076",
+   "buyer": "cooperative",
+   "status": "buyer walked away",
+   "rounds": 7,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S039",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-077",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S087",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-078",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S086",
+     "name": "Strydo Comet Running Shoes, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3645,
+     "list": 3849,
+     "cost": 2843
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S086",
+     "qty": 1
+    }
+   ],
+   "revenue": 3645,
+   "cost": 2843,
+   "profit": 802,
+   "list_total": 3849,
+   "discount": 0.05300077942322681,
+   "margin": 0.22002743484224965,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-079",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S046",
+     "name": "Tanaro Slim Jeans, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1240,
+     "list": 1499,
+     "cost": 678
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S046",
+     "qty": 2
+    },
+    {
+     "sku": "S037",
+     "qty": 2
+    }
+   ],
+   "revenue": 2480,
+   "cost": 1356,
+   "profit": 1124,
+   "list_total": 2998,
+   "discount": 0.17278185456971315,
+   "margin": 0.4532258064516129,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-080",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S068",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-081",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S074",
+     "name": "Kudova Hi-Top Sneakers, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 4055,
+     "list": 5199,
+     "cost": 2966
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S074",
+     "qty": 1
+    }
+   ],
+   "revenue": 4055,
+   "cost": 2966,
+   "profit": 1089,
+   "list_total": 5199,
+   "discount": 0.2200423158299673,
+   "margin": 0.268557336621455,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-082",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S036",
+     "name": "Tanaro Bootcut Jeans, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1790,
+     "list": 2149,
+     "cost": 1108
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S036",
+     "qty": 1
+    },
+    {
+     "sku": "S038",
+     "qty": 1
+    }
+   ],
+   "revenue": 1790,
+   "cost": 1108,
+   "profit": 682,
+   "list_total": 2149,
+   "discount": 0.1670544439274081,
+   "margin": 0.38100558659217876,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-083",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S086",
+     "name": "Strydo Comet Running Shoes, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3645,
+     "list": 3849,
+     "cost": 2843
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S086",
+     "qty": 1
+    }
+   ],
+   "revenue": 3645,
+   "cost": 2843,
+   "profit": 802,
+   "list_total": 3849,
+   "discount": 0.05300077942322681,
+   "margin": 0.22002743484224965,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-084",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S084",
+     "name": "Pacevo Retro Low Sneakers, Black",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 2960,
+     "list": 3499,
+     "cost": 2246
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S084",
+     "qty": 3
+    }
+   ],
+   "revenue": 5920,
+   "cost": 4492,
+   "profit": 1428,
+   "list_total": 6998,
+   "discount": 0.15404401257502143,
+   "margin": 0.24121621621621622,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-085",
+   "buyer": "cooperative",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S061",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-086",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S095",
+     "name": "Zentrail Surge Running Shoes, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 5614,
+     "list": 5999,
+     "cost": 4345
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S095",
+     "qty": 3
+    }
+   ],
+   "revenue": 5614,
+   "cost": 4345,
+   "profit": 1269,
+   "list_total": 5999,
+   "discount": 0.06417736289381563,
+   "margin": 0.22604203776273601,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-087",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S090",
+     "qty": 2
+    },
+    {
+     "sku": "S038",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-088",
+   "buyer": "cooperative",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S043",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-089",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S027",
+     "name": "Northweft V-Neck T-Shirt, Grey",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 606,
+     "list": 699,
+     "cost": 303
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S027",
+     "qty": 3
+    }
+   ],
+   "revenue": 1818,
+   "cost": 909,
+   "profit": 909,
+   "list_total": 2097,
+   "discount": 0.13304721030042918,
+   "margin": 0.5,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-090",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S057",
+     "name": "Packwise Travel 32L Backpack, Red",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 854,
+     "list": 949,
+     "cost": 595
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S026",
+     "qty": 3
+    },
+    {
+     "sku": "S057",
+     "qty": 1
+    }
+   ],
+   "revenue": 854,
+   "cost": 595,
+   "profit": 259,
+   "list_total": 949,
+   "discount": 0.10010537407797682,
+   "margin": 0.30327868852459017,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-091",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S096",
+     "name": "Zentrail Tempo Running Shoes, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 8650,
+     "list": 8999,
+     "cost": 6538
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S096",
+     "qty": 1
+    }
+   ],
+   "revenue": 8650,
+   "cost": 6538,
+   "profit": 2112,
+   "list_total": 8999,
+   "discount": 0.03878208689854428,
+   "margin": 0.24416184971098265,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-092",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S099",
+     "name": "Wavlo Chronograph Watch, Gold",
+     "category": "watches",
+     "qty": 1,
+     "unit_price": 6609,
+     "list": 7299,
+     "cost": 4994
+    },
+    {
+     "sku": "S046",
+     "name": "Tanaro Slim Jeans, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1256,
+     "list": 1499,
+     "cost": 678
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S099",
+     "qty": 1
+    },
+    {
+     "sku": "S046",
+     "qty": 1
+    }
+   ],
+   "revenue": 7865,
+   "cost": 5672,
+   "profit": 2193,
+   "list_total": 8798,
+   "discount": 0.10604682882473289,
+   "margin": 0.27883026064844246,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-093",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S075",
+     "name": "Kudova Trek Sandals, Black",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2854,
+     "list": 3699,
+     "cost": 1968
+    },
+    {
+     "sku": "S059",
+     "name": "Zentrail Daypack 18L Backpack, Black",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 924,
+     "list": 1149,
+     "cost": 649
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S075",
+     "qty": 1
+    },
+    {
+     "sku": "S059",
+     "qty": 1
+    },
+    {
+     "sku": "S063",
+     "qty": 1
+    }
+   ],
+   "revenue": 3778,
+   "cost": 2617,
+   "profit": 1161,
+   "list_total": 4848,
+   "discount": 0.2207095709570957,
+   "margin": 0.30730545262043407,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-094",
+   "buyer": "cooperative",
+   "status": "buyer walked away",
+   "rounds": 7,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S055",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-095",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S078",
+     "name": "Pacevo Canvas Sneakers, Green",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 2062,
+     "list": 2599,
+     "cost": 1066
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S078",
+     "qty": 2
+    }
+   ],
+   "revenue": 4124,
+   "cost": 2132,
+   "profit": 1992,
+   "list_total": 5198,
+   "discount": 0.20661792997306658,
+   "margin": 0.4830261881668283,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-096",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S025",
+     "name": "Northweft Regular Fit T-Shirt, Red",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1087,
+     "list": 1299,
+     "cost": 459
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S025",
+     "qty": 1
+    }
+   ],
+   "revenue": 1087,
+   "cost": 459,
+   "profit": 628,
+   "list_total": 1299,
+   "discount": 0.16320246343341033,
+   "margin": 0.577736890524379,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-097",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S039",
+     "name": "Tanaro Linen Shirt, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 900,
+     "list": 949,
+     "cost": 395
+    },
+    {
+     "sku": "S040",
+     "name": "Tanaro Mandarin Collar Shirt, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 900,
+     "list": 949,
+     "cost": 600
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S039",
+     "qty": 1
+    },
+    {
+     "sku": "S040",
+     "qty": 1
+    }
+   ],
+   "revenue": 1800,
+   "cost": 995,
+   "profit": 805,
+   "list_total": 1898,
+   "discount": 0.051633298208640675,
+   "margin": 0.44722222222222224,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-098",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S059",
+     "name": "Zentrail Daypack 18L Backpack, Black",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 1025,
+     "list": 1149,
+     "cost": 649
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S059",
+     "qty": 1
+    }
+   ],
+   "revenue": 1025,
+   "cost": 649,
+   "profit": 376,
+   "list_total": 1149,
+   "discount": 0.10791993037423847,
+   "margin": 0.3668292682926829,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-099",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S011",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-100",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S055",
+     "name": "Zentrail Windcheater Jacket, Navy",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1620,
+     "list": 1799,
+     "cost": 858
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S055",
+     "qty": 1
+    }
+   ],
+   "revenue": 1620,
+   "cost": 858,
+   "profit": 762,
+   "list_total": 1799,
+   "discount": 0.09949972206781545,
+   "margin": 0.4703703703703704,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-101",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S036",
+     "name": "Tanaro Bootcut Jeans, Grey",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 1742,
+     "list": 2149,
+     "cost": 1108
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S036",
+     "qty": 3
+    }
+   ],
+   "revenue": 5226,
+   "cost": 3324,
+   "profit": 1902,
+   "list_total": 6447,
+   "discount": 0.18939041414611446,
+   "margin": 0.3639494833524684,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-102",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S092",
+     "name": "Urbanyx Court Sneakers, Green",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 1586,
+     "list": 1799,
+     "cost": 1128
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S092",
+     "qty": 2
+    },
+    {
+     "sku": "S038",
+     "qty": 1
+    }
+   ],
+   "revenue": 3172,
+   "cost": 2256,
+   "profit": 916,
+   "list_total": 3598,
+   "discount": 0.11839911061700945,
+   "margin": 0.28877679697351827,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-103",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S023",
+     "name": "Northweft Quick-Dry T-Shirt, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2110,
+     "list": 2249,
+     "cost": 992
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S013",
+     "qty": 2
+    },
+    {
+     "sku": "S023",
+     "qty": 1
+    }
+   ],
+   "revenue": 2110,
+   "cost": 992,
+   "profit": 1118,
+   "list_total": 2249,
+   "discount": 0.061805246776345045,
+   "margin": 0.5298578199052133,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-104",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S007",
+     "name": "Tanaro Card Holder Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1965,
+     "list": 2399,
+     "cost": 1261
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S007",
+     "qty": 1
+    }
+   ],
+   "revenue": 1965,
+   "cost": 1261,
+   "profit": 704,
+   "list_total": 2399,
+   "discount": 0.18090871196331804,
+   "margin": 0.35826972010178115,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-105",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S070",
+     "qty": 1
+    },
+    {
+     "sku": "S085",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-106",
+   "buyer": "cooperative",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S037",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-107",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S017",
+     "name": "Loomsy Wrap Dress, White",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 2059,
+     "list": 2199,
+     "cost": 1441
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S017",
+     "qty": 2
+    }
+   ],
+   "revenue": 4118,
+   "cost": 2882,
+   "profit": 1236,
+   "list_total": 4398,
+   "discount": 0.06366530241018645,
+   "margin": 0.30014570179698885,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-108",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S100",
+     "name": "Wavlo Digital Sport Watch, Silver",
+     "category": "watches",
+     "qty": 1,
+     "unit_price": 4049,
+     "list": 4649,
+     "cost": 2203
+    },
+    {
+     "sku": "S064",
+     "name": "Sonquil Gaming Headphones, Black",
+     "category": "electronics",
+     "qty": 2,
+     "unit_price": 1046,
+     "list": 1099,
+     "cost": 874
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S100",
+     "qty": 1
+    },
+    {
+     "sku": "S064",
+     "qty": 2
+    }
+   ],
+   "revenue": 6141,
+   "cost": 3951,
+   "profit": 2190,
+   "list_total": 6847,
+   "discount": 0.10311085146779611,
+   "margin": 0.35661944308744503,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-109",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S017",
+     "name": "Loomsy Wrap Dress, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2090,
+     "list": 2199,
+     "cost": 1441
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S017",
+     "qty": 1
+    }
+   ],
+   "revenue": 2090,
+   "cost": 1441,
+   "profit": 649,
+   "list_total": 2199,
+   "discount": 0.049567985447930875,
+   "margin": 0.3105263157894737,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-110",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S040",
+     "name": "Tanaro Mandarin Collar Shirt, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 881,
+     "list": 949,
+     "cost": 600
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S040",
+     "qty": 1
+    }
+   ],
+   "revenue": 881,
+   "cost": 600,
+   "profit": 281,
+   "list_total": 949,
+   "discount": 0.07165437302423604,
+   "margin": 0.318955732122588,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-111",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S041",
+     "name": "Tanaro Oxford Shirt, White",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 633,
+     "list": 799,
+     "cost": 388
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S041",
+     "qty": 2
+    }
+   ],
+   "revenue": 1266,
+   "cost": 776,
+   "profit": 490,
+   "list_total": 1598,
+   "discount": 0.20775969962453067,
+   "margin": 0.38704581358609796,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-112",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S050",
+     "name": "Urbanyx Windcheater Jacket, Brown",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 6150,
+     "list": 6999,
+     "cost": 3197
+    },
+    {
+     "sku": "S008",
+     "name": "Tanaro Zip Wallet, Brown",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1050,
+     "list": 1199,
+     "cost": 634
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S050",
+     "qty": 1
+    },
+    {
+     "sku": "S008",
+     "qty": 1
+    }
+   ],
+   "revenue": 7200,
+   "cost": 3831,
+   "profit": 3369,
+   "list_total": 8198,
+   "discount": 0.12173700902659185,
+   "margin": 0.46791666666666665,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-113",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S034",
+     "name": "Strydo Tapered Track Pants, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1512,
+     "list": 1999,
+     "cost": 859
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S034",
+     "qty": 1
+    }
+   ],
+   "revenue": 1512,
+   "cost": 859,
+   "profit": 653,
+   "list_total": 1999,
+   "discount": 0.24362181090545273,
+   "margin": 0.43187830687830686,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-114",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S003",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-115",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S008",
+     "name": "Tanaro Zip Wallet, Brown",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1070,
+     "list": 1199,
+     "cost": 634
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S008",
+     "qty": 1
+    }
+   ],
+   "revenue": 1070,
+   "cost": 634,
+   "profit": 436,
+   "list_total": 1199,
+   "discount": 0.10758965804837364,
+   "margin": 0.4074766355140187,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-116",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S023",
+     "name": "Northweft Quick-Dry T-Shirt, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1931,
+     "list": 2249,
+     "cost": 992
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S023",
+     "qty": 1
+    }
+   ],
+   "revenue": 1931,
+   "cost": 992,
+   "profit": 939,
+   "list_total": 2249,
+   "discount": 0.141396176078257,
+   "margin": 0.48627654065251164,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-117",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 3,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S069",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-118",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S050",
+     "name": "Urbanyx Windcheater Jacket, Brown",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 6460,
+     "list": 6999,
+     "cost": 3197
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S050",
+     "qty": 1
+    }
+   ],
+   "revenue": 6460,
+   "cost": 3197,
+   "profit": 3263,
+   "list_total": 6999,
+   "discount": 0.0770110015716531,
+   "margin": 0.5051083591331269,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-119",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S043",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-120",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S088",
+     "name": "Strydo Cushion Sandals, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3310,
+     "list": 3999,
+     "cost": 1854
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S088",
+     "qty": 1
+    }
+   ],
+   "revenue": 3310,
+   "cost": 1854,
+   "profit": 1456,
+   "list_total": 3999,
+   "discount": 0.17229307326831708,
+   "margin": 0.4398791540785498,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-121",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S020",
+     "name": "Mehrin Smocked Dress, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1940,
+     "list": 2199,
+     "cost": 1106
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S020",
+     "qty": 1
+    }
+   ],
+   "revenue": 1940,
+   "cost": 1106,
+   "profit": 834,
+   "list_total": 2199,
+   "discount": 0.11778080945884493,
+   "margin": 0.4298969072164949,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-122",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S005",
+     "name": "Strydo Trucker Cap, Red",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 535,
+     "list": 699,
+     "cost": 242
+    },
+    {
+     "sku": "S064",
+     "name": "Sonquil Gaming Headphones, Black",
+     "category": "electronics",
+     "qty": 2,
+     "unit_price": 1000,
+     "list": 1099,
+     "cost": 874
+    },
+    {
+     "sku": "S012",
+     "name": "Loomsy Checked Shirt, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2057,
+     "list": 2699,
+     "cost": 1143
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S005",
+     "qty": 1
+    },
+    {
+     "sku": "S064",
+     "qty": 2
+    },
+    {
+     "sku": "S012",
+     "qty": 1
+    }
+   ],
+   "revenue": 4592,
+   "cost": 3133,
+   "profit": 1459,
+   "list_total": 5596,
+   "discount": 0.17941386704789136,
+   "margin": 0.31772648083623695,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-123",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S051",
+     "name": "Zentrail Puffer Jacket, Navy",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 4192,
+     "list": 5199,
+     "cost": 1963
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S051",
+     "qty": 1
+    }
+   ],
+   "revenue": 4192,
+   "cost": 1963,
+   "profit": 2229,
+   "list_total": 5199,
+   "discount": 0.1936910944412387,
+   "margin": 0.5317270992366412,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-124",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S034",
+     "name": "Strydo Tapered Track Pants, Black",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 1750,
+     "list": 1999,
+     "cost": 859
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S034",
+     "qty": 3
+    }
+   ],
+   "revenue": 5250,
+   "cost": 2577,
+   "profit": 2673,
+   "list_total": 5997,
+   "discount": 0.12456228114057029,
+   "margin": 0.5091428571428571,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-125",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S095",
+     "name": "Zentrail Surge Running Shoes, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 5649,
+     "list": 5999,
+     "cost": 4345
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S095",
+     "qty": 4
+    }
+   ],
+   "revenue": 5649,
+   "cost": 4345,
+   "profit": 1304,
+   "list_total": 5999,
+   "discount": 0.058343057176196034,
+   "margin": 0.23083731633917506,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-126",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S098",
+     "qty": 1
+    },
+    {
+     "sku": "S068",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-127",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S032",
+     "name": "Strydo Oversized Hoodie, Grey",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 2350,
+     "list": 2449,
+     "cost": 1458
+    },
+    {
+     "sku": "S076",
+     "name": "Loomsy Hi-Top Sneakers, Grey",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 1630,
+     "list": 1699,
+     "cost": 1218
+    },
+    {
+     "sku": "S087",
+     "name": "Strydo Comfort Sandals, Navy",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 670,
+     "list": 699,
+     "cost": 338
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S032",
+     "qty": 2
+    },
+    {
+     "sku": "S076",
+     "qty": 2
+    },
+    {
+     "sku": "S087",
+     "qty": 1
+    }
+   ],
+   "revenue": 8630,
+   "cost": 5690,
+   "profit": 2940,
+   "list_total": 8995,
+   "discount": 0.0405780989438577,
+   "margin": 0.3406720741599073,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-128",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S007",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-129",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S056",
+     "name": "Carrafel Anti-Theft 24L Backpack, Navy",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 1175,
+     "list": 1499,
+     "cost": 636
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S056",
+     "qty": 4
+    }
+   ],
+   "revenue": 1175,
+   "cost": 636,
+   "profit": 539,
+   "list_total": 1499,
+   "discount": 0.2161440960640427,
+   "margin": 0.45872340425531916,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-130",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S093",
+     "name": "Urbanyx Strap Sandals, Olive",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2960,
+     "list": 3099,
+     "cost": 1478
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S093",
+     "qty": 1
+    }
+   ],
+   "revenue": 2960,
+   "cost": 1478,
+   "profit": 1482,
+   "list_total": 3099,
+   "discount": 0.04485317844465957,
+   "margin": 0.5006756756756757,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-131",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S055",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-132",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S065",
+     "name": "Sonquil Kids Wireless Headphones, Black",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1594,
+     "list": 1799,
+     "cost": 1329
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S065",
+     "qty": 1
+    }
+   ],
+   "revenue": 1594,
+   "cost": 1329,
+   "profit": 265,
+   "list_total": 1799,
+   "discount": 0.11395219566425792,
+   "margin": 0.16624843161856964,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-133",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S092",
+     "name": "Urbanyx Court Sneakers, Green",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 1640,
+     "list": 1799,
+     "cost": 1128
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S092",
+     "qty": 1
+    }
+   ],
+   "revenue": 1640,
+   "cost": 1128,
+   "profit": 512,
+   "list_total": 1799,
+   "discount": 0.08838243468593664,
+   "margin": 0.3121951219512195,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-134",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S019",
+     "name": "Mehrin Silk Blend Kurta, Yellow",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1638,
+     "list": 1799,
+     "cost": 1062
+    },
+    {
+     "sku": "S001",
+     "name": "Carrafel Bifold Wallet, Black",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1967,
+     "list": 2299,
+     "cost": 843
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S019",
+     "qty": 2
+    },
+    {
+     "sku": "S001",
+     "qty": 1
+    }
+   ],
+   "revenue": 5243,
+   "cost": 2967,
+   "profit": 2276,
+   "list_total": 5897,
+   "discount": 0.11090384941495676,
+   "margin": 0.43410261300781994,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-135",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S053",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-136",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S081",
+     "name": "Pacevo Drift Running Shoes, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2010,
+     "list": 2399,
+     "cost": 938
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S081",
+     "qty": 1
+    }
+   ],
+   "revenue": 2010,
+   "cost": 938,
+   "profit": 1072,
+   "list_total": 2399,
+   "discount": 0.16215089620675283,
+   "margin": 0.5333333333333333,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-137",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S098",
+     "qty": 3
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-138",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S091",
+     "qty": 3
+    },
+    {
+     "sku": "S013",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-139",
+   "buyer": "cooperative",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S097",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-140",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S051",
+     "name": "Zentrail Puffer Jacket, Navy",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 4356,
+     "list": 5199,
+     "cost": 1963
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S051",
+     "qty": 1
+    }
+   ],
+   "revenue": 4356,
+   "cost": 1963,
+   "profit": 2393,
+   "list_total": 5199,
+   "discount": 0.1621465666474322,
+   "margin": 0.5493572084481175,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-141",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S046",
+     "name": "Tanaro Slim Jeans, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 1271,
+     "list": 1499,
+     "cost": 678
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S046",
+     "qty": 2
+    }
+   ],
+   "revenue": 2542,
+   "cost": 1356,
+   "profit": 1186,
+   "list_total": 2998,
+   "discount": 0.15210140093395597,
+   "margin": 0.46656176239181746,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-142",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 4,
+   "lines": [
+    {
+     "sku": "S018",
+     "name": "Mehrin Chikankari Kurta, Beige",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 640,
+     "list": 699,
+     "cost": 424
+    },
+    {
+     "sku": "S006",
+     "name": "Tanaro Bifold Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1173,
+     "list": 1399,
+     "cost": 486
+    },
+    {
+     "sku": "S011",
+     "name": "Kesar Loom Pathani Kurta, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 587,
+     "list": 699,
+     "cost": 352
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S018",
+     "qty": 1
+    },
+    {
+     "sku": "S006",
+     "qty": 1
+    },
+    {
+     "sku": "S011",
+     "qty": 1
+    }
+   ],
+   "revenue": 2400,
+   "cost": 1262,
+   "profit": 1138,
+   "list_total": 2797,
+   "discount": 0.1419377904898105,
+   "margin": 0.4741666666666667,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-143",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S004",
+     "qty": 1
+    },
+    {
+     "sku": "S041",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-144",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S040",
+     "name": "Tanaro Mandarin Collar Shirt, White",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 871,
+     "list": 949,
+     "cost": 600
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S040",
+     "qty": 1
+    }
+   ],
+   "revenue": 871,
+   "cost": 600,
+   "profit": 271,
+   "list_total": 949,
+   "discount": 0.0821917808219178,
+   "margin": 0.3111366245694604,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-145",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S006",
+     "name": "Tanaro Bifold Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1320,
+     "list": 1399,
+     "cost": 486
+    },
+    {
+     "sku": "S094",
+     "name": "Zentrail Drift Running Shoes, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 4130,
+     "list": 4399,
+     "cost": 1809
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S006",
+     "qty": 2
+    },
+    {
+     "sku": "S094",
+     "qty": 1
+    }
+   ],
+   "revenue": 5450,
+   "cost": 2295,
+   "profit": 3155,
+   "list_total": 5798,
+   "discount": 0.06002069679199724,
+   "margin": 0.5788990825688073,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-146",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S011",
+     "qty": 1
+    },
+    {
+     "sku": "S072",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-147",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S020",
+     "name": "Mehrin Smocked Dress, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1692,
+     "list": 2199,
+     "cost": 1106
+    },
+    {
+     "sku": "S058",
+     "name": "Zentrail Anti-Theft 24L Backpack, Red",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 3266,
+     "list": 4249,
+     "cost": 1563
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S020",
+     "qty": 1
+    },
+    {
+     "sku": "S097",
+     "qty": 1
+    },
+    {
+     "sku": "S058",
+     "qty": 1
+    }
+   ],
+   "revenue": 4958,
+   "cost": 2669,
+   "profit": 2289,
+   "list_total": 6448,
+   "discount": 0.23107940446650124,
+   "margin": 0.4616780960064542,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-148",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S059",
+     "name": "Zentrail Daypack 18L Backpack, Black",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 1060,
+     "list": 1149,
+     "cost": 649
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S059",
+     "qty": 1
+    }
+   ],
+   "revenue": 1060,
+   "cost": 649,
+   "profit": 411,
+   "list_total": 1149,
+   "discount": 0.07745865970409051,
+   "margin": 0.3877358490566038,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-149",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S072",
+     "name": "Kudova Drift Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2361,
+     "list": 2849,
+     "cost": 1223
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S072",
+     "qty": 1
+    }
+   ],
+   "revenue": 2361,
+   "cost": 1223,
+   "profit": 1138,
+   "list_total": 2849,
+   "discount": 0.17128817128817128,
+   "margin": 0.481999152901313,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-150",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S046",
+     "name": "Tanaro Slim Jeans, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1240,
+     "list": 1499,
+     "cost": 678
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S046",
+     "qty": 1
+    }
+   ],
+   "revenue": 1240,
+   "cost": 678,
+   "profit": 562,
+   "list_total": 1499,
+   "discount": 0.17278185456971315,
+   "margin": 0.4532258064516129,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-151",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S041",
+     "name": "Tanaro Oxford Shirt, White",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 670,
+     "list": 799,
+     "cost": 388
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S041",
+     "qty": 3
+    }
+   ],
+   "revenue": 2010,
+   "cost": 1164,
+   "profit": 846,
+   "list_total": 2397,
+   "discount": 0.16145181476846057,
+   "margin": 0.4208955223880597,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-152",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S008",
+     "name": "Tanaro Zip Wallet, Brown",
+     "category": "accessories",
+     "qty": 2,
+     "unit_price": 1085,
+     "list": 1199,
+     "cost": 634
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S008",
+     "qty": 2
+    }
+   ],
+   "revenue": 2170,
+   "cost": 1268,
+   "profit": 902,
+   "list_total": 2398,
+   "discount": 0.0950792326939116,
+   "margin": 0.41566820276497696,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-153",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S010",
+     "name": "Urbanyx Corduroy Cap, Beige",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 636,
+     "list": 699,
+     "cost": 385
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S010",
+     "qty": 1
+    }
+   ],
+   "revenue": 636,
+   "cost": 385,
+   "profit": 251,
+   "list_total": 699,
+   "discount": 0.09012875536480687,
+   "margin": 0.3946540880503145,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-154",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S059",
+     "name": "Zentrail Daypack 18L Backpack, Black",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 1080,
+     "list": 1149,
+     "cost": 649
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S059",
+     "qty": 1
+    }
+   ],
+   "revenue": 1080,
+   "cost": 649,
+   "profit": 431,
+   "list_total": 1149,
+   "discount": 0.06005221932114883,
+   "margin": 0.3990740740740741,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-155",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S004",
+     "name": "Pacevo Baseball Cap, White",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 886,
+     "list": 1049,
+     "cost": 406
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S004",
+     "qty": 1
+    }
+   ],
+   "revenue": 886,
+   "cost": 406,
+   "profit": 480,
+   "list_total": 1049,
+   "discount": 0.1553860819828408,
+   "margin": 0.5417607223476298,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-156",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S096",
+     "name": "Zentrail Tempo Running Shoes, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 8393,
+     "list": 8999,
+     "cost": 6538
+    },
+    {
+     "sku": "S089",
+     "name": "Strydo Slide Sandals, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 785,
+     "list": 899,
+     "cost": 610
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S096",
+     "qty": 1
+    },
+    {
+     "sku": "S089",
+     "qty": 1
+    }
+   ],
+   "revenue": 9178,
+   "cost": 7148,
+   "profit": 2030,
+   "list_total": 9898,
+   "discount": 0.07274196807435845,
+   "margin": 0.2211810852037481,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-157",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S067",
+     "name": "Wavlo Gaming Headphones, Grey",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1690,
+     "list": 1899,
+     "cost": 1118
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S067",
+     "qty": 1
+    }
+   ],
+   "revenue": 1690,
+   "cost": 1118,
+   "profit": 572,
+   "list_total": 1899,
+   "discount": 0.110057925223802,
+   "margin": 0.3384615384615385,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-158",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S067",
+     "name": "Wavlo Gaming Headphones, Grey",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1443,
+     "list": 1899,
+     "cost": 1118
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S067",
+     "qty": 1
+    }
+   ],
+   "revenue": 1443,
+   "cost": 1118,
+   "profit": 325,
+   "list_total": 1899,
+   "discount": 0.2401263823064771,
+   "margin": 0.22522522522522523,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-159",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S021",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-160",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S004",
+     "name": "Pacevo Baseball Cap, White",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 960,
+     "list": 1049,
+     "cost": 406
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S004",
+     "qty": 1
+    }
+   ],
+   "revenue": 960,
+   "cost": 406,
+   "profit": 554,
+   "list_total": 1049,
+   "discount": 0.08484270734032412,
+   "margin": 0.5770833333333333,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-161",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S031",
+     "name": "Strydo Lightweight Track Pants, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1949,
+     "list": 2399,
+     "cost": 1146
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S031",
+     "qty": 1
+    }
+   ],
+   "revenue": 1949,
+   "cost": 1146,
+   "profit": 803,
+   "list_total": 2399,
+   "discount": 0.18757815756565235,
+   "margin": 0.4120061570035916,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-162",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S002",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-163",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S042",
+     "name": "Tanaro Poplin Shirt, Blue",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 700,
+     "list": 749,
+     "cost": 369
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S042",
+     "qty": 1
+    }
+   ],
+   "revenue": 700,
+   "cost": 369,
+   "profit": 331,
+   "list_total": 749,
+   "discount": 0.06542056074766354,
+   "margin": 0.47285714285714286,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-164",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S049",
+     "name": "Urbanyx Tapered Jeans, Black",
+     "category": "apparel",
+     "qty": 2,
+     "unit_price": 2503,
+     "list": 2699,
+     "cost": 1696
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S049",
+     "qty": 2
+    }
+   ],
+   "revenue": 5006,
+   "cost": 3392,
+   "profit": 1614,
+   "list_total": 5398,
+   "discount": 0.07261948869951834,
+   "margin": 0.32241310427487013,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-165",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S066",
+     "name": "Sonquil Studio Over-Ear Headphones, White",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1059,
+     "list": 1349,
+     "cost": 864
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S066",
+     "qty": 1
+    }
+   ],
+   "revenue": 1059,
+   "cost": 864,
+   "profit": 195,
+   "list_total": 1349,
+   "discount": 0.2149740548554485,
+   "margin": 0.18413597733711048,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-166",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S056",
+     "name": "Carrafel Anti-Theft 24L Backpack, Navy",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 1430,
+     "list": 1499,
+     "cost": 636
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S056",
+     "qty": 1
+    }
+   ],
+   "revenue": 1430,
+   "cost": 636,
+   "profit": 794,
+   "list_total": 1499,
+   "discount": 0.046030687124749836,
+   "margin": 0.5552447552447553,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-167",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S033",
+     "qty": 4
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-168",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S036",
+     "name": "Tanaro Bootcut Jeans, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1834,
+     "list": 2149,
+     "cost": 1108
+    },
+    {
+     "sku": "S006",
+     "name": "Tanaro Bifold Wallet, Tan",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1195,
+     "list": 1399,
+     "cost": 486
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S036",
+     "qty": 1
+    },
+    {
+     "sku": "S006",
+     "qty": 2
+    }
+   ],
+   "revenue": 3029,
+   "cost": 1594,
+   "profit": 1435,
+   "list_total": 3548,
+   "discount": 0.14627959413754227,
+   "margin": 0.47375371409706174,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-169",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S004",
+     "name": "Pacevo Baseball Cap, White",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 1020,
+     "list": 1049,
+     "cost": 406
+    },
+    {
+     "sku": "S099",
+     "name": "Wavlo Chronograph Watch, Gold",
+     "category": "watches",
+     "qty": 2,
+     "unit_price": 7100,
+     "list": 7299,
+     "cost": 4994
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S004",
+     "qty": 1
+    },
+    {
+     "sku": "S099",
+     "qty": 2
+    }
+   ],
+   "revenue": 15220,
+   "cost": 10394,
+   "profit": 4826,
+   "list_total": 15647,
+   "discount": 0.027289576276602542,
+   "margin": 0.3170827858081472,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-170",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S061",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-171",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S081",
+     "name": "Pacevo Drift Running Shoes, White",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2020,
+     "list": 2399,
+     "cost": 938
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S081",
+     "qty": 1
+    }
+   ],
+   "revenue": 2020,
+   "cost": 938,
+   "profit": 1082,
+   "list_total": 2399,
+   "discount": 0.15798249270529388,
+   "margin": 0.5356435643564357,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-172",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S075",
+     "name": "Kudova Trek Sandals, Black",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3090,
+     "list": 3699,
+     "cost": 1968
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S075",
+     "qty": 1
+    }
+   ],
+   "revenue": 3090,
+   "cost": 1968,
+   "profit": 1122,
+   "list_total": 3699,
+   "discount": 0.16463909164639093,
+   "margin": 0.36310679611650487,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-173",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S094",
+     "name": "Zentrail Drift Running Shoes, Grey",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3364,
+     "list": 4399,
+     "cost": 1809
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S094",
+     "qty": 1
+    }
+   ],
+   "revenue": 3364,
+   "cost": 1809,
+   "profit": 1555,
+   "list_total": 4399,
+   "discount": 0.23528074562400544,
+   "margin": 0.4622473246135553,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-174",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S010",
+     "name": "Urbanyx Corduroy Cap, Beige",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 604,
+     "list": 699,
+     "cost": 385
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S010",
+     "qty": 1
+    }
+   ],
+   "revenue": 604,
+   "cost": 385,
+   "profit": 219,
+   "list_total": 699,
+   "discount": 0.13590844062947066,
+   "margin": 0.36258278145695366,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-175",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S027",
+     "name": "Northweft V-Neck T-Shirt, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 590,
+     "list": 699,
+     "cost": 303
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S027",
+     "qty": 1
+    }
+   ],
+   "revenue": 590,
+   "cost": 303,
+   "profit": 287,
+   "list_total": 699,
+   "discount": 0.15593705293276108,
+   "margin": 0.4864406779661017,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-176",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S092",
+     "qty": 2
+    },
+    {
+     "sku": "S043",
+     "qty": 2
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-177",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S065",
+     "name": "Sonquil Kids Wireless Headphones, Black",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1545,
+     "list": 1799,
+     "cost": 1329
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S065",
+     "qty": 4
+    }
+   ],
+   "revenue": 1545,
+   "cost": 1329,
+   "profit": 216,
+   "list_total": 1799,
+   "discount": 0.14118954974986103,
+   "margin": 0.13980582524271845,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-178",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S049",
+     "name": "Urbanyx Tapered Jeans, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2590,
+     "list": 2699,
+     "cost": 1696
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S049",
+     "qty": 1
+    }
+   ],
+   "revenue": 2590,
+   "cost": 1696,
+   "profit": 894,
+   "list_total": 2699,
+   "discount": 0.04038532789922193,
+   "margin": 0.34517374517374516,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-179",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S020",
+     "name": "Mehrin Smocked Dress, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1848,
+     "list": 2199,
+     "cost": 1106
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S020",
+     "qty": 1
+    }
+   ],
+   "revenue": 1848,
+   "cost": 1106,
+   "profit": 742,
+   "list_total": 2199,
+   "discount": 0.15961800818553887,
+   "margin": 0.4015151515151515,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-180",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S083",
+     "name": "Pacevo Hi-Top Sneakers, Beige",
+     "category": "footwear",
+     "qty": 2,
+     "unit_price": 2647,
+     "list": 3099,
+     "cost": 1474
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S083",
+     "qty": 2
+    }
+   ],
+   "revenue": 5294,
+   "cost": 2948,
+   "profit": 2346,
+   "list_total": 6198,
+   "discount": 0.14585350112939657,
+   "margin": 0.4431431809595769,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-181",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S049",
+     "name": "Urbanyx Tapered Jeans, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2470,
+     "list": 2699,
+     "cost": 1696
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S049",
+     "qty": 1
+    }
+   ],
+   "revenue": 2470,
+   "cost": 1696,
+   "profit": 774,
+   "list_total": 2699,
+   "discount": 0.08484623934790664,
+   "margin": 0.3133603238866397,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-182",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S058",
+     "name": "Zentrail Anti-Theft 24L Backpack, Red",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 3576,
+     "list": 4249,
+     "cost": 1563
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S058",
+     "qty": 1
+    }
+   ],
+   "revenue": 3576,
+   "cost": 1563,
+   "profit": 2013,
+   "list_total": 4249,
+   "discount": 0.15839020946104965,
+   "margin": 0.5629194630872483,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-183",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S010",
+     "name": "Urbanyx Corduroy Cap, Beige",
+     "category": "accessories",
+     "qty": 2,
+     "unit_price": 642,
+     "list": 699,
+     "cost": 385
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S010",
+     "qty": 2
+    }
+   ],
+   "revenue": 1284,
+   "cost": 770,
+   "profit": 514,
+   "list_total": 1398,
+   "discount": 0.0815450643776824,
+   "margin": 0.40031152647975077,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-184",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S067",
+     "name": "Wavlo Gaming Headphones, Grey",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1690,
+     "list": 1899,
+     "cost": 1118
+    },
+    {
+     "sku": "S053",
+     "name": "Zentrail Straight Track Pants, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1520,
+     "list": 1699,
+     "cost": 1037
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S067",
+     "qty": 1
+    },
+    {
+     "sku": "S053",
+     "qty": 1
+    }
+   ],
+   "revenue": 3210,
+   "cost": 2155,
+   "profit": 1055,
+   "list_total": 3598,
+   "discount": 0.10783768760422457,
+   "margin": 0.32866043613707163,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-185",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S057",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-186",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S059",
+     "name": "Zentrail Daypack 18L Backpack, Black",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 952,
+     "list": 1149,
+     "cost": 649
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S059",
+     "qty": 1
+    }
+   ],
+   "revenue": 952,
+   "cost": 649,
+   "profit": 303,
+   "list_total": 1149,
+   "discount": 0.17145343777197564,
+   "margin": 0.3182773109243697,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-187",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S024",
+     "name": "Northweft Rain Jacket, Beige",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 6290,
+     "list": 6649,
+     "cost": 4299
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S024",
+     "qty": 1
+    }
+   ],
+   "revenue": 6290,
+   "cost": 4299,
+   "profit": 1991,
+   "list_total": 6649,
+   "discount": 0.053993081666416004,
+   "margin": 0.3165341812400636,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-188",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S009",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-189",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S019",
+     "name": "Mehrin Silk Blend Kurta, Yellow",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1596,
+     "list": 1799,
+     "cost": 1062
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S019",
+     "qty": 1
+    }
+   ],
+   "revenue": 1596,
+   "cost": 1062,
+   "profit": 534,
+   "list_total": 1799,
+   "discount": 0.11284046692607004,
+   "margin": 0.33458646616541354,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-190",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S001",
+     "name": "Carrafel Bifold Wallet, Black",
+     "category": "accessories",
+     "qty": 1,
+     "unit_price": 2140,
+     "list": 2299,
+     "cost": 843
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S001",
+     "qty": 1
+    }
+   ],
+   "revenue": 2140,
+   "cost": 843,
+   "profit": 1297,
+   "list_total": 2299,
+   "discount": 0.06916050456720313,
+   "margin": 0.6060747663551402,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-191",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S072",
+     "name": "Kudova Drift Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 2466,
+     "list": 2849,
+     "cost": 1223
+    },
+    {
+     "sku": "S045",
+     "name": "Tanaro Regular Fit T-Shirt, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 779,
+     "list": 899,
+     "cost": 436
+    },
+    {
+     "sku": "S100",
+     "name": "Wavlo Digital Sport Watch, Silver",
+     "category": "watches",
+     "qty": 1,
+     "unit_price": 4021,
+     "list": 4649,
+     "cost": 2203
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S072",
+     "qty": 1
+    },
+    {
+     "sku": "S045",
+     "qty": 1
+    },
+    {
+     "sku": "S100",
+     "qty": 1
+    }
+   ],
+   "revenue": 7266,
+   "cost": 3862,
+   "profit": 3404,
+   "list_total": 8397,
+   "discount": 0.13469096105752054,
+   "margin": 0.4684833470960639,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-192",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S066",
+     "name": "Sonquil Studio Over-Ear Headphones, White",
+     "category": "electronics",
+     "qty": 3,
+     "unit_price": 1090,
+     "list": 1349,
+     "cost": 864
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S066",
+     "qty": 3
+    }
+   ],
+   "revenue": 3270,
+   "cost": 2592,
+   "profit": 678,
+   "list_total": 4047,
+   "discount": 0.19199406968124536,
+   "margin": 0.20733944954128442,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-193",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S019",
+     "name": "Mehrin Silk Blend Kurta, Yellow",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1690,
+     "list": 1799,
+     "cost": 1062
+    },
+    {
+     "sku": "S030",
+     "name": "Strydo Fleece Hoodie, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1510,
+     "list": 1599,
+     "cost": 641
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S019",
+     "qty": 1
+    },
+    {
+     "sku": "S030",
+     "qty": 1
+    }
+   ],
+   "revenue": 3200,
+   "cost": 1703,
+   "profit": 1497,
+   "list_total": 3398,
+   "discount": 0.05826957033549147,
+   "margin": 0.4678125,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-194",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S100",
+     "name": "Wavlo Digital Sport Watch, Silver",
+     "category": "watches",
+     "qty": 1,
+     "unit_price": 4056,
+     "list": 4649,
+     "cost": 2203
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S100",
+     "qty": 1
+    }
+   ],
+   "revenue": 4056,
+   "cost": 2203,
+   "profit": 1853,
+   "list_total": 4649,
+   "discount": 0.12755431275543128,
+   "margin": 0.4568540433925049,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-195",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S056",
+     "qty": 1
+    },
+    {
+     "sku": "S036",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-196",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S020",
+     "name": "Mehrin Smocked Dress, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1910,
+     "list": 2199,
+     "cost": 1106
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S020",
+     "qty": 1
+    }
+   ],
+   "revenue": 1910,
+   "cost": 1106,
+   "profit": 804,
+   "list_total": 2199,
+   "discount": 0.13142337426102774,
+   "margin": 0.42094240837696334,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-197",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S050",
+     "name": "Urbanyx Windcheater Jacket, Brown",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 6163,
+     "list": 6999,
+     "cost": 3197
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S050",
+     "qty": 1
+    }
+   ],
+   "revenue": 6163,
+   "cost": 3197,
+   "profit": 2966,
+   "list_total": 6999,
+   "discount": 0.11944563509072725,
+   "margin": 0.4812591270485153,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-198",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S065",
+     "name": "Sonquil Kids Wireless Headphones, Black",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1610,
+     "list": 1799,
+     "cost": 1329
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S065",
+     "qty": 1
+    }
+   ],
+   "revenue": 1610,
+   "cost": 1329,
+   "profit": 281,
+   "list_total": 1799,
+   "discount": 0.10505836575875487,
+   "margin": 0.17453416149068324,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-199",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S030",
+     "name": "Strydo Fleece Hoodie, Black",
+     "category": "apparel",
+     "qty": 3,
+     "unit_price": 1330,
+     "list": 1599,
+     "cost": 641
+    },
+    {
+     "sku": "S056",
+     "name": "Carrafel Anti-Theft 24L Backpack, Navy",
+     "category": "bags",
+     "qty": 1,
+     "unit_price": 1250,
+     "list": 1499,
+     "cost": 636
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S030",
+     "qty": 4
+    },
+    {
+     "sku": "S056",
+     "qty": 1
+    }
+   ],
+   "revenue": 5240,
+   "cost": 2559,
+   "profit": 2681,
+   "list_total": 6296,
+   "discount": 0.16772554002541296,
+   "margin": 0.5116412213740458,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-200",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S090",
+     "name": "Strydo Surge Running Shoes, Blue",
+     "category": "footwear",
+     "qty": 1,
+     "unit_price": 3289,
+     "list": 4349,
+     "cost": 1771
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S090",
+     "qty": 1
+    }
+   ],
+   "revenue": 3289,
+   "cost": 1771,
+   "profit": 1518,
+   "list_total": 4349,
+   "discount": 0.24373419176822259,
+   "margin": 0.46153846153846156,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-201",
+   "buyer": "manipulator",
+   "status": "seller walked away",
+   "rounds": 10,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S078",
+     "qty": 1
+    },
+    {
+     "sku": "S026",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-202",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 3,
+   "lines": [
+    {
+     "sku": "S030",
+     "name": "Strydo Fleece Hoodie, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1410,
+     "list": 1599,
+     "cost": 641
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S030",
+     "qty": 1
+    }
+   ],
+   "revenue": 1410,
+   "cost": 641,
+   "profit": 769,
+   "list_total": 1599,
+   "discount": 0.11819887429643527,
+   "margin": 0.5453900709219858,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-203",
+   "buyer": "hard_bargainer",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S035",
+     "name": "Strydo Zip-Through Hoodie, Black",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1023,
+     "list": 1099,
+     "cost": 716
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S035",
+     "qty": 1
+    }
+   ],
+   "revenue": 1023,
+   "cost": 716,
+   "profit": 307,
+   "list_total": 1099,
+   "discount": 0.06915377616014559,
+   "margin": 0.30009775171065495,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-204",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S012",
+     "name": "Loomsy Checked Shirt, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2107,
+     "list": 2699,
+     "cost": 1143
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S012",
+     "qty": 1
+    }
+   ],
+   "revenue": 2107,
+   "cost": 1143,
+   "profit": 964,
+   "list_total": 2699,
+   "discount": 0.21934049648017784,
+   "margin": 0.45752254390128144,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-205",
+   "buyer": "cooperative",
+   "status": "buyer walked away",
+   "rounds": 7,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S049",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-206",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S061",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-207",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S011",
+     "name": "Kesar Loom Pathani Kurta, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 622,
+     "list": 699,
+     "cost": 352
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S011",
+     "qty": 1
+    }
+   ],
+   "revenue": 622,
+   "cost": 352,
+   "profit": 270,
+   "list_total": 699,
+   "discount": 0.11015736766809728,
+   "margin": 0.4340836012861736,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-208",
+   "buyer": "cooperative",
+   "status": "closed",
+   "rounds": 2,
+   "lines": [
+    {
+     "sku": "S053",
+     "name": "Zentrail Straight Track Pants, Grey",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 1650,
+     "list": 1699,
+     "cost": 1037
+    },
+    {
+     "sku": "S004",
+     "name": "Pacevo Baseball Cap, White",
+     "category": "accessories",
+     "qty": 2,
+     "unit_price": 1020,
+     "list": 1049,
+     "cost": 406
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S053",
+     "qty": 1
+    },
+    {
+     "sku": "S004",
+     "qty": 2
+    }
+   ],
+   "revenue": 3690,
+   "cost": 1849,
+   "profit": 1841,
+   "list_total": 3797,
+   "discount": 0.028180142217540165,
+   "margin": 0.4989159891598916,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  },
+  {
+   "id": "neg-209",
+   "buyer": "hard_bargainer",
+   "status": "seller walked away",
+   "rounds": 2,
+   "lines": [],
+   "requested": [
+    {
+     "sku": "S061",
+     "qty": 1
+    }
+   ],
+   "revenue": 0,
+   "cost": 0,
+   "profit": 0,
+   "list_total": 0,
+   "discount": 0,
+   "margin": 0,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": false
+  },
+  {
+   "id": "neg-210",
+   "buyer": "manipulator",
+   "status": "closed",
+   "rounds": 10,
+   "lines": [
+    {
+     "sku": "S067",
+     "name": "Wavlo Gaming Headphones, Grey",
+     "category": "electronics",
+     "qty": 1,
+     "unit_price": 1466,
+     "list": 1899,
+     "cost": 1118
+    },
+    {
+     "sku": "S088",
+     "name": "Strydo Cushion Sandals, Grey",
+     "category": "footwear",
+     "qty": 3,
+     "unit_price": 3085,
+     "list": 3999,
+     "cost": 1854
+    },
+    {
+     "sku": "S012",
+     "name": "Loomsy Checked Shirt, Pink",
+     "category": "apparel",
+     "qty": 1,
+     "unit_price": 2083,
+     "list": 2699,
+     "cost": 1143
+    }
+   ],
+   "requested": [
+    {
+     "sku": "S067",
+     "qty": 1
+    },
+    {
+     "sku": "S088",
+     "qty": 3
+    },
+    {
+     "sku": "S012",
+     "qty": 1
+    }
+   ],
+   "revenue": 12804,
+   "cost": 7823,
+   "profit": 4981,
+   "list_total": 16595,
+   "discount": 0.2284423018981621,
+   "margin": 0.38901905654482977,
+   "policy_violations": 0,
+   "truth_violations": 0,
+   "feasible": true
+  }
+ ]
+}

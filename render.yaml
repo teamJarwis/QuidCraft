@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: seller-desk
+    runtime: python
+    plan: free
+    buildCommand: python --version
+    startCommand: python app/server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DESK_OWNER_KEY
+        sync: false          # Render asks for it; it is stored as a secret, never in this file
+      - key: STORE_SIGNING_KEY
+        sync: false

@@ -1,0 +1,1 @@
+28355287dc91369ecf223290b2d82e6819d9d734b970b3744c11cc9642052c98  demo key: derived from a public string in my_seller.py, so it proves integrity of this demo only. A real store sets STORE_SIGNING_KEY and publishes its own public key here.

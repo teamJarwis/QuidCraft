@@ -1,0 +1,11 @@
+{
+ "keys": [
+  {
+   "key_id": "98987c855ed0c19b",
+   "public_key": "28355287dc91369ecf223290b2d82e6819d9d734b970b3744c11cc9642052c98",
+   "status": "active",
+   "note": "published demonstration key: integrity of this demo only",
+   "successor": null
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# The seller (my_seller.py), the desk (app/server.py), the verifier, the tests and the benchmarks need nothing installed:
+# Python 3.9 or newer and its standard library are enough. There is therefore nothing to pin here.
+#
+# Optional extras (not required by any test or by the scored seller):
+#   cryptography>=42,<46     faster Ed25519 signing; signatures are byte-identical with or without it
+#   markdown, playwright, pypdf   only to regenerate docs/architecture_note.pdf (research/make_architecture_pdf.py)

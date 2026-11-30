@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+data/*.json
+reports/llm_buyers_*
+.env
+reports/**/partial/
+.env
+data/errors.log*
+data/outbox/
