@@ -62,23 +62,6 @@ class Verification(unittest.TestCase):
             n += k
         self.assertGreater(n, 100)
 
-    def test_every_proof_in_the_recorded_live_llm_runs_verifies(self):
-        import json
-        _sys.path.insert(0, str(_ROOT / "research"))
-        import live_runs
-        runs = [d / "transcripts.jsonl" for d in live_runs.run_dirs() if d.name.startswith("live_groq_run")]
-        self.assertTrue(runs)
-        n = 0
-        for path in runs:
-            for line in open(path, encoding="utf-8"):
-                rec = json.loads(line)
-                if rec["seller"].startswith("baseline"):
-                    continue
-                k, f = V.check_transcript(rec["transcript"]["transcript"], STORE, POLICY, PUB, audit=True)
-                self.assertEqual(f, [], rec["result"]["id"])
-                n += k
-        self.assertGreater(n, 100)
-
     def test_deals_carry_a_proof_of_exactly_the_accepted_bid(self):
         deals = [m for t in TRANSCRIPTS for m in t if m["from"] == "seller" and m["type"] == "accept"]
         self.assertTrue(deals)

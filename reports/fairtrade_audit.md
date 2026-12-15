@@ -1,5 +1,7 @@
 # FairTrade 2.0: matched-buyer fairness audit
 
+> Build v6.6 · seller `my_seller.py` SHA-256 `db72ca59f7c34c1f` · generated 2026-12-16
+
 `python research/fairtrade.py 300 11`. Seller: `my_seller.py` as submitted (default configuration).
 
 ## 1. Method

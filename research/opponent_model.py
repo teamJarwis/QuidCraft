@@ -1,9 +1,9 @@
-"""Calibrated per-round opponent model, moved out of my_seller.py in v5.31.
+"""Calibrated per-round opponent model, moved out of my_seller.py.
 
 OpponentIntelligence: P(buyer accepts our offer at its next turn) and P(buyer leaves at its next turn), logistic plus
-isotonic, fitted OFFLINE on bot buyers (research/v523/train_oi.py, TRAIN seeds 3000-3009; reports/oi_calibration.md).
+isotonic, fitted OFFLINE on bot buyers (TRAIN seeds 3000-3009).
 LiveOpponentCalibrationEngine: per-model-family recalibration on recorded live LLM-buyer runs
-(research/v523/live_calibration.py; reports/live_calibration.md).
+(from recorded live runs).
 
 Why it is not in the seller: three ways of letting it decide were tested on the current seller (an expected-value
 gate on the final offer, a last-round rescue offer, and calibrated stopping). On DEV seeds the best added +0.06; on
@@ -173,7 +173,7 @@ class LiveOpponentCalibrationEngine:
     Distribution shift: the offline fit records how far live features drift from the bot data (population stability
     index); at run time `in_range()` flags a negotiation whose features fall outside the live training range.
 
-    Four rules (v5.24):
+    Four rules:
       A. model-specific: every family has its OWN map and its own feature ranges. A family with no map gets no
          calibration at all; it never silently borrows the pooled or another family's map.
       B. distribution shift: a negotiation whose features fall outside that family's live training range is
@@ -181,7 +181,7 @@ class LiveOpponentCalibrationEngine:
       C. validation gates, re-checked here from the recorded holdout numbers (not just a status label):
          >= 60 holdout events, >= 8 positive labels, positive Brier skill, lower 95% bound above -0.05.
       D. activation: a DECISION may use the model only for a family whose untouched live runs showed a gain
-         (research/v523/oi_activation.py writes LIVE_CAL["activation"]). Even then it only chooses between options
+         (LIVE_CAL["activation"], set offline). Even then it only chooses between options
          FinancialEngine and PolicyGuard have already made legal; it never sets a price.
     Until all four hold, it is advisory only (Seller.predict_buyer() for the owner's dashboard) and the existing
     deterministic strategy decides."""

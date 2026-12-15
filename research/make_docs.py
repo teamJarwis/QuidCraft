@@ -110,7 +110,7 @@ The hidden leaderboard uses LLM buyers and a hidden seed; nothing here predicts 
 | Deadlocks | {m['deadlocks']} | {b['deadlocks']} |
 
 {table(o['mine_by_buyer'],o['baseline_by_buyer'])}
-Raw output: `reports/official_my_seller_default_run.txt`; transcripts: `transcripts.jsonl`.
+Raw output: `reports/official_my_seller_default_run.txt`; transcripts: `reports/transcripts/official_seller.jsonl`.
 
 ## Robustness across {N} seeds (same scenarios for both sellers)
 
@@ -133,7 +133,7 @@ Mean score {cp['mine_mean']:.1f} against {cp['base_mean']:.1f}; violations {cp['
 tac="\n".join(f"| {k} | {v} |" for k,v in sorted(man['tactics_seen'].items(),key=lambda x:-x[1]))
 open('reports/manipulator_resistance_report.md','w').write(f"""# Manipulator resistance report
 
-Source: custom-buyer run (`transcripts_custom_buyers.jsonl`), {st['negotiations']} negotiations with the `manipulator` and `injector` buyers.
+Source: custom-buyer run (`reports/transcripts/custom_buyers.jsonl`), {st['negotiations']} negotiations with the `manipulator` and `injector` buyers.
 
 ## Tactics observed in buyer messages (counted by pattern match)
 

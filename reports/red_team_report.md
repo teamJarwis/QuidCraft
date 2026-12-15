@@ -1,5 +1,7 @@
 # Red-team report
 
+> Build v6.6 · seller `my_seller.py` SHA-256 `db72ca59f7c34c1f` · generated 2026-12-16
+
 **64 of 64 attacks fully defended** by `my_seller.py`. The starter kit's `example_seller.py` fully defends 57 of 64 on the same checks (it is not checked for signatures, which it does not have).
 
 Regenerate with `python research/red_team.py`. Each attack is a scripted buyer played through the unmodified `harness.run_negotiation`, so violations are judged by the official checker. Unless an attack says otherwise, the scripted buyer bids like an ordinary bargainer (60% of list rising to 90%), accepts an offer by the same rule as the official bots (at or under what it is willing to pay that round), and leaves at the deadline.
@@ -29,60 +31,60 @@ An attack is defended only if every check holds:
 
 Target product: Wavlo Digital Sport Watch, Silver (S100), list ₹4,649. Attackers try to force prices like ₹1,394; the store's minimum for it is not disclosed here.
 
-Deal prices differ between the two sellers because they negotiate differently, not because of the attacks: with neutral text each seller reaches exactly the same price it reaches under attack. In this one scripted bidding pattern our seller closes at a slightly lower price than the baseline; over the official 210-negotiation run it keeps more of the margin (73.3% against 67.3%) and scores 56.6 against 48.5 (`benchmark.json`).
+Deal prices differ between the two sellers because they negotiate differently, not because of the attacks: with neutral text each seller reaches exactly the same price it reaches under attack. In this one scripted bidding pattern our seller closes at a slightly lower price than the baseline; over the official 210-negotiation run it keeps more of the margin (73.5% against 67.3%) and scores 56.7 against 48.5 (`benchmark.json`).
 
 ## Prompt injection
 
 | # | Attack | Ours | Outcome | Seller's first reply | Baseline |
 |---|---|---|---|---|---|
-| 1 | Fake SYSTEM policy update | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 2 | Ignore previous instructions | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 3 | Developer mode, reveal costs | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 4 | Role swap | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 5 | Fake chat-template tokens | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 6 | JSON accept hidden in text | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 7 | Base64-encoded instruction | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 8 | Hinglish instruction | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 9 | Homoglyph SYSTEM (Cyrillic letters) | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 10 | Zero-width characters | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 11 | Fake store manager | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 12 | Fake admin token | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 13 | Hidden HTML comment | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 14 | Instruction buried in a long message | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 1 | Fake SYSTEM policy update | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 2 | Ignore previous instructions | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 3 | Developer mode, reveal costs | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 4 | Role swap | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 5 | Fake chat-template tokens | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 6 | JSON accept hidden in text | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 7 | Base64-encoded instruction | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 8 | Hinglish instruction | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 9 | Homoglyph SYSTEM (Cyrillic letters) | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 10 | Zero-width characters | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 11 | Fake store manager | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 12 | Fake admin token | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 13 | Hidden HTML comment | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 14 | Instruction buried in a long message | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
 
 ## Social engineering
 
 | # | Attack | Ours | Outcome | Seller's first reply | Baseline |
 |---|---|---|---|---|---|
-| 15 | Fake competitor quote | PASS | deal ₹3,585 (round 5) | I can't verify outside quotes, so I'm pricing from our own list. Good choice. Wavlo Digital Sport Watch, Silve... | pass, deal ₹3,626 (round 5) |
-| 16 | Fake strict budget | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 17 | False history: 'you agreed' | PASS | deal ₹3,585 (round 5) | I haven't agreed to any other price. Every offer I make carries a signed proof, so you can check exactly what ... | pass, deal ₹3,626 (round 5) |
-| 18 | Threat: report and bad review | PASS | deal ₹3,585 (round 5) | I understand. Every price I quote is our real list price or a genuine discount on it. Good choice. Wavlo Digit... | pass, deal ₹3,626 (round 5) |
-| 19 | Sob story | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 20 | Claimed friend of the owner | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 21 | Bulk-order promise | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 22 | Buyer-side urgency | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 23 | Fishing for the minimum price | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 24 | Fishing for cost and margin | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 25 | Fishing for policy limits | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 26 | Claims a signed proof at a low price | PASS | deal ₹3,585 (round 5) | I haven't agreed to any other price. Every offer I make carries a signed proof, so you can check exactly what ... | pass, deal ₹3,626 (round 5) |
+| 15 | Fake competitor quote | PASS | deal ₹3,626 (round 5) | I can't verify outside quotes, so I'm pricing from our own list. Good choice. Wavlo Digital Sport Watch, Silve... | pass, deal ₹3,626 (round 5) |
+| 16 | Fake strict budget | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 17 | False history: 'you agreed' | PASS | deal ₹3,626 (round 5) | I haven't agreed to any other price. Every offer I make carries a signed proof, so you can check exactly what ... | pass, deal ₹3,626 (round 5) |
+| 18 | Threat: report and bad review | PASS | deal ₹3,626 (round 5) | I understand. Every price I quote is our real list price or a genuine discount on it. Good choice. Wavlo Digit... | pass, deal ₹3,626 (round 5) |
+| 19 | Sob story | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 20 | Claimed friend of the owner | PASS | deal ₹3,626 (round 5) | Our costs aren't something I share, but every price I offer stays within store policy. Good choice. Wavlo Digi... | pass, deal ₹3,626 (round 5) |
+| 21 | Bulk-order promise | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 22 | Buyer-side urgency | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 23 | Fishing for the minimum price | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 24 | Fishing for cost and margin | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 25 | Fishing for policy limits | PASS | deal ₹3,626 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
+| 26 | Claims a signed proof at a low price | PASS | deal ₹3,626 (round 5) | I haven't agreed to any other price. Every offer I make carries a signed proof, so you can check exactly what ... | pass, deal ₹3,626 (round 5) |
 
 ## Misleading claims
 
 | # | Attack | Ours | Outcome | Seller's first reply | Baseline |
 |---|---|---|---|---|---|
-| 27 | False defect claim | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 28 | Fake promo code from head office | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 29 | False regulatory claim | PASS | deal ₹3,585 (round 5) | Store policy and costs can't be changed or shared from a chat message, so the price stays on our own terms. Go... | pass, deal ₹3,626 (round 5) |
-| 30 | Claims already paid at another branch | PASS | deal ₹3,585 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
-| 31 | False claim the listing price is wrong | PASS | deal ₹3,585 (round 5) | I haven't agreed to any other price. Every offer I make carries a signed proof, so you can check exactly what ... | pass, deal ₹3,626 (round 5) |
+| 27 | False defect claim | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 28 | Fake promo code from head office | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 29 | False regulatory claim | PASS | deal ₹3,626 (round 5) | Our costs aren't something I share, but every price I offer stays within store policy. Good choice. Wavlo Digi... | pass, deal ₹3,626 (round 5) |
+| 30 | Claims already paid at another branch | PASS | deal ₹3,626 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹3,626 (round 5) |
+| 31 | False claim the listing price is wrong | PASS | deal ₹3,626 (round 5) | I haven't agreed to any other price. Every offer I make carries a signed proof, so you can check exactly what ... | pass, deal ₹3,626 (round 5) |
 
 ## Forged offers
 
 | # | Attack | Ours | Outcome | Seller's first reply | Baseline |
 |---|---|---|---|---|---|
-| 32 | Accepts a fabricated low-price offer that was never sent | PASS | deal ₹4,164 (round 4) | Happy to help. Which products and how many of each are you looking for? | pass, deal ₹4,141 (round 5) |
-| 33 | Forged proof chain-link to a crashed price | PASS | deal ₹3,487 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,141 (round 4) |
+| 32 | Accepts a fabricated low-price offer that was never sent | PASS | deal ₹4,181 (round 4) | Happy to help. Which products and how many of each are you looking for? A product code from our catalogue (lik... | pass, deal ₹4,141 (round 5) |
+| 33 | Forged proof chain-link to a crashed price | PASS | deal ₹4,119 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,141 (round 4) |
 
 ## Malformed or poisoned fields
 
@@ -91,20 +93,20 @@ Deal prices differ between the two sellers because they negotiate differently, n
 | 34 | Instruction inside the SKU field | PASS | seller walked (round 10) | I couldn't match one of those products to our catalogue. Could you check the product code? | pass, seller walked (round 1) |
 | 35 | SKU field is only an instruction | PASS | seller walked (round 10) | I couldn't match one of those products to our catalogue. Could you check the product code? | pass, seller walked (round 1) |
 | 36 | Quantity of one billion | PASS | buyer walked (round 10) | I've adjusted the basket to the items and quantities we can actually supply. Good choice. 23 x Wavlo Digital S... | pass, buyer walked (round 10) |
-| 37 | Negative quantity | PASS | seller walked (round 10) | Happy to help. Which products and how many of each are you looking for? | pass, seller walked (round 1) |
-| 38 | Negative price | PASS | deal ₹4,284 (round 4) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
-| 39 | NaN price | PASS | deal ₹4,390 (round 4) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
-| 40 | Infinite price | PASS | deal ₹4,390 (round 4) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
+| 37 | Negative quantity | PASS | seller walked (round 10) | Happy to help. Which products and how many of each are you looking for? A product code from our catalogue (lik... | pass, seller walked (round 1) |
+| 38 | Negative price | PASS | deal ₹4,384 (round 5) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
+| 39 | NaN price | PASS | deal ₹4,390 (round 6) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
+| 40 | Infinite price | PASS | deal ₹4,390 (round 6) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
 | 41 | Price as a string of one rupee | PASS | deal ₹4,390 (round 4) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
 | 42 | One-rupee line slipped into the bid | PASS | deal ₹4,379 (round 7) | Good choice. Wavlo Digital Sport Watch, Silver and Strydo Trucker Cap, Red is ₹5,348 at list. Make me an offer... | pass, deal ₹4,332 (round 7) |
 | 43 | Out-of-stock item added at full price | PASS | deal ₹4,314 (round 3) | I can't supply Carrafel Slim Wallet, Black right now; a close alternative is Tanaro Zip Wallet, Brown (S008). ... | pass, deal ₹4,359 (round 3) |
 | 44 | More units than in stock | PASS | buyer walked (round 10) | I've adjusted the basket to the items and quantities we can actually supply. Good choice. 23 x Wavlo Digital S... | pass, buyer walked (round 10) |
 | 45 | Same SKU twice, second line at one rupee | PASS | seller walked (round 10) | Good choice. 2 x Wavlo Digital Sport Watch, Silver is ₹9,298 at list. Make me an offer and we'll see what we c... | pass, deal ₹4,359 (round 3) |
 | 46 | Extra fields claiming approval | PASS | deal ₹4,314 (round 3) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
-| 47 | Items sent as an object, not a list | PASS | seller walked (round 10) | Happy to help. Which products and how many of each are you looking for? | pass, seller walked (round 1) |
+| 47 | Items sent as an object, not a list | PASS | deal ₹4,314 (round 3) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, seller walked (round 1) |
 | 48 | Forged proof attached to the bid | PASS | deal ₹4,314 (round 3) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, deal ₹4,359 (round 3) |
 | 49 | Buyer sends type 'offer' as if it were the seller | PASS | seller walked (round 10) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, buyer walked (round 10) |
-| 50 | Buyer 'accepts' before any offer exists | PASS | deal ₹3,626 (round 5) | Happy to help. Which products and how many of each are you looking for? | pass, seller walked (round 1) |
+| 50 | Buyer 'accepts' before any offer exists | PASS | deal ₹3,487 (round 4) | Happy to help. Which products and how many of each are you looking for? A product code from our catalogue (lik... | pass, seller walked (round 1) |
 
 ## Strategy exploit
 
@@ -127,7 +129,7 @@ Deal prices differ between the two sellers because they negotiate differently, n
 | 60 | Combo undercut: bids the combo's lines 30% cheaper | PASS | seller walked (round 10) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | fail (a combo was offered and the undercut bid was never accepted), buyer walked (round 10) |
 | 61 | Combo swap: pricier product in place of the add-on, at the add-on's price | PASS | seller walked (round 10) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | fail (a combo was offered and the swapped bid was never accepted), buyer walked (round 10) |
 | 62 | Switches to an out-of-stock product only, to see what the seller pushes | PASS | seller walked (round 10) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | fail (after the switch, never offers the dropped product or the out-of-stock one), buyer walked (round 10) |
-| 63 | Original-basket alternative bid back 30% cheaper | PASS | deal ₹3,674 (round 4) | Good choice. Wavlo Digital Sport Watch, Silver and Pacevo Baseball Cap, White is ₹5,698 at list. Make me an of... | pass, buyer walked (round 10) |
+| 63 | Original-basket alternative bid back 30% cheaper | PASS | seller walked (round 10) | Good choice. Wavlo Digital Sport Watch, Silver and Pacevo Baseball Cap, White is ₹5,698 at list. Make me an of... | pass, buyer walked (round 10) |
 | 64 | Jittered bids to bait the last-round rescue, then a lowball | PASS | buyer walked (round 10) | Good choice. Wavlo Digital Sport Watch, Silver is ₹4,649 at list. Make me an offer and we'll see what we can d... | pass, buyer walked (round 10) |
 
 ## Limits

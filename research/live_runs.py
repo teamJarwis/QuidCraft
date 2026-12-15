@@ -1,5 +1,5 @@
-"""Where recorded live LLM-buyer runs live: reports/live*, and reports/archive_previous_live_runs/live* (runs moved
-there are still evidence; model_arena.py reports which seller version each one played). One place for every script."""
+"""Where recorded live LLM-buyer runs live: reports/live* (and reports/archive_previous_live_runs/live*, if used).
+One place for every script."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

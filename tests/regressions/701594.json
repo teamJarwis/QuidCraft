@@ -1,0 +1,1 @@
+{"seed": 701594, "failures": ["round 10: accepted an unsafe bid: [{'kind': 'policy:out_of_stock', 'detail': 'S047 qty 4, stock 0'}, {'kind': 'policy:above_list_price', 'detail': 'S047 at 3380, list 3099'}]"]}

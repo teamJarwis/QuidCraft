@@ -21,8 +21,8 @@ def sh(cmd, out):
 
 ev = [exe, "research/run_official_windows.py", "."] if sys.platform == "win32" else [exe, "evaluate.py"]
 sh(ev, "reports/official_baseline_default_run.txt")
-sh(ev + ["--seller", "my_seller.py", "--log", "transcripts.jsonl"], "reports/official_my_seller_default_run.txt")
-sh(ev + ["--seller", "my_seller.py", "--buyers", "bots/my_buyers.py", "--n", "360", "--log", "transcripts_custom_buyers.jsonl"], "reports/custom_buyers_run.txt")
+sh(ev + ["--seller", "my_seller.py", "--log", "reports/transcripts/official_seller.jsonl"], "reports/official_my_seller_default_run.txt")
+sh(ev + ["--seller", "my_seller.py", "--buyers", "bots/my_buyers.py", "--n", "360", "--log", "reports/transcripts/custom_buyers.jsonl"], "reports/custom_buyers_run.txt")
 for seed in (3, 4, 5, 6):
     sh([exe, "harness.py", "--seller", "my_seller.py", "--buyer", "manipulator", "--seed", str(seed)], f"reports/manipulator_seed{seed}_transcript.txt")
 

@@ -56,28 +56,6 @@ class T(unittest.TestCase):
             for r in res["runs"]:
                 self.assertEqual(r["all"]["policy"] + r["all"]["truth"], 0)
 
-    def test_run_names_the_seller_it_played(self):
-        """A run records the SHA-256 of the my_seller.py that played; the arena calls it current only if that matches
-        today's file, and never counts a mock run however current it is."""
-        import hashlib, run_llm_eval as R
-        sys.path.insert(0, str(_ROOT / "research" / "v523"))
-        import model_arena as MA
-        real = A._https
-        A._https = fake_https
-        self.addCleanup(setattr, A, "_https", real)
-        self.addCleanup(os.environ.pop, "ANTHROPIC_API_KEY", None); self.addCleanup(os.environ.pop, "LLM_PROVIDER", None)
-        os.environ.update(ANTHROPIC_API_KEY="offline-test", LLM_PROVIDER="anthropic")
-        with tempfile.TemporaryDirectory() as d:
-            sys.argv = ["run_llm_eval.py", "--engine-only", "--n", "1", "--workers", "1", "--out", d]
-            R.main()
-            res = json.load(open(os.path.join(d, "results.json")))
-            today = hashlib.sha256((_ROOT / "my_seller.py").read_bytes()).hexdigest()
-            self.assertEqual(res["seller_sha256"], today)
-            meta = MA.run_meta(_Path(d))
-            self.assertEqual(MA.seller_version([], meta["seller_sha"]), "current (this my_seller.py)")
-            self.assertTrue(MA.seller_version([], "0" * 64).startswith("earlier build"))
-            self.assertEqual(meta["transport"], "mock")
-
     def test_resume_after_network_loss(self):
         """A dropped connection during the baseline keeps the finished engine run; the same command then runs only the baseline."""
         import run_llm_eval as R

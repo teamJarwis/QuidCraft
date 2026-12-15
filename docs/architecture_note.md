@@ -10,7 +10,7 @@
 |---|---|---|
 | **Core** | `my_seller.py`: `FinancialEngine`, `PolicyGuard`, `TextGuard`, `OfferProof` | Floors, legal prices, the five policy rules, honest wording, signatures. Sets or blocks every number. |
 | **Add-on model** | `my_seller.py`: `AdaptiveBundleOptimizer` | Calibrated P(buyer takes an add-on) ranks combo side offers by expected value. Never produces a price. The per-round opponent model is an analysis tool in `research/` and decides nothing. |
-| **Strategy** | `Seller.respond()` (scored); `app/server.py` (live desk) | The only code `evaluate.py` runs; the desk imports the same core. |
+| **Strategy** | `Seller.respond()` (scored); `app/server.py` (live desk) | The only code `evaluate.py` runs; the desk and its voice mode use the same core. |
 | **Inventory, verification** | `app/inventory.py`, `verifier/` | SQLite reservations (idempotent commit, expiry, recovery, audit); independent checks from published data only. |
 
 **The scored path, one turn.**
@@ -25,4 +25,4 @@
 
 **Evidence discipline.** Development seeds are kept apart from held-out seeds (20001-20005), run once on the frozen file; `docs/canonical_evidence.md` records the SHA-256 of `my_seller.py` and the command behind every figure.
 
-**Why no LLM sets prices.** In our ablation an LLM picking prices scored 54.7 to the engine's 61.1 (42 paired). **Evidence.** Official run 56.6 against 48.5, zero violations and deadlocks; five held-out seeds 55.6 against 47.9 (official pool) and 48.7 against 41.6 (13 buyer types), ahead on every seed; 64 of 64 red-team attacks defended; 0 fairness differences in 2,700 matched comparisons; replayed, tampered and stale-catalogue offers rejected by the buyer verifier; 325 tests in CI. Implemented vs proposed: `docs/implemented_vs_proposed.md`. Sources: `docs/evidence.md`.
+**Why no LLM sets prices.** In our ablation an LLM picking prices scored 54.7 to the engine's 61.1 (42 paired). **Evidence.** Official run 56.7 against 48.5, zero violations and deadlocks; five held-out seeds 55.7 against 47.9 (official pool) and 49.0 against 41.6 (13 buyer types), ahead on every seed; 64 of 64 red-team attacks defended; 0 fairness differences in 2,700 matched comparisons; replayed, tampered and stale-catalogue offers rejected by the buyer verifier; 400 tests in CI. Implemented vs proposed: `docs/implemented_vs_proposed.md`. Sources: `docs/evidence.md`.

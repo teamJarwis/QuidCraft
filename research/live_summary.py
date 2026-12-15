@@ -16,8 +16,8 @@ import json, re, statistics
 import harness as H
 import verify_offer as V
 
-BEFORE_FIX = {"live_groq_run1"}
-KNOWN = {"live_groq_run1": ("groq / openai/gpt-oss-120b", 0)}
+BEFORE_FIX = set()  # runs recorded before a seller fix (none kept)
+KNOWN = {}
 
 
 def load(run):
@@ -48,6 +48,14 @@ def main():
     _sys.path.insert(0, str(_ROOT / "research"))
     import live_runs
     runs = live_runs.run_dirs(_ROOT / "reports")
+    if not runs:
+        (_ROOT / "reports" / "live_summary.md").write_text(
+            "# Live LLM-buyer runs\n\nNo live LLM-buyer run is recorded for this build. All results in this repository come "
+            "from the offline evaluator and test suite.\n\nTo record one: `RUN_LIVE.bat` (Windows) or "
+            "`python llm/run_llm_eval.py --engine-only --n 6` with `GROQ_API_KEY` set, then `python research/live_summary.py`.\n",
+            encoding="utf-8")
+        print("no live runs recorded")
+        return
     md = ["# Live LLM-buyer runs", "",
           "Every buyer move came from the named model through its provider's API. Same scenarios for both sellers within a "
           "run (seed 11), so the comparison is matched negotiation by negotiation. Scores are the official evaluator's "
@@ -86,9 +94,8 @@ def main():
         o, b = stats(g["ours"]), stats(g["base"])
         md.append(f"| `{model}` | {o['n']} | **{o['score']:.1f}** | {b['score']:.1f} | {o['deals']} | {b['deals']} | {o['viol']} | {o['dead']} |")
     if len(by_model) < 2:
-        md += ["", "Only one model family has a complete live run so far. A second, matched one takes one command with the "
-               "same free Groq key: `llm\\run_second_family_groq.bat` (Windows) or `sh llm/run_second_family_groq.sh`. "
-               "It writes `reports/live_groq_qwen_run1/`, which this summary picks up automatically."]
+        md += ["", "Only one model family has a complete live run so far. A second model family can be run the same way with "
+               "another `LLM_MODEL`; this summary picks it up automatically."]
     md += ["", "The deals both sellers miss are buyers whose limit is below the store's legal minimum: no compliant deal "
            "exists.", "", "Reproduce: `llm\\run_live_benchmark_groq.bat 6` (Windows) or "
            "`python llm/run_llm_eval.py --engine-only --n 6` with `GROQ_API_KEY` set, then `python research/live_summary.py`."]

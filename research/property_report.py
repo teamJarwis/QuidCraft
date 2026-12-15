@@ -83,7 +83,7 @@ def independent_violations(lines):
 def one_case(seed):
     """One negotiation of up to 11 buyer messages. Returns (failure descriptions, message script)."""
     rng = random.Random(seed)
-    s = M.Seller(STORE, POLICY)
+    s = M.Seller(STORE, POLICY, {"profile": "competition"})   # what the referee runs, whatever else is imported
     s.start(f"prop-{seed}")
     last_bid, script, fails = None, [], []
     for rnd in range(1, 12):
