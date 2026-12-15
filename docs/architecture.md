@@ -31,7 +31,6 @@ produce a number of its own. An LLM, where one is used at all (the optional advi
 | Substitutes (`Seller._substitute`) | `my_seller.py` | closest in-stock product in the same category for one we cannot supply; labelled, buyer must accept or bid | chooses a product; engine prices it |
 | `AdaptiveOpeningStrategy` | `my_seller.py` | conservative / competitive / aggressive / adaptive openings; shipped rule: open at 85% of the range when the buyer's first raise is >= 3% of list and still below our minimum | chooses a stance; engine prices it |
 | `NoiseAdaptiveNegotiator` | `my_seller.py` | robust bid, reversal/MAD noise classification with confidence; final-round rule for noisy buyers only | no (switch off: failed held-out test) |
-| `LiveOpponentCalibrationEngine` | `research/opponent_model.py`, `research/v523/live_calibration.py` | per-model-family Platt recalibration from live transcripts, shift detection, confidence fallback | no (advisory only) |
 | `OfferProof` (`ProofCarryingOffer`, `VerifiableCommerceReceipt`) | `my_seller.py` | Ed25519-signed offers, chain, sequence numbers, version ids, margin-floor commitments, reservation references, receipts | no |
 | `StockLedger` | `my_seller.py` | in-memory atomic holds for several `Seller` threads in one process | no |
 | `InventoryReservationManager`, `ReservationToken`, `LedgerAdapter` | `app/inventory.py` | SQLite transactional reservations: reserve, commit (idempotent), release, expiry, recovery, audit | no |
@@ -72,7 +71,7 @@ last-round rescue, calibrated stopping) were tested and none held up on held-out
 section below describes the model as an analysis tool.
 
 `OpponentIntelligence.features()` is the single feature function used both when the models were fitted
-(`research/v523/train_oi.py`) and at run time, so there is no train/serve skew. Features are economic only (bids,
+and at run time, so there is no train/serve skew. Features are economic only (bids,
 step sizes, rounds, retreats, stagnation, basket changes, opening versus floor, our own offer movement); no text,
 name or identity feature exists, which is what makes the FairTrade result hold by construction.
 
@@ -82,7 +81,7 @@ Two calibrated models (L2 logistic regression with an isotonic calibration map; 
 * P(buyer walks away at its next turn): Brier skill about 0, AUC 0.71 on bots, and badly low on recorded live LLM
   buyers (predicts 2% per offer, observed 15%).
 
-Decision use is gated by evidence (`reports/oi_calibration.md`, `reports/internal/`): a calibrated hazard in place of
+Decision use is gated by evidence: a calibrated hazard in place of
 the hand-set one lost points (and would mis-model live LLM buyers); a last-round expected-value rescue helped on the
 tuning seeds but not on the held-out seeds, so it ships **off**. The calibrated probabilities are reported read-only
 to the owner's dashboard (`predict_buyer()["calibrated"]`). Where acceptance prediction *does* drive a decision is
@@ -127,6 +126,11 @@ The live desk (`app/server.py`) now uses this manager for every chat: it holds t
 commits on a deal, releases on walk-away, prune and reset. `data/inventory.json` remains as a published mirror of
 committed stock (deleting it resets the store, as before), so existing deployments and the dashboard are unchanged.
 
+Voice mode (`app/static/jarvis.js`) is a browser front end to the same chat: speech is recognised by the browser,
+sent through `/api/chat` like typed text, and the reply is spoken back. It holds no prices or rules of its own, so
+every spoken offer passes the same policy guard and is signed the same way. While it speaks it keeps listening, and
+words that are not its own echo stop it mid-sentence.
+
 ## 7. Proofs, receipts and verification
 
 Every offer and deal carries a signed proof (Ed25519, pure-Python implementation, verified independently). The
@@ -159,5 +163,5 @@ DEV seeds 4001-4005   ──► ablation.py / bundle_eval.py   ──► every d
 HOLDOUT seeds 101-105 ──► confirmation of those decisions (one decision reversed here: the rescue)
 held-out seeds 20001-20005 ──► canonical evidence report (run once on the frozen file, never tuned on)
 official seed 0, 0-19 ──► the unmodified evaluator, as published
-live LLM runs         ──► model_arena.py, by model family; mocks and fallback runs never counted
+live LLM runs         ──► live_summary.py, by model family; mocks and fallback runs never counted
 ```

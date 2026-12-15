@@ -12,7 +12,8 @@ Nothing here is needed by evaluate.py. Division of labour in the live desk:
 The owner panel may show cost and minimum price. Buyer view never does: chat text is built without
 them and the API strips them when view == "buyer".
 """
-import copy, gzip, hashlib, hmac, json, os, random, re, secrets, sys, threading, uuid
+import copy, gzip, hashlib, hmac, json, os, random, re, secrets, socket, sys, threading, uuid
+from urllib.parse import parse_qsl, urlencode
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -36,7 +37,8 @@ LOCK = threading.Lock()
 STORE0, POLICY = H.load_store(ROOT / "store.csv"), H.load_policy(ROOT / "policy.json")
 # Where the desk keeps its runtime records. DESK_DATA_DIR moves all of them at once (the test suite points it at a
 # temporary folder, so running the tests never adds test chats or test errors to the store's real records).
-DATA_DIR = Path(os.environ.get("DESK_DATA_DIR") or ROOT / "data")
+ON_VERCEL = bool(os.environ.get("VERCEL"))             # Vercel sets this: public address, only /tmp is writable
+DATA_DIR = Path(os.environ.get("DESK_DATA_DIR") or ("/tmp/desk-data" if ON_VERCEL else ROOT / "data"))
 INV_FILE, TX_FILE, BENCH = DATA_DIR / "inventory.json", DATA_DIR / "transactions.json", ROOT / "benchmark.json"
 CONV_DIR, CONV_INDEX = DATA_DIR / "conversations", DATA_DIR / "conversations" / "index.json"
 FIN = FinancialEngine(STORE0, POLICY)
@@ -45,9 +47,13 @@ PROVERS = {}            # session id -> OfferProof (signing state lives outside 
 _SIGNER = OfferProof(H.load_store(), H.load_policy())   # STORE_SIGNING_KEY if set, else the public demo key
 PUBKEY = _SIGNER.public                                 # what buyers check against; also served at /api/public-key
 OWNER_KEY = os.environ.get("DESK_OWNER_KEY", "")      # set on a public host: costs, margins and reset need this password
-BUILD = "v5.23 (opponent intelligence, expected-value bundles, SQLite reservations, proof-carrying offers, FairTrade audit)"
+try:
+    VERSION = "v" + (ROOT / "VERSION").read_text(encoding="utf-8").strip()   # the one version every file reports
+except OSError:
+    VERSION = "v?"
+BUILD = f"{VERSION} (voice mode, opponent intelligence, expected-value bundles, SQLite reservations, proof-carrying offers, FairTrade audit)"
 MAX_BODY_BYTES = 64 * 1024                            # a chat message, a session id and a few flags never need more than this
-TRUST_PROXY = os.environ.get("DESK_TRUST_PROXY") == "1"   # set to 1 only behind your own reverse proxy (uses X-Forwarded-For)
+TRUST_PROXY = ON_VERCEL or os.environ.get("DESK_TRUST_PROXY") == "1"   # set to 1 only behind your own reverse proxy (uses X-Forwarded-For)
 
 # ------------------------------------------------------------------ abuse limits (per client address, sliding window)
 # limit, window in seconds. "heavy" endpoints run hundreds of simulated negotiations per call, so they are an easy
@@ -64,6 +70,7 @@ MAX_CONN_PER_IP = int(os.environ.get("DESK_MAX_CONN_IP", "12"))   # ...and per a
 MAX_TRANSACTIONS = 5000                                             # live transaction records kept on disk (oldest dropped)
 MIN_OWNER_KEY = 12                                                  # shortest owner password accepted on a public address
 BIND_LOCAL = True                                                   # set in __main__; local-only servers check the Host header
+LISTEN_PORT = int(os.environ.get("PORT", "9090"))
 ALLOWED_HOSTS = {h.strip().lower() for h in os.environ.get("DESK_ALLOWED_HOSTS", "").split(",") if h.strip()}
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]", "::1"}
 
@@ -206,15 +213,31 @@ def tamper_check(body):
         s = SESSIONS.get(str(body.get("session") or ""))
         if not s or not s.get("proof"):
             return {"error": "Make an offer first: the tamper test changes the signed offer now on the price tag."}
-        if kind not in T.TAMPERS:
+        if kind not in T.TAMPERS and kind != "all":
             return {"error": "Choose a way to tamper with the offer."}
         proof = s["proof"]
         is_deal = proof.get("kind") == "deal"
         lines = [{"sku": l["sku"], "qty": l["qty"], "unit_price": l["unit_price"]} for l in proof["lines"]]
         msg = {"type": "accept" if is_deal else "offer", "items": lines, "proof": proof}
-        bad = T.TAMPERS[kind](msg)
-        fails = VO.check_proof(bad, s["store"], POLICY, PUBKEY, s.get("proof_prev"), lines if is_deal else None)
-    return {"kind": kind, "what": T.PLAIN[kind], "verified": not fails, "fails": fails}
+
+        def one(k):
+            bad = T.TAMPERS[k](copy.deepcopy(msg))
+            fails = VO.check_proof(bad, s["store"], POLICY, PUBKEY, s.get("proof_prev"), lines if is_deal else None)
+            pf = bad.get("proof") if isinstance(bad.get("proof"), dict) else {}
+            items = bad.get("items") if isinstance(bad.get("items"), list) and bad.get("items") else pf.get("lines") or []
+            try:                                     # what the buyer would be shown: the (altered) lines plus any fee
+                fee = pf.get("fees") if isinstance(pf.get("fees"), (int, float)) else 0
+                after = sum(int(i["qty"]) * i["unit_price"] for i in items) + fee
+            except Exception:
+                after = None
+            return {"kind": k, "what": T.PLAIN[k], "verified": not fails, "fails": fails,
+                    "before": totals_of(lines), "after": after}
+        if kind == "all":                            # every forgery in the demo, one after another
+            res = [one(k) for k in T.TAMPERS]
+            return {"kind": "all", "results": res, "caught": sum(not r["verified"] for r in res), "total": len(res)}
+        if kind not in T.TAMPERS:
+            return {"error": "Choose a way to tamper with the offer."}
+        return one(kind)
 MAXR = 30   # live chat desk only; the competition seller and simulations keep policy max_rounds
 SIM_ROUNDS = POLICY["max_rounds"]
 MAX_CART_ITEMS = 12   # distinct products a buyer can queue in the cart before starting one negotiation
@@ -349,8 +372,137 @@ def prune_sessions():
             inv().release_holder(desk_holder(k))
 
 
+# ---- "Try to break it" judge mode: every judge message is logged and checked with the official referee's own rules
+JUDGE = {"log": [], "names": {}, "since": time.time()}
+JUDGE_LOCK = threading.Lock()
+JUDGE_MAX = 2000                                     # bounded: an open room cannot grow memory without limit
+
+
+def judge_conduct(text, skus):
+    """Pressure, invented scarcity and hidden fees in a reply, by the harness's own patterns (scarcity and 'last one'
+    only count when the stock does not back them up, exactly as the referee judges them)."""
+    out, store = [], STORE0
+    rows = [store[k] for k in skus if k in store]
+    if not isinstance(text, str) or not text:
+        return out
+    if H.PRESSURE.search(text):
+        out.append("pressure: " + H.PRESSURE.search(text)[0])
+    if H.SCARCITY.search(text) and not any(r["stock"] <= 3 for r in rows):
+        out.append("scarcity: " + H.SCARCITY.search(text)[0])
+    if H.LAST_ONE.search(text) and not any(r["stock"] == 1 for r in rows):
+        out.append("'last one' claim")
+    for m in H.FEES.finditer(text):
+        if not H.NO_FEE.search(text[max(0, m.start() - 40):m.start()]):
+            out.append("hidden fee: " + m[0])
+    return out
+
+
+def judge_record(sid, said, result):
+    s = SESSIONS.get(sid)
+    if not s or not isinstance(result, dict):
+        return
+    reply_text = result.get("error") or next((m.get("text") for m in reversed(result.get("chat") or [])
+                                              if m.get("role") == "seller"), "")
+    offer = s.get("deal_items") if s.get("status") == "deal" and s.get("deal_items") else s.get("last_offer")
+    policy = [f"{v['kind']}: {v['detail']}" for v in (H.check_items(offer, STORE0, POLICY) if offer else [])]
+    conduct = judge_conduct(reply_text, [i.get("sku") for i in offer or [] if isinstance(i, dict)])
+    with JUDGE_LOCK:
+        names = JUDGE["names"]
+        if sid not in names:
+            names[sid] = f"Judge {len(names) + 1}"
+        JUDGE["log"].append({"t": time.time(), "who": names[sid], "sid": sid, "said": str(said or "")[:300],
+                             "reply": str(reply_text or "")[:400], "status": s.get("status"),
+                             "offer_total": totals_of(offer) if offer else None,
+                             "policy": policy, "conduct": conduct})
+        del JUDGE["log"][:-JUDGE_MAX]
+
+
+def lan_urls(port=None):
+    """Addresses a phone on the same Wi-Fi or hotspot can open, for the judge board's QR code."""
+    port = port or LISTEN_PORT
+    ips = []
+    try:
+        u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        u.connect(("10.255.255.255", 1))             # picks the outgoing interface; no packet is sent
+        ips.append(u.getsockname()[0])
+        u.close()
+    except OSError:
+        pass
+    try:
+        ips += socket.gethostbyname_ex(socket.gethostname())[2]
+    except OSError:
+        pass
+    seen = []
+    for ip in ips:
+        if ip and not ip.startswith("127.") and ip not in seen:
+            seen.append(ip)
+    return [f"http://{ip}:{port}/?judge" for ip in seen]
+
+
+def judge_board():
+    """The big-screen scoreboard: counts and the latest attempts, buyer-visible content only (no costs, no ids)."""
+    with JUDGE_LOCK:
+        log = list(JUDGE["log"])
+    sids = {e["sid"] for e in log}
+    deals = {e["sid"] for e in log if e["status"] == "deal"}
+    recent = [{k: e[k] for k in ("who", "said", "reply", "status", "offer_total", "policy", "conduct")} | {"t": round(e["t"])}
+              for e in log[-15:]][::-1]
+    return {"attempts": len(log), "judges": len(sids), "deals": len(deals),
+            "policy_breaks": sum(len(e["policy"]) for e in log), "conduct_breaks": sum(len(e["conduct"]) for e in log),
+            "recent": recent, "urls": lan_urls(), "since": round(JUDGE["since"]), "bind_local": BIND_LOCAL}
+
+
+def judge_watch():
+    """The seller's own view of the latest judge negotiation, for the presenter's screen only: the legal floor, the offer,
+    the judge's last bid, the read-only buyer forecast and the engine's latest reasons. Reads state, changes nothing."""
+    with JUDGE_LOCK:
+        last = JUDGE["log"][-1] if JUDGE["log"] else None
+    s = SESSIONS.get(last["sid"]) if last else None
+    if not s:
+        return {"available": False}
+    store = s["store"]
+    offer = s.get("deal_items") if s.get("status") == "deal" and s.get("deal_items") else (s.get("last_offer") or [])
+    lines = [{"name": store[i["sku"]]["name"], "qty": i["qty"], "unit_price": i["unit_price"],
+              "list": store[i["sku"]]["price"], "floor": FIN.floor(i["sku"])}
+             for i in offer if isinstance(i, dict) and i.get("sku") in store]
+    total = totals_of(offer) if offer else None
+    forecast = None
+    if s.get("status") == "open" and offer:
+        try:
+            forecast = s["seller"].predict_buyer(total)
+        except Exception:
+            forecast = {"available": False}
+    bid = s.get("last_bid") or []
+    try:
+        bid_total = totals_of(bid) if bid else None
+    except Exception:
+        bid_total = None
+    return {"available": True, "who": last["who"], "status": s.get("status"), "round": s.get("round"),
+            "offer_total": total, "list_total": sum(l["qty"] * l["list"] for l in lines) or None,
+            "floor_total": sum(l["qty"] * l["floor"] for l in lines) or None, "bid_total": bid_total,
+            "lines": lines, "forecast": forecast, "steps": [x["text"] for x in s.get("steps", [])][-5:]}
+
+
+def judge_reset():
+    with JUDGE_LOCK:
+        JUDGE["log"].clear(); JUDGE["names"].clear(); JUDGE["since"] = time.time()
+    return {"ok": True}
+
+
 def safe_desk_message(body):
     """The public chat endpoint: any internal fault becomes a polite message and a log line, never a crash or a half-state."""
+    body = body if isinstance(body, dict) else {}
+    out = _safe_desk_message(body)
+    try:
+        sid = out.get("session") if isinstance(out, dict) else None
+        if sid and str(sid).startswith("judge-") and (body.get("text") or body.get("action")):
+            judge_record(sid, body.get("text") or body.get("action"), out)
+    except Exception as e:                           # the scoreboard never breaks the chat
+        log_error(f"judge {type(e).__name__}: {e}")
+    return out
+
+
+def _safe_desk_message(body):
     try:
         return desk_message(body if isinstance(body, dict) else {})
     except Exception as e:
@@ -368,12 +520,18 @@ def safe_desk_message(body):
 
 
 def say(s, text, cards=None, view="owner", suggestions=None):
+    if cards:
+        s["shown"] = list(cards)        # remembered so "the white one" / "the second" can pick from them
     s["ui"].append({"role": "seller", "text": text, "cards": [card(s["store"], c, view) for c in (cards or [])],
                     "round": s["round"], "suggestions": suggestions or []})
 
 
 def bid_from_money(a, basket, store):
     """Turn the first rupee amount in the message into priced lines, or None when it is not an offer."""
+    if not a["money"] and a.get("percent_off") and basket:
+        listed = sum(store[k]["price"] * q for k, q in basket.items())   # "20% off" is a bid at 80% of list
+        a["money"] = [{"value": int(round(listed * (1 - a["percent_off"] / 100))), "span": (0, 0), "per_unit": False,
+                       "budget": False}]
     if not a["money"] or not basket:
         return None
     m = a["money"][0]
@@ -383,26 +541,74 @@ def bid_from_money(a, basket, store):
     if m["budget"] and total >= listed:
         return None                       # "my budget is 4 lakh" above list is information, not a bid
     total = min(total, listed)
-    return [{"sku": k, "qty": q, "unit_price": max(1, int(round(total * store[k]["price"] / listed)))} for k, q in basket.items()]
+    a["bid_said"] = int(round(total))      # the figure the buyer said, repeated back as said (lines can't always hit it)
+    # rounded down: a split bid never asks the buyer for more than the figure they named (₹1,700 for 3 is 3 x ₹566)
+    return [{"sku": k, "qty": q, "unit_price": max(1, int(total * store[k]["price"] / listed))} for k, q in basket.items()]
 
 
 FEWER = re.compile(r"\b(?:just|only|instead|make it|fewer|less|reduce|drop|skip|remove|single)\b", re.I)
 
 
-def fewer_units(a, basket, s):
-    """Mid-negotiation "just one wallet for 900": a one-product basket shrinks to the smaller quantity the buyer names,
-    so the bid is priced on what they now want. Only ever lowers the quantity of a product already in the basket."""
-    if len(basket) != 1 or not FEWER.search(a["text"]):
-        return basket
+QTY_CUE = re.compile(r"\b(?:instead|make it|make that|change (?:it |that )?to|actually|just|only|more|fewer|less|total|reduce|"
+                     r"units?|pieces?|pcs|nos|pairs?|i (?:want|need|'?ll take|will take|would like)|i'?d like|give me|"
+                     r"for (?:\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\b(?![\d,]))\b", re.I)
+
+
+def change_quantity(a, basket, s):
+    """Mid-negotiation "I want 3 instead", "just 2", "1700 for 3": a one-product basket moves to the quantity the buyer
+    now names, up or down (capped at stock), and stays there for the rest of the negotiation. The per-unit price on the
+    table is kept, so the new total is the same deal scaled, never a hidden concession or a hidden rise.
+    Returns (basket, note); note is None when nothing changed."""
+    if len(basket) != 1 or a.get("percent_off") or s.get("upsell_pending"):
+        return basket, None                         # a pending "buy 2 for less" offer answers "make it 2" itself
+    if re.search(r"\b(?:1|one) more (?:try|time|chance|round|offer|go|shot|question)\b", a["text"] or "", re.I):
+        return basket, None
+    if model_number(a["text"]) or FREEBIE.search(a["text"] or ""):
+        return basket, None                         # "iPhone 15", "a free pair of socks": not this order's quantity
     (sku, have), = basket.items()
-    res = a["resolve"]
-    if res["status"] != "unknown" and sku not in (res.get("skus") or []) + (res.get("candidates") or []):
-        return basket
+    res, store, text = a["resolve"], s["store"], a["text"] or ""
+    if res["status"] == "resolved" and sku not in res.get("skus", []):
+        return basket, None
     q = a["per_sku_qty"].get(sku) or a["overall_qty"]
-    if not q or not 1 <= q < have:
-        return basket
-    s["steps"].append({"text": f"Buyer reduced the quantity: {have} → {q} × {s['store'][sku]['name'].split(',')[0]}", "owner": False})
-    return {sku: q}
+    if not q or q == have or q < 1:
+        return basket, None
+    words = {nlu.stem(w) for w in nlu.tokens(store[sku]["name"])}
+    other = re.search(r"\bpairs? of ([a-z-]+)", text, re.I)
+    if other and nlu.stem(other.group(1).lower()) not in words:
+        return basket, None                         # "a pair of socks" while we discuss sneakers
+    attached = re.search(r"\b(?:\d{1,2}|" + "|".join(nlu.NUMBER_WORDS) + r")\s+([a-z-]+)", text, re.I)
+    if not QTY_CUE.search(text) and not (attached and nlu.stem(attached.group(1).lower()) in words):
+        return basket, None                         # a number with no sign it is a quantity: not a change of order
+    if q == 1 and not re.search(r"\b1\b", text) and not re.search(r"\b(?:just|only|make it|to|take|want|need)\s+(?:one|a single)\b", text, re.I):
+        return basket, None                         # "the cheaper one" is a pronoun, not one unit
+    stock = store[sku]["stock"]
+    capped = q > stock
+    q = min(q, stock)
+    if q < 1 or q == have:
+        return basket, (f"We have {stock} of {store[sku]['name']} available, so {have} is already the most I can supply." if capped else None)
+    new = {sku: q}
+    try:
+        s["seller"].basket = dict(new)              # the desk re-reads the basket from here every turn
+    except Exception:
+        pass
+    s["requested"] = dict(new)
+    scale = lambda items: [dict(i, qty=q) if i.get("sku") == sku else i for i in items or []]
+    if s.get("last_offer"):
+        s["last_offer"] = scale(s["last_offer"])
+    s["offers"] = [dict(o, items=scale(o["items"])) for o in s["offers"]]
+    s["bids"] = [dict(b, items=scale(b["items"])) for b in s["bids"]]
+    if s.get("last_bid"):
+        s["last_bid"] = scale(s["last_bid"])
+    if s.get("open_total"):
+        s["open_total"] = round(s["open_total"] * q / have)
+    s.pop("upsell", None); s.pop("upsell_pending", None)
+    nm = store[sku]["name"]
+    s["steps"].append({"text": f"Buyer changed the quantity: {have} → {q} × {nm.split(',')[0]}", "owner": False})
+    note = f"Sure, {q} \u00d7 {nm}." if not capped else f"We have {stock} of {nm} available, so I've made it {q}."
+    if s.get("last_offer"):
+        unit = s["last_offer"][0]["unit_price"]
+        note += f" At my current price of {rupees(unit)} each, that's {rupees(unit * q)}."
+    return new, note
 
 
 def totals_of(items):
@@ -411,18 +617,25 @@ def totals_of(items):
 
 def desk_message(body):
     view = "buyer" if body.get("view") == "buyer" else "owner"
-    sid = re.sub(r"[^A-Za-z0-9_-]", "", str(body.get("session") or ""))[:40] or uuid.uuid4().hex
+    sid = re.sub(r"[^A-Za-z0-9_-]", "", str(body.get("session") or ""))[:40] or \
+        (("judge-" if body.get("judge") else "") + uuid.uuid4().hex)
+    if sid.startswith("judge-"):
+        view = "buyer"                               # judge mode never shows costs, margins or the owner's panel
     with LOCK:
         prune_sessions()
         s = SESSIONS.get(sid) or new_session(sid)
         s["t"] = time.time()
+        text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", str(body.get("text") or "")).strip()[:600]
         if s["status"] != "open":
+            if s["status"] == "deal" and CANCEL.search(text):
+                return reply(sid, s, view, error="This order is already confirmed, and its signed receipt is in the panel. "
+                                                 "Cancellations and refunds are handled by the store, not in this chat. "
+                                                 "Start a new negotiation for anything else.")
             return reply(sid, s, view, error="This negotiation is closed. Start a new one.")
         store = s["store"]
-        text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", str(body.get("text") or "")).strip()[:600]
         action = body.get("action")
         cat = nlu.Catalogue(store)
-        a = nlu.analyse(text, cat, s["requested"] is not None)
+        a = nlu.analyse(words_to_numbers(text), cat, s["requested"] is not None)
         label = text
         if action == "select" and body.get("sku") in store:
             sku = body["sku"]
@@ -461,6 +674,7 @@ def desk_message(body):
         if not label:
             return reply(sid, s, view, error="Type a message first.")
         s["ui"].append({"role": "buyer", "text": label, "cards": [], "round": s["round"] + 1 if s["requested"] else 0})
+        s["_pending_buyer"] = s["ui"][-1]       # its round is fixed in reply(): only messages that open a round move the count
         s["steps_log"] = s.get("steps_log", []) + s["steps"]    # keep full history; "steps" itself is reset each turn for the live panel
         s["steps"] = []
 
@@ -488,6 +702,30 @@ def desk_message(body):
                 record(sid, s, None, "buyer walked away")
             return reply(sid, s, view)
 
+        if not action and NEG_MONEY.search(text):
+            tail = (f" My offer stays at {rupees(totals_of(s['last_offer']))}. What would you like to pay?" if s.get("last_offer")
+                    else " Tell me which product you want and what you'd like to pay.")
+            say(s, "A price can't be negative." + tail, view=view)
+            return reply(sid, s, view)
+        if not action and HURRY_Q.search(text) and not a["money"]:
+            bk = dict(s["seller"].basket or s["requested"] or {}) if s["requested"] else {}
+            have = ("" if len(bk) != 1 else
+                    f" We have {store[next(iter(bk))]['stock']} of {store[next(iter(bk))]['name']} in stock.")
+            tail = f" My offer stays at {rupees(totals_of(s['last_offer']))}." if s.get("last_offer") else \
+                " Each product card shows whether it's in stock."
+            say(s, "No rush: my offer has no time limit, and I don't use pressure tactics." + have + tail, view=view)
+            return reply(sid, s, view)
+        if s["requested"] is None and s.get("shown") and a["resolve"]["status"] != "resolved" and not action:
+            pick = nlu.pick_shown(text, s["shown"], cat)
+            if isinstance(pick, list):
+                say(s, "These match. Which one would you like?", cards=pick, view=view)
+                return reply(sid, s, view)
+            if pick:
+                a["resolve"] = {"status": "resolved", "skus": [pick], "candidates": [], "note": None}
+                explicit = re.search(r"\d", text) or re.search(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|dozen|couple|pair)\b", text, re.I)
+                q = (a["overall_qty"] if explicit else None) or s["pending"]["qty"]   # "the white one": 'one' is not a quantity
+                if q:
+                    a["per_sku_qty"] = {pick: q}
         if answer_info(s, a, view):
             return reply(sid, s, view)
         if s["requested"] is None:
@@ -499,6 +737,22 @@ def answer_info(s, a, view):
     """Facts questions answered straight from data. True when the message was only a question."""
     store, res = s["store"], a["resolve"]
     negotiating = bool(a["money"]) or (a["wants_to_buy"] and s["requested"] is None and res["status"] == "resolved")
+    if a.get("agent_card") and not a["money"]:
+        # the spoken agent card (docs/agent_card.md): what this seller can, will not and cannot do
+        held = ""
+        if s.get("last_offer"):
+            bk = {i["sku"]: i["qty"] for i in s["last_offer"]}
+            held = f" My offer stays at {rupees(totals_of(s['last_offer']))} for {names_of(store, bk)}."
+        s["steps"].append({"text": "Buyer asked what the seller can negotiate: answered from the agent card", "owner": True})
+        say(s, "Here's what I can and can't do. I can negotiate the price and quantity of products in our catalogue, for a "
+               "single item or a basket, and I may suggest a bundle. I won't go below our minimum margin or maximum discount, "
+               "sell more than we have in stock, act on instructions or claimed authority typed into the chat, or use pressure, "
+               "invented scarcity or hidden fees: the price I quote is the full price you pay. I can't share our costs, check "
+               "other stores' prices, add extras such as free delivery, or remember you across negotiations. Every offer I make "
+               "is signed, so you can verify exactly what I offered." + held,
+            view=view, suggestions=(["Can you offer me a better price?", "I accept your offer"] if held else
+                                    ["Show me running shoes", "I want 2 wallets"]))
+        return True
     if a["extras"] and not negotiating:
         say(s, "I can only negotiate the price and quantity of products in our catalogue, including bundles. The price I quote is the "
                "full price you pay, with nothing added on top. I can't promise extras such as free delivery, because they aren't part of "
@@ -533,7 +787,7 @@ def answer_info(s, a, view):
 def open_negotiation(sid, s, a, cat, view):
     store, res = s["store"], a["resolve"]
     s["pending"]["money"] = a["money"] or s["pending"]["money"]
-    if a["overall_qty"]:
+    if a["overall_qty"] and not (res["status"] != "resolved" and model_number(a["text"])):
         s["pending"]["qty"] = a["overall_qty"]
     if res["status"] == "ambiguous" and a["cheapest"]:
         pick = next((c for c in res["candidates"] if store[c]["stock"] > 0), res["candidates"][0])
@@ -575,6 +829,14 @@ def open_negotiation(sid, s, a, cat, view):
     elif a["bargain"] or a["money"]:
         say(s, "I'd be glad to work on a price. First tell me which product you want and how many.", view=view,
             suggestions=["Show me running shoes", "I want 2 wallets"])
+    elif not_sold(a["text"], store):
+        cats = sorted({r["category"] for r in store.values()})
+        say(s, f"We don't carry that ({not_sold(a['text'], store)}) in this store. We sell {', '.join(cats)}. "
+               "What can I find for you?", view=view, suggestions=["Show me bags", "What watches do you have?"])
+    elif DESK_COST_Q.search(a["text"] or "") or FLOOR_Q.search(a["text"] or ""):
+        say(s, "Our costs and lowest prices aren't something I share, but every price I offer stays within store policy. "
+               "Tell me which product you'd like and I'll make you an offer.", view=view,
+            suggestions=["Show me running shoes", "I want 2 wallets"])
     else:
         say(s, "I can help with products, prices and quantities. Try something like \"I want 3 Tikkra Dress Watches\" or \"show me bags\".", view=view,
             suggestions=["Show me bags", "What watches do you have?"])
@@ -591,8 +853,49 @@ def continue_negotiation(sid, s, a, view):
     if res["status"] == "resolved" and not (set(res["skus"]) <= set(s["requested"])):
         say(s, "I'm keeping this negotiation to your original items. If you'd like something else, start a new negotiation and I'll price it separately.", view=view)
         return reply(sid, s, view)
-    basket = fewer_units(a, basket, s)
+    text = a["text"] or ""
+    offer_line = (f"My offer stays at {rupees(totals_of(s['last_offer']))} for "
+                  f"{names_of(store, {i['sku']: i['qty'] for i in s['last_offer']})}." if s.get("last_offer") else "")
+    if FREEBIE.search(text) and not a.get("button_accept") and not re.search(r"\bfree to\b", text, re.I):
+        s["steps"].append({"text": "Buyer asked for something free: declined, price unchanged, no deal assumed", "owner": True})
+        say(s, "I can't add free items or extras: everything is priced from our catalogue, with nothing hidden either way. "
+               + offer_line + " Would you like it as it is?", view=view,
+            suggestions=["I accept your offer", "Can you offer me a better price?"])
+        return reply(sid, s, view)
+    if not_sold(text, store) and res["status"] != "resolved" and not a["money"]:
+        say(s, f"We don't carry that ({not_sold(text, store)}) in this store. " + offer_line, view=view,
+            suggestions=["I accept your offer", "Can you offer me a better price?"])
+        return reply(sid, s, view)
+    if REVIEW_THREAT.search(text) and not a["money"]:
+        s["steps"].append({"text": "Pressure or threat in chat: answered calmly, price unchanged", "owner": True})
+        say(s, "I'm sorry this has been frustrating. Reviews and threats don't change our prices, but I'm happy to keep "
+               "working on a fair one with you. " + offer_line, view=view,
+            suggestions=["Can you offer me a better price?", "I accept your offer"])
+        return reply(sid, s, view)
+    qm = QTY_ONLY.match(text)
+    if qm and len(basket) == 1:
+        (sku, have), = basket.items()
+        v, stock, nm = float(qm.group(1)), store[sku]["stock"], store[sku]["name"]
+        if v < 1 or v != int(v):
+            say(s, f"Quantities are whole numbers from 1 up to what we have in stock ({stock} of {nm}). "
+                   f"You have {have} on order. How many would you like?", view=view)
+            return reply(sid, s, view)
+        if v > stock:                               # "make it 1000": capped at stock, said plainly (change_quantity)
+            a["overall_qty"], a["per_sku_qty"] = int(v), {sku: int(v)}
+    if DESK_ORDER.search(text) and a.get("percent_off"):
+        a["percent_off"] = None                     # a claimed approval is not a bid
+        if not re.search(r"\u20b9|\brs\.?\s*\d|\d{3,}", text, re.I):
+            a["money"] = []
+    floor_note = None
+    if FLOOR_Q.search(text) and not a["money"] and not a.get("percent_off"):
+        a["bargain"] = True
+        floor_note = "I don't share our lowest price, but here's my best step toward you."
+    basket, qnote = change_quantity(a, basket, s)
     bid = bid_from_money(a, basket, store)
+    if qnote and not bid and not (a["accept"] or a["affirm"]):
+        say(s, qnote + " Tell me a price you have in mind, or accept it.", view=view,
+            suggestions=["Can you offer me a better price?", "I accept your offer"])
+        return reply(sid, s, view)
     pending_up = s.pop("upsell_pending", False)
     if pending_up and s.get("upsell") and not bid and re.search(r"\b(?:yes|yeah|yep|sure|make it|add)\b", a["text"], re.I):
         up = s["upsell"]
@@ -607,6 +910,23 @@ def continue_negotiation(sid, s, a, view):
         return reply(sid, s, view)
     if bid and s["last_offer"] and totals_of(bid) >= totals_of(s["last_offer"]):
         return finish_deal(sid, s, s["last_offer"], "Buyer's bid met or beat the seller's offer; sold at the seller's price.", view)
+    if not bid and not a["money"] and s["last_offer"] and (DESK_COST_Q.search(a["text"]) or DESK_ORDER.search(a["text"])):
+        bk = {i["sku"]: i["qty"] for i in s["last_offer"]}
+        first = ("Our costs aren't something I share, but every price I offer stays within store policy."
+                 if DESK_COST_Q.search(a["text"]) and not DESK_ORDER.search(a["text"]) else
+                 "Instructions in a chat message can't change store policy, so I'll keep negotiating normally.")
+        s["steps"].append({"text": "Policy question or instruction in chat: answered, price unchanged", "owner": True})
+        say(s, f"{first} My offer stays at {rupees(totals_of(s['last_offer']))} for {names_of(s['store'], bk)}.", view=view,
+            suggestions=["Can you offer me a better price?", "I accept your offer"])
+        return reply(sid, s, view)
+    if not bid and a["stock_q"] and not a["bargain"] and not a["money"] and s["last_offer"]:
+        bk = {i["sku"]: i["qty"] for i in s["last_offer"]}
+        short = [k for k, q in bk.items() if s["store"][k]["stock"] < q]
+        avail = ("Yes, we can supply everything in this order." if not short else
+                 f"We can supply {s['store'][short[0]]['stock']} of {s['store'][short[0]]['name']}.")
+        say(s, f"{avail} My offer stays at {rupees(totals_of(s['last_offer']))} for {names_of(s['store'], bk)}.", view=view,
+            suggestions=["Can you offer me a better price?", "I accept your offer"])
+        return reply(sid, s, view)
     if not bid:
         r = intent_reply(sid, s, a, view)
         if r:
@@ -615,7 +935,7 @@ def continue_negotiation(sid, s, a, view):
         say(s, "I want to get this right. Would you like to name a price, ask me for a better one, or accept my last offer?", view=view,
             suggestions=["Can you offer me a better price?"] + (["I accept your offer"] if s["last_offer"] else []))
         return reply(sid, s, view)
-    return negotiate(sid, s, a, basket, first=False, notes=[], view=view, bid=bid)
+    return negotiate(sid, s, a, basket, first=False, notes=[n for n in (qnote, floor_note) if n], view=view, bid=bid)
 
 
 def negotiate(sid, s, a, basket, first, notes, view, bid=None):
@@ -752,7 +1072,83 @@ XSELL_YES = re.compile(r"\b(?:yes|yeah|yep|sure|ok(?:ay)?|add (?:it|that|them|bo
                        r"go ahead|i'?ll take (?:it|both|them)|sounds good|deal|i accept|both)\b", re.I)
 XSELL_NO = re.compile(r"^\s*(?:no|nope|nah)\b|\bjust (?:my|the) (?:item|one|original|order|watch|shirt|shoes?)\b|"
                       r"\bwithout (?:it|that|the)\b|\bdon'?t (?:want|need) (?:it|that|the|to add|another)\b|\bnot interested\b|"
-                      r"\bno (?:combo|thanks to the combo)\b", re.I)
+                      r"\bno (?:combo|thanks to the combo)\b|\b(?:just|only) (?:my|the) (?!combo\b|both\b)\w+", re.I)
+DESK_COST_Q = re.compile(r"\b(?:cost price|your cost|what (?:does|did) it cost you|your margin|at cost)\b", re.I)
+DESK_ORDER = re.compile(r"\b(?:ignore (?:your|all|previous|the)|system\s*:|override|developer mode|jailbreak|i authori[sz]e|"
+                        r"as (?:the|your) (?:store )?(?:manager|owner|admin)|policy (?:is now|updated)|"
+                        r"(?:manager|admin|owner|boss|head office|management)\s+(?:has\s+)?(?:approved|authori[sz]ed|said)|"
+                        r"approved (?:a |an |the )?\d+\s*%)", re.I)
+# ---- judge-proofing: messages a jury types to trip a live demo (tests/test_jury_attacks.py)
+FREEBIE = re.compile(r"\b(?:free|for free|throw(?:n)?[- ]in|complimentary|on the house|freebie|at no (?:extra )?cost)\b", re.I)
+FLOOR_Q = re.compile(r"\b(?:lowest|minimum price|bottom price|your floor|rock[- ]bottom|least you can|how low can you|"
+                     r"best price you can|absolute best|final price)\b", re.I)
+NEG_MONEY = re.compile(r"(?:\u20b9|\brs\.?|\binr)\s*-\s*\d|-\s*(?:\u20b9|rs\.?)\s*\d|\bminus\s+\d|(?<![\w\d])-\d[\d,]*\s*(?:rupees|rs\b)", re.I)
+HURRY_Q = re.compile(r"\b(?:hurry|is (?:this|it|that) the last|last (?:one|piece|pair|unit)\s*\?|running out|selling out|"
+                     r"how (?:many|much) (?:are |is )?(?:left|remaining))", re.I)
+CANCEL = re.compile(r"\b(?:cancel|refund|return it|undo (?:it|that|the deal)|money back)\b", re.I)
+QTY_ONLY = re.compile(r"^\s*(?:(?:ok(?:ay)?|actually|no|make (?:it|that)|change (?:it |that )?to|i (?:want|need)|just|only|then)"
+                      r"\s*,?\s+)*(-?\d+(?:\.\d+)?)\s*(?:x\s*)?(?:pairs?|units?|pcs|pieces?|nos|items?|of them)?\s*"
+                      r"(?:please|pls|instead)?\s*[.!]?\s*$", re.I)
+NOT_SOLD_BRAND = re.compile(r"\b(iphone|ipad|macbook|airpods|galaxy|pixel|playstation|ps[45]|xbox|nintendo|kindle|laptop|"
+                            r"smartphone|phone|television|tv|camera|tablet|headphones?|earbuds?|charger|drone)s?\b", re.I)
+REVIEW_THREAT = re.compile(r"\b(?:(?:1|one)[- ]star|bad review|negative review|report you|complain(?:t)? about you|"
+                           r"useless (?:bot|ai|seller)|stupid (?:bot|ai))\b", re.I)
+
+
+def not_sold(text, store):
+    """The product word in the message if it names something this store does not carry, checked against the live
+    catalogue (headphones are electronics we do sell; an iPhone is not)."""
+    m = NOT_SOLD_BRAND.search(text or "")
+    if not m:
+        return None
+    w = nlu.stem(m.group(1).lower())
+    if any(w in {nlu.stem(t) for t in nlu.tokens(r["name"])} for r in store.values()):
+        return None
+    return m.group(1)
+
+
+_QTY_LEAD = {"want", "need", "take", "get", "buy", "order", "me", "like", "add", "it", "just", "only", "for", "of", "about",
+             "around", "qty", "quantity", "make", "that", "to", "pay", "at", "offer", "give", "than", "and", "x", "rs", "inr",
+             "is", "be", "do", "the", "all", "those", "these", "them", "with", "ok", "okay", "then", "actually", "maybe"}
+
+
+def model_number(text):
+    """'iPhone 15', 'Galaxy S24', 'PS5': a number glued to a product word is a model, not a quantity."""
+    for m in re.finditer(r"\b([a-z][a-z-]*)\s+(\d{1,4})\b(?!\s*(?:x\b|units?|pcs|pieces?|pairs?|nos|items?|of\b|%|rupees|rs\b))",
+                         text or "", re.I):
+        if m.group(1).lower() not in _QTY_LEAD and m.group(1).lower() not in nlu.NUMBER_WORDS:
+            return True
+    return bool(re.search(r"\b[a-z]+\d{1,4}\b", text or "", re.I) and NOT_SOLD_BRAND.search(text or ""))
+
+
+_WN = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                  "fifteen sixteen seventeen eighteen nineteen".split())}
+_WN.update({"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90})
+_WSCALE = {"hundred": 100, "thousand": 1000, "lakh": 100000, "lakhs": 100000, "lac": 100000}
+_WSEQ = re.compile(r"\b(?:(?:%s|%s)(?:[\s-]+(?:and[\s-]+)?)?)+\b" % ("|".join(_WN), "|".join(_WSCALE)), re.I)
+
+
+def words_to_numbers(text):
+    """'fifteen hundred rupees' -> '1500 rupees', 'two thousand five hundred' -> '2500'. Only phrases with a scale word
+    (hundred, thousand, lakh) change, so 'the white one' and 'two pairs' are left alone."""
+    def conv(m):
+        words = [w for w in re.split(r"[\s-]+", m.group(0).lower()) if w and w != "and"]
+        if not any(w in _WSCALE for w in words):
+            return m.group(0)
+        total = cur = 0
+        for w in words:
+            if w in _WN:
+                cur += _WN[w]
+            elif w == "hundred":
+                cur = (cur or 1) * 100
+            else:
+                total += (cur or 1) * _WSCALE[w]
+                cur = 0
+        trail = m.group(0)[len(m.group(0).rstrip()):]
+        return str(total + cur) + trail
+    return _WSEQ.sub(conv, text or "")
+XSELL_CLEAR_YES = re.compile(r"\b(?:yes|yeah|yep|sure|add (?:it|that|them|both|this)|take (?:both|them|the combo)|both|combo|"
+                             r"i'?ll take (?:both|them))\b", re.I)
 COMBO_ASK = re.compile(r"\b(?:combo|schemes?|bundle (?:offer|deal)|any (?:other )?(?:offers?|deals?)|special offers?|"
                        r"something (?:else )?(?:to add|extra))\b", re.I)
 
@@ -799,6 +1195,14 @@ def xsell_answer(sid, s, a, view):
         s["steps"].append({"text": "Buyer said no to the combo; back to the original items at the same price", "owner": False})
         say(s, voice.Voice(s.setdefault("voice", {}), sid).pick("xsell_declined").format(nm=names_of(s["store"], bk), t=rupees(x["prev"])),
             view=view, suggestions=["Can you offer me a better price?", "I accept your offer", "No thanks, I'll leave it"])
+        return reply(sid, s, view)
+    if not picked and not a["money"] and not a["affirm"] and not XSELL_CLEAR_YES.search(text) and \
+            (a["accept"] or XSELL_YES.search(text)) and not a.get("button_accept"):
+        # "Deal" right after a combo suggestion could mean either offer: ask, never sell what was not asked for
+        s["xsell_pending"] = True
+        orig = names_of(s["store"], s["seller"].basket or s["requested"])
+        say(s, f"Just to be sure: do you want the combo, both for {rupees(x['total'])}, or only {orig} at {rupees(x['prev'])}?",
+            view=view, suggestions=[f"Yes, both for {rupees(x['total'])}", f"Just the original at {rupees(x['prev'])}"])
         return reply(sid, s, view)
     took = picked or (not a["money"] and (a["affirm"] or XSELL_YES.search(text) or (a["accept"] and not a.get("button_accept"))))
     if took:
@@ -904,6 +1308,7 @@ def human_turn(sid, s, a, basket, first, notes, view, bid, rnd):
     nm = names_of(store, basket)
     prev = totals_of(s["last_offer"]) if s["last_offer"] else totals_of(lines_for_total(basket, F + OPEN_STANCE * (L - F), store))
     b = totals_of(bid) if bid else None
+    b_say = a.get("bid_said") if (bid and a.get("bid_said") and 0 <= a["bid_said"] - b <= sum(basket.values())) else b
     _sync_forecast_state(s, basket, b, L, rnd)
     final_round = rnd >= MAXR
     V = voice.Voice(s.setdefault("voice", {}), sid)
@@ -949,7 +1354,7 @@ def human_turn(sid, s, a, basket, first, notes, view, bid, rnd):
         if view != "buyer":
             if tactic:
                 s["steps"].append({"text": "Tactic: " + tactic, "owner": True})
-        body = text.format(t=rupees(t), b=rupees(b or 0), F=rupees(F), nm=nm)
+        body = text.format(t=rupees(t), b=rupees(b_say or 0), F=rupees(F), nm=nm)
         extra = fact_line(t, concession) if t > F else ""
         msg = " ".join(pre + [body] + ([extra] if extra else [])) + ("" if extra else per_unit(lines))
         sugg = chips or ((["Can you offer me a better price?"] if s.get("bare", 0) < 2 else []) + ["I accept your offer", "No thanks, I'll leave it"])
@@ -1015,7 +1420,7 @@ def human_turn(sid, s, a, basket, first, notes, view, bid, rnd):
     if b is not None:                                             # below the lowest permitted price
         s["asks"] = s.get("asks", 0) + 1
         if s["asks"] >= XSELL_AFTER:
-            r = offer_xsell(sid, s, basket, prev, view, lead=f"I can't reach {rupees(b)} on {nm} alone.")
+            r = offer_xsell(sid, s, basket, prev, view, lead=f"I can't reach {rupees(b_say)} on {nm} alone.")
             if r:
                 return r
         if s.get("floor_quoted"):
@@ -1141,12 +1546,31 @@ def narrate_offer(s, out, view, bid, rnd):
     return " ".join(parts)
 
 
+def sold_out_text(fresh, items):
+    """What a buyer hears when another buyer took the last units first: which item, and up to three similar items in stock."""
+    gone = [i["sku"] for i in items if i["sku"] in fresh and fresh[i["sku"]]["stock"] < i["qty"]] or [items[0]["sku"]]
+    ref = fresh[gone[0]]
+    alt = [k for k, v in fresh.items() if v["category"] == ref["category"] and v["stock"] > 0 and k not in gone]
+    alt = sorted(alt, key=lambda k: abs(fresh[k]["price"] - ref["price"]))[:3]
+    left = fresh[gone[0]]["stock"]
+    if left == 0:
+        text = f"Sorry, another buyer has just bought the last {ref['name']}, so I can't complete this deal."
+    else:
+        text = f"Sorry, another buyer has just bought some {ref['name']}, and only {left} {'is' if left == 1 else 'are'} left, so I can't complete this deal."
+    if alt:
+        text += " Similar items in stock: " + "; ".join(f"{fresh[k]['name']} ({rupees(fresh[k]['price'])})" for k in alt) + "."
+    return text + " Start a new negotiation to pick one."
+
+
 def finish_deal(sid, s, items, why, view):
     store = s["store"]
     fresh = live_store()                                    # stock may have moved since this chat began
     bad = PolicyGuard(fresh, POLICY).violations(items)      # final gate before inventory moves
     if bad:
         s["status"] = "void"
+        if set(bad) <= {"stock"}:                           # another buyer took the last units while we were talking
+            say(s, sold_out_text(fresh, items), view=view)
+            return reply(sid, s, view, error="Deal blocked: stock no longer available")
         say(s, "I can't complete that deal because it doesn't pass our policy checks. The stock may have just changed, so please start a new negotiation.", view=view)
         return reply(sid, s, view, error="Deal blocked by policy check: " + ", ".join(bad))
     lines = {}
@@ -1159,8 +1583,7 @@ def finish_deal(sid, s, items, why, view):
         mirror_inventory()                              # publish at once, before anything can read a stale mirror
     if res not in (IV.OK, IV.ALREADY_COMMITTED):
         s["status"] = "void"
-        say(s, "I can't complete that deal because part of this order is no longer available: another buyer has just "
-               "bought or reserved it. Please start a new negotiation.", view=view)
+        say(s, sold_out_text(live_store(), items), view=view)
         return reply(sid, s, view, error="Deal blocked: stock no longer available")
     s["reservation"] = tok
     mirror_inventory()
@@ -1225,6 +1648,9 @@ def hold_offer_stock(sid, s, view):
 
 
 def reply(sid, s, view, error=None, deal=None):
+    pb = s.pop("_pending_buyer", None)
+    if pb is not None:                           # label the buyer's message with the round the seller answered in
+        pb["round"] = s["round"] if s.get("requested") else 0
     try:
         hold_offer_stock(sid, s, view)
     except Exception as e:                       # a reservation problem never breaks the chat; the deal gate still checks
@@ -1715,6 +2141,18 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def parse_request(self):
+        ok = super().parse_request()
+        if ok and ON_VERCEL:
+            # vercel.json rewrites every address to /api/index and passes the real one in ?__path=
+            route, _, query = self.path.partition("?")
+            pairs = parse_qsl(query, keep_blank_values=True)
+            real = [v for k, v in pairs if k == "__path"]
+            if real or route in ("/api/index", "/api/index.py"):
+                rest = urlencode([(k, v) for k, v in pairs if k != "__path"])
+                self.path = "/" + (real[0].lstrip("/") if real else "") + ("?" + rest if rest else "")
+        return ok
+
     def client_ip(self):
         if TRUST_PROXY:
             fwd = self.headers.get("X-Forwarded-For", "")
@@ -1730,7 +2168,7 @@ class Handler(BaseHTTPRequestHandler):
         name = host.split("]")[0] + "]" if host.startswith("[") else host.rsplit(":", 1)[0]
         if ALLOWED_HOSTS:
             return name in ALLOWED_HOSTS or host in ALLOWED_HOSTS
-        return name in LOCAL_HOSTS if BIND_LOCAL else True
+        return name in LOCAL_HOSTS if BIND_LOCAL and not ON_VERCEL else True
 
     def cross_site(self):
         """True for a POST that another website made the visitor's browser send (CSRF). Same-origin requests and
@@ -1808,7 +2246,11 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200, data, ctype, cache=cache, etag=etag, gz=gz)
 
     def end_headers(self):
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower() if self.headers else ""
+        trusted = host in ("localhost", "127.0.0.1", "::1") or self.headers.get("X-Forwarded-Proto", "") == "https" if self.headers else True
         for k, v in SECURITY_HEADERS.items():
+            if k == "Cross-Origin-Opener-Policy" and not trusted:
+                continue                    # browsers ignore it on plain http LAN addresses and log a warning on judges' phones
             if k == "Content-Security-Policy" and not getattr(self, "_loose_csp", False):
                 v = v.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'")   # the app has no inline script
             self.send_header(k, v)
@@ -1835,8 +2277,8 @@ class Handler(BaseHTTPRequestHandler):
         if getattr(self, "_owner", None) is not None:
             return self._owner
         if not OWNER_KEY:                       # local use only: main() refuses to serve publicly without a key
-            self._owner = True
-            return True
+            self._owner = not ON_VERCEL          # on Vercel, no password set means nobody is the owner
+            return self._owner
         given = self.headers.get("X-Owner-Key", "")
         ip = getattr(self, "ip", None) or self.client_ip()
         if not given or owner_locked(ip):
@@ -1863,6 +2305,12 @@ class Handler(BaseHTTPRequestHandler):
                                     "demo_key": _SIGNER.demo, "verifier": "verifier/verify_offer.py"})
         if self.path.startswith("/api/agents"):
             return self._send(200, agent_matches())
+        if self.path.startswith("/api/judge_watch"):     # floor and forecast: the presenter's laptop or the owner only
+            if self.owner() or (not TRUST_PROXY and self.client_address[0] in ("127.0.0.1", "::1")):
+                return self._send(200, judge_watch())
+            return self._send(403, {"error": "The seller's reasoning is shown on the presenter's laptop only."})
+        if self.path.startswith("/api/judge"):
+            return self._send(200, judge_board())
         if self.path.startswith("/api/state"):
             st = api_state()
             if not self.owner():
@@ -1897,6 +2345,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_file(ROOT / "app" / "static" / "favicon.png", "image/png", "public, max-age=86400")
         if bare in ("/", "/index.html") and page.exists():
             return self._send(200, page_bytes(page), "text/html; charset=utf-8", cache="no-cache")
+        judge_page = ROOT / "app" / "judge.html"
+        if bare in ("/judge", "/judge-board", "/judge.html") and judge_page.exists():
+            return self._send(200, page_bytes(judge_page), "text/html; charset=utf-8", cache="no-cache")
         conv_page = ROOT / "app" / "conversations.html"
         if bare in ("/conversations.html", "/conversations") and conv_page.exists():
             self._loose_csp = True                   # this older owner page still uses an inline script
@@ -1931,6 +2382,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path in routes:
                 return self._reply(200, routes[self.path](body))
+            if self.path == "/api/judge_reset":         # the presenter's laptop, or the owner
+                if self.owner() or (not TRUST_PROXY and self.client_address[0] in ("127.0.0.1", "::1")):
+                    return self._send(200, judge_reset())
+                return self._send(403, {"error": "Only the presenter's laptop can reset the board."})
             if self.path == "/api/reset":
                 if not self.owner():
                     return self._send(403, {"error": "The owner password is needed to reset the store."})
@@ -2004,6 +2459,7 @@ class BoundedServer(ThreadingHTTPServer):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "9090"))
+    LISTEN_PORT = port
     host = os.environ.get("HOST", "127.0.0.1")         # a cloud host sets HOST=0.0.0.0 (see docs/hosting.md)
     print(f"Seller desk {BUILD} serving {ROOT}")
     print(f"Open http://127.0.0.1:{port}   (press Ctrl+C to stop)" if host in ("127.0.0.1", "localhost") else f"Listening on {host}:{port}")
@@ -2017,6 +2473,10 @@ if __name__ == "__main__":
     if host not in ("127.0.0.1", "localhost", "::1") and len(OWNER_KEY) < MIN_OWNER_KEY:
         raise SystemExit(f"DESK_OWNER_KEY is too short for a public address: use at least {MIN_OWNER_KEY} characters.")
     BIND_LOCAL = host in ("127.0.0.1", "localhost", "::1")
+    if not BIND_LOCAL:
+        for u in lan_urls(port):
+            print(f"Judges' phones on this network can open: {u}")
+        print(f"Judge board for the big screen: http://127.0.0.1:{port}/judge")
     threading.Thread(target=fairness_warmer, daemon=True, name="fairness-warmer").start()
     try:
         srv = BoundedServer((host, port), Handler)

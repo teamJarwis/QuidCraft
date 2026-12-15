@@ -1,0 +1,88 @@
+/* QuidCraft voice mode: a full-screen talking orb (Siri / Jarvis style). Loaded after the site's own styles;
+   everything is scoped under .jv-* so nothing else on the page changes. */
+.jv-launch{position:fixed;right:22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;
+  border-radius:999px;border:1px solid rgba(190,255,90,.35);background:rgba(10,12,10,.82);color:#eaffd0;font:600 14px/1 system-ui,sans-serif;
+  cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 0 rgba(190,255,90,.4);transition:transform .2s,box-shadow .2s}
+.jv-launch:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 6px rgba(190,255,90,.12)}
+.jv-launch:focus-visible{outline:2px solid #c6ff5a;outline-offset:3px}
+.jv-mini{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4ffd9 0,#c6ff5a 30%,#2fd3a0 62%,#1b5cff 100%);
+  animation:jvBreath 3.2s ease-in-out infinite}
+@keyframes jvBreath{50%{transform:scale(1.1);filter:hue-rotate(18deg)}}
+
+.jv-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(1200px 700px at 50% 42%,rgba(40,70,30,.55),rgba(3,4,3,.96) 70%);backdrop-filter:blur(14px);
+  color:#f2ffe6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;opacity:0;transition:opacity .25s}
+.jv-overlay.on{opacity:1}
+.jv-top{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.jv-mode{display:flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;background:rgba(255,255,255,.04)}
+.jv-mode button{border:0;background:none;color:#cfe6c0;font:600 13px system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.jv-mode button.on{background:#c6ff5a;color:#0b1206}
+.jv-close{position:absolute;top:14px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.05);color:#fff;font-size:20px;cursor:pointer}
+.jv-orbwrap{position:relative;width:min(300px,62vw);height:min(300px,62vw);cursor:pointer;border:0;background:none;padding:0}
+.jv-orbwrap canvas{width:100%;height:100%;display:block}
+.jv-orbwrap:focus-visible{outline:2px solid #c6ff5a;outline-offset:6px;border-radius:50%}
+.jv-state{font:600 15px system-ui,sans-serif;letter-spacing:.02em;color:#c6ff5a;min-height:20px;display:flex;align-items:center;gap:8px}
+.jv-state i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.jv-state.listen{color:#5ad8ff}.jv-state.think{color:#ffd65a}.jv-state.idle{color:#9fb393}
+.jv-cap{max-width:min(760px,90vw);min-height:3.4em;text-align:center;font:600 clamp(19px,2.6vw,27px)/1.35 system-ui,sans-serif;
+  text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.jv-you{max-width:min(700px,88vw);min-height:1.4em;text-align:center;color:#a9c79a;font:500 16px/1.4 system-ui,sans-serif;font-style:italic}
+.jv-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(760px,92vw)}
+.jv-chips button{border:1px solid rgba(198,255,90,.35);background:rgba(198,255,90,.08);color:#eaffd0;border-radius:999px;padding:8px 14px;
+  font:600 13px system-ui,sans-serif;cursor:pointer}
+.jv-chips button:hover{background:rgba(198,255,90,.18)}
+.jv-type{display:flex;gap:8px;width:min(520px,90vw)}
+.jv-type input{flex:1;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#fff;
+  font:500 15px system-ui,sans-serif}
+.jv-type button{padding:0 16px;border-radius:12px;border:0;background:#c6ff5a;color:#0b1206;font:700 14px system-ui,sans-serif;cursor:pointer}
+.jv-hint{position:absolute;bottom:16px;color:#7f9673;font:500 12.5px system-ui,sans-serif;text-align:center;padding:0 16px}
+.jv-done{position:absolute;top:9%;padding:14px 22px;border-radius:16px;background:rgba(255,255,255,.95);color:#10220a;
+  font:700 16px system-ui,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.5);
+  animation:jvPop .5s cubic-bezier(.2,1.4,.4,1)}
+.jv-done b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2f7cff;color:#fff}
+@keyframes jvPop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.jv-mini{animation:none}.jv-done{animation:none}}
+body.intro-on .jv-launch{display:none}
+/* bigger, easier-to-spot launcher (v2.1) */
+.jv-launch{right:26px;bottom:26px;gap:12px;padding:12px 24px 12px 12px;font-size:17px;border-width:2px;
+  border-color:rgba(198,255,90,.6);animation:jvCall 2.6s ease-out infinite}
+.jv-launch .jv-mini{width:44px;height:44px}
+.jv-launch::after{content:"🎙";font-size:18px;margin-left:2px}
+@keyframes jvCall{0%{box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 0 rgba(198,255,90,.55)}
+  70%{box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 18px rgba(198,255,90,0)}100%{box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 0 0 rgba(198,255,90,0)}}
+@media (prefers-reduced-motion:reduce){.jv-launch{animation:none}}
+/* keep the launcher off the page's own controls: room to scroll past it, and a round orb on small screens */
+body[data-page="negotiate"] #view{padding-bottom:96px}
+@media (max-width:760px){
+  .jv-launch{right:14px;bottom:14px;padding:6px;gap:0}
+  .jv-launch>span:not(.jv-mini),.jv-launch::after{display:none}
+  .jv-launch .jv-mini{width:46px;height:46px}
+  body[data-page="negotiate"] #view{padding-bottom:84px}
+}
+/* hover states: keep voice-mode buttons dark (the site-wide button hover would paint them white) */
+.jv-launch:hover:not(:disabled){background:rgba(24,32,14,.94);color:#f4ffe0;border-color:#c6ff5a}
+.jv-launch:active:not(:disabled){transform:translateY(0) scale(.98)}
+.jv-close{display:grid;place-items:center;line-height:1;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.jv-close:hover:not(:disabled){background:rgba(198,255,90,.16);border-color:rgba(198,255,90,.7);color:#c6ff5a;transform:rotate(90deg)}
+.jv-close:focus-visible{outline:2px solid #c6ff5a;outline-offset:3px}
+.jv-orbwrap:hover:not(:disabled){background:none}
+.jv-mode button{transition:background .18s,color .18s}
+.jv-mode button:not(.on):hover:not(:disabled){background:rgba(198,255,90,.14);color:#eaffd0}
+.jv-mode button.on:hover:not(:disabled){background:#d4ff6e;color:#0b1206}
+.jv-type button:hover:not(:disabled){background:#d4ff6e;color:#0b1206}
+/* keep the Motion toggle beside the voice launcher instead of hidden behind it */
+#motionbtn{right:292px!important;bottom:42px!important}
+@media (max-width:1100px){#motionbtn{right:290px!important;bottom:36px!important}}
+@media (max-width:760px){#motionbtn{right:82px!important;bottom:21px!important}}
+/* room at the end of each scrolling pane so the launcher never hides the last rows */
+#view aside.side.qc-scroll{padding-bottom:104px!important}
+/* "Interrupt by voice" switch under the type box */
+.jv-foot{position:absolute;bottom:14px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.jv-foot .jv-hint{position:static;margin:0}
+.jv-barge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+  color:#cfe6c0;font:600 13px system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.jv-barge i{width:8px;height:8px;border-radius:50%;background:#6b7064}
+.jv-barge[aria-pressed="true"] i{background:#c6ff5a;box-shadow:0 0 8px rgba(198,255,90,.7)}
+.jv-barge:hover:not(:disabled){background:rgba(198,255,90,.14);border-color:rgba(198,255,90,.6);color:#eaffd0}
+.jv-barge:focus-visible{outline:2px solid #c6ff5a;outline-offset:3px}

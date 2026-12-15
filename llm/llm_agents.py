@@ -314,7 +314,7 @@ _REAL_HTTPS = _https
 
 def transport_is_live():
     """True only when model calls go over the real HTTPS transport. Offline rehearsals replace _https with a scripted
-    fake; their reports record transport "mock" and research/v523/model_arena.py never counts them as live results."""
+    fake; their reports record transport "mock" and are never counted as live results."""
     return _https is _REAL_HTTPS
 
 def seller_prompt(snapshot):

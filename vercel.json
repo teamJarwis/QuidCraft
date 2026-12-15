@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/index.py": { "excludeFiles": "{tests/**,reports/**,research/**,llm/**,docs/**}" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index?__path=$1" }]
+}

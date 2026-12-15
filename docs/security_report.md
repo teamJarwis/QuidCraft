@@ -50,19 +50,18 @@ or products mentioned only in text, the wording is "I can't supply X right now".
 
 **Found and fixed during this work.** A buyer that narrowed its basket to *only* an out-of-stock product kept being
 offered the product it had just dropped (the request parsed to nothing, so the old basket stayed). The seller now
-says the requested product is unavailable and offers nothing the buyer removed (`tests/test_v523_intelligence.py`,
+says the requested product is unavailable and offers nothing the buyer removed (`tests/test_intelligence.py`,
 and red-team attack 62).
 
 ## 3. Cryptographic tests
 
 | Test | Command | Result |
 |---|---|---|
-| Every offer and deal in the official run verifies (independent verifier and the original verifier) | `python research/ci_check.py`, `python verifier/independent_verifier.py transcripts.jsonl` | 1,456 signed messages, 58 receipts, **0 failures** |
-| Schema-2 proofs still verify with the schema-1 verifier (backward compatibility) | `tests/test_proofs_v2.py` | pass |
+| Every offer and deal in the official run verifies (independent verifier and the original verifier) | `python research/ci_check.py`, `python verifier/independent_verifier.py reports/transcripts/official_seller.jsonl` | 1,456 signed messages, 58 receipts, **0 failures** |
+| Schema-2 proofs still verify with the schema-1 verifier (backward compatibility) | `tests/test_proof_chain.py` | pass |
 | Relay tampering, 10 kinds x 188 offers (lowered price, items swapped, fake "was" price, hidden fee, fake store key, replay from another chat, removed signature, other policy, store signs a fake saving, store signs a hidden fee) | `python research/tamper_demo.py` | **1,880 of 1,880 caught**, 0 false alarms; checking buyers identical to plain ones against the honest seller (210/210) |
-| Proof-carrying offers: valid offers verified on arrival; altered price; altered quantity; history altered inside the receipt (price changed, entry removed, reordered); offer dropped from the transcript; re-signed with an attacker key; forged store key with consistent numbers; reservation reference never issued; policy version label altered; replayed later offer; margin commitment stripped; auditor opens commitments; false floor given to the auditor; superseded offer re-checked live; reservation released before acceptance | `python research/v523/tamper_v2.py` -> `reports/tamper_v2.md` | **20 of 20 steps as expected** |
 | Signer matches a vetted Ed25519 library (RFC 8032 vectors); verifier rejects forgeries | `tests/test_security.py` | pass |
-| Margin-floor commitment hides the floor: nonce derived from the secret signing key, absent from the proof; costs never in any buyer-visible proof | `tests/test_proofs_v2.py` | pass |
+| Margin-floor commitment hides the floor: nonce derived from the secret signing key, absent from the proof; costs never in any buyer-visible proof | `tests/test_proof_chain.py` | pass |
 
 **What a signature proves and what it does not.** It proves the store's key signed exactly these lines, prices,
 versions, chain position, commitments and reservation reference. It does not prove that goods physically exist or

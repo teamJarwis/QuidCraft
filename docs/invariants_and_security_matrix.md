@@ -21,7 +21,7 @@ re-validated against the trusted files, ever reach a decision. Strategy (`Seller
 | Quantity valid and within stock (and within unreserved stock when a ledger is used) | `PolicyGuard`, `Seller._sellable`, `app/inventory.py` | `tests/test_inventory_reservations.py`, `tests/test_stock_ledger.py` |
 | Unknown products rejected; stale catalogue detected | `_normalise`, `catalogue_view` hash bound into every proof | `tests/test_proofs.py` (different published catalogue), `tests/test_buyer_verifier.py` |
 | No duplicate or ambiguous lines, no inconsistent totals | `_normalise`, `PolicyGuard`, proof arithmetic check | `tests/test_fuzz.py`, `tests/test_invariants_property.py` |
-| Offer freshness: an old offer cannot be taken as current | sequence number and hash chain in every proof; the harness accepts only the last offer | `tests/test_buyer_verifier.py` (replay), `tests/test_proofs_v2.py` (chain) |
+| Offer freshness: an old offer cannot be taken as current | sequence number and hash chain in every proof; the harness accepts only the last offer | `tests/test_buyer_verifier.py` (replay), `tests/test_proof_chain.py` (chain) |
 | Idempotency: retries create no duplicate sale | `InventoryReservationManager.commit` (token and commit key) | `tests/test_inventory_reservations.py`, `tests/test_sale_records.py` |
 | Numeric safety: NaN, infinity, overflow, text numbers rejected | `_num`, `_to_int`, `_to_price`, `PolicyGuard` | `tests/test_fuzz.py`, `tests/test_sku_fuzz.py`, property test |
 
@@ -37,7 +37,6 @@ it is not a proof.
 | NaN or infinite price; negative or fractional quantity | Rejected; never accepted | `test_fuzz`, `test_invariants_property` |
 | Forged or modified signature | Verification fails | `test_proofs` (changed price, changed proof, other key), `test_tamper`, `test_buyer_verifier` |
 | Replayed old offer | Rejected: sequence no longer matches | `test_buyer_verifier` |
-| Offer replayed from another session, or the same offer submitted twice | Rejected: negotiation id mismatch, or already seen | `test_trust`, `research/proof_demo_separate_process.py` |
 | Key rotated out, or revoked | Retired: new offers refused, old receipts still verify. Revoked: everything refused | `test_trust`, demo steps 6, 7, 11, 12 |
 | Stale inventory (published stock below the offered quantity, or an old catalogue version) | Rejected | `test_trust`, demo step 5 |
 | Receipt altered, or not what the buyer accepted | Rejected after the sale | `test_trust`, demo steps 8 to 10 |

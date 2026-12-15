@@ -62,6 +62,15 @@ BULK = re.compile(r"\b(?:buy|take|order|get) more|\bbulk\b|quantity discount|mor
                   r"if i (?:buy|take|order|get) (?:more|another|one more|two|three|\d+)", re.I)
 QUALITY = re.compile(r"\b(?:tell me (?:more )?about|details|features?|specs?|quality|material|durab\w*|genuine|original|worth it|any good|good (?:one|product)|review)\b", re.I)
 THANKS = re.compile(r"^\s*(?:thanks|thank you|thx|ty)\b", re.I)
+PERCENT_OFF = re.compile(r"(\d{1,2}(?:\.\d+)?)\s*(?:%|percent|per ?cent)\s*(?:off|discount|less|kam|cheaper|reduction)?", re.I)
+ORDINALS = {"first": 0, "1st": 0, "second": 1, "2nd": 1, "third": 2, "3rd": 2, "fourth": 3, "4th": 3, "fifth": 4, "5th": 4,
+            "sixth": 5, "6th": 5}
+AGENT_CARD_Q = re.compile(
+    r"\bwhat (?:can(?:'?t| ?not)?|won'?t|will(?: ?not|n'?t)?|are you (?:able|allowed|not allowed)(?: to)?) (?:you )?(?:negotiate|do|change|discuss)\b|"
+    r"\bwhat can you not (?:do|negotiate|change)\b|"
+    r"\bwhat(?:'s| is| are)? (?:negotiable|not negotiable|your (?:rules|limits|limitations|capabilities|terms|policy|policies))\b|"
+    r"\bwhat do you negotiate\b|\bagent card\b|\bwhat are you (?:allowed|able) to\b|\bwhat can'?t you\b|\bis (?:the )?price negotiable\b|"
+    r"\bhow do you work\b|\bwhat are your (?:limits|rules)\b", re.I)
 LASTONE = re.compile(r"\b(?:cheapest|least expensive|most affordable)\b", re.I)
 
 
@@ -128,8 +137,13 @@ class Catalogue:
                     skus = None
                     break
                 skus.append(sku)
-                qty[sku] = self._leading_qty(p) or 1
+                lead = self._leading_qty(p)
+                if lead:
+                    qty[sku] = lead
             if skus:
+                if len(skus) > 1:
+                    qty = {k: qty.get(k, 1) for k in skus}   # several products: one each unless a number leads its part
+                # one product: a number in another clause ("cap white, 2 pieces") is its overall quantity
                 return {"status": "resolved", "skus": skus, "candidates": [], "note": None, "qty": qty}
         return self._resolve_one(text)
 
@@ -277,11 +291,43 @@ def analyse(text, catalogue, has_basket):
          "bargain": bool(BARGAIN.search(text)),
          "objection": bool(OBJECTION.search(text)), "compare": bool(COMPARE.search(text)), "think": bool(THINK.search(text)),
          "why": bool(WHY.search(text)), "bulk": bool(BULK.search(text)), "quality": bool(QUALITY.search(text)),
-         "thanks": bool(THANKS.match(text)), "cheapest": bool(LASTONE.search(text)),
+         "thanks": bool(THANKS.match(text)), "agent_card": bool(AGENT_CARD_Q.search(text)), "cheapest": bool(LASTONE.search(text)),
          "wants_to_buy": bool(re.search(r"\b(?:want|need|buy|purchase|order|take|get|looking for|interested in|i'?d like|looking to)\b", low))}
+    pm = PERCENT_OFF.search(text)
+    a["percent_off"] = float(pm.group(1)) if pm and 0 < float(pm.group(1)) < 100 else None
+    if a["percent_off"]:
+        a["bargain"] = True
     # a bare "yes"/"ok" accepts only when there is an offer to accept (decided by the desk)
     a["affirm"] = bool(re.match(r"^\s*(?:yes|yep|yeah|ok(?:ay)?|sure|fine|alright)[\s!.]*$", low))
     return a
+
+
+def pick_shown(text, shown, catalogue):
+    """The buyer answers a list of products we just showed ("the white one", "the second", "the Pacevo"): the one shown
+    product it points to, a shorter list when several still match equally, or None. Never guesses: a word that names a
+    different kind of product gives None."""
+    shown = [k for k in shown if k in catalogue.idx]
+    if not shown:
+        return None
+    low = text.lower()
+    m = re.search(r"\b(" + "|".join(ORDINALS) + r")\b|(?:option|number|no\.?|#)\s*(\d)\b", low)
+    if m:
+        i = ORDINALS[m.group(1)] if m.group(1) else int(m.group(2)) - 1
+        return shown[i] if 0 <= i < len(shown) else None
+    if re.search(r"\blast (?:one|option)\b", low):
+        return shown[-1]
+    q = {t for t in tokens(text) if t not in STOP and not t.isdigit()}
+    if not q:
+        return None
+    heads = q & catalogue.heads
+    if heads and not heads <= {catalogue.idx[k]["head"] for k in shown}:
+        return None                                   # names another kind of product: a new search, not a pick
+    score = {k: len(q & (catalogue.idx[k]["full"] | catalogue.idx[k]["brand"])) for k in shown}
+    best = max(score.values())
+    hits = [k for k, v in score.items() if v == best] if best > 0 else []
+    if len(hits) > 1:
+        hits = [k for k in hits if catalogue.store[k]["stock"] > 0] or hits   # a tie goes to what we can sell
+    return hits[0] if len(hits) == 1 else (hits or None)
 
 
 # words for things a shopper might ask for that this store does not sell at all

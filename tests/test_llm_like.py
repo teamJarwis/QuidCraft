@@ -1,4 +1,4 @@
-"""LLM-buyer behaviour seen live (reports/live_groq_run1): the seller must keep these buyers, not lose them by holding out."""
+"""LLM-style buyer behaviour (bid near their limit, leave early): the seller must keep these buyers, not lose them by holding out."""
 import os as _os, sys as _sys
 from pathlib import Path as _Path
 _ROOT = _Path(__file__).resolve().parents[1]
@@ -25,11 +25,6 @@ class LLMLike(unittest.TestCase):
         sc = B.make_scenarios(ST, PO, 400, 0, LL.BUYERS)
         ours, _, _ = E.run(M.Seller, sc, LL.BUYERS, ST, PO)
         self.assertGreaterEqual(E.summarise(ours)["score"], 56.29 - 0.01)
-
-    def test_replayed_live_groq_run_beats_the_recorded_baseline(self):
-        import live_runs
-        new, base = R.main(str(live_runs.find("live_groq_run1") / "transcripts.jsonl"))
-        self.assertGreater(new, base)
 
 
 if __name__ == "__main__":

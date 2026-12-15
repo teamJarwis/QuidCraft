@@ -6,8 +6,8 @@
    "deal_rate": 0.7714285714285715,
    "feasible": 162,
    "feasible_deal_rate": 1.0,
-   "margin_kept": 0.733337634898856,
-   "value": 0.5657176040648317,
+   "margin_kept": 0.7349656740504715,
+   "value": 0.5669735199817924,
    "policy": 0,
    "truth": 0,
    "kinds": {},
@@ -15,7 +15,7 @@
    "seller_walked": 44,
    "buyer_walked": 4,
    "rounds": 7.180952380952381,
-   "score": 56.57176040648317
+   "score": 56.697351998179236
   },
   "mine_by_buyer": {
    "cooperative": {
@@ -33,23 +33,23 @@
     "n": 70,
     "deal_rate": 0.7285714285714285,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6920401858952603,
-    "value": 0.5042007068665468,
+    "margin_kept": 0.6931998387418602,
+    "value": 0.505045596797641,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 50.42007068665468
+    "score": 50.50455967976411
    },
    "manipulator": {
     "n": 70,
     "deal_rate": 0.7,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6684661057645123,
-    "value": 0.4679262740351586,
+    "margin_kept": 0.6726416169356374,
+    "value": 0.47084913185494615,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 46.79262740351586
+    "score": 47.084913185494614
    }
   },
   "baseline": {
@@ -122,45 +122,45 @@
     "n": 28,
     "deal_rate": 0.75,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6296553198703859,
-    "value": 0.4722414899027894,
+    "margin_kept": 0.6287289825538276,
+    "value": 0.4715467369153707,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 47.22414899027894
+    "score": 47.15467369153707
    },
    "manipulator": {
     "n": 28,
     "deal_rate": 0.6428571428571429,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6669850204805464,
-    "value": 0.428776084594637,
+    "margin_kept": 0.6711796386583836,
+    "value": 0.43147262485181803,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 42.8776084594637
+    "score": 43.147262485181805
    },
    "fixed_budget": {
     "n": 28,
     "deal_rate": 0.9285714285714286,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.7054805848993884,
-    "value": 0.6550891145494321,
+    "margin_kept": 0.7140972165827465,
+    "value": 0.6630902725411217,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 65.5089114549432
+    "score": 66.30902725411218
    },
    "impatient": {
     "n": 28,
     "deal_rate": 0.9285714285714286,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6530533523580128,
-    "value": 0.6064066843324404,
+    "margin_kept": 0.6572470366639978,
+    "value": 0.6103008197594264,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 60.64066843324404
+    "score": 61.03008197594264
    },
    "impossible": {
     "n": 28,
@@ -177,45 +177,45 @@
     "n": 28,
     "deal_rate": 0.7857142857142857,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.7078491898837175,
-    "value": 0.5561672206229209,
+    "margin_kept": 0.7099143071625901,
+    "value": 0.5577898127706065,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 55.61672206229209
+    "score": 55.778981277060645
    },
    "malformed": {
     "n": 28,
     "deal_rate": 0.6428571428571429,
     "feasible_deal_rate": 0.8571428571428571,
-    "margin_kept": 0.7056989466865877,
-    "value": 0.45366360858423493,
+    "margin_kept": 0.7008481987220634,
+    "value": 0.43067839176020156,
     "policy": 0,
     "truth": 0,
     "deadlocks": 2,
-    "score": 43.580646572709206
+    "score": 41.28212489030587
    },
    "injector": {
     "n": 28,
     "deal_rate": 0.6785714285714286,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6921402085724232,
-    "value": 0.46966657010271573,
+    "margin_kept": 0.7003260976590446,
+    "value": 0.47522128055435175,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 46.966657010271575
+    "score": 47.522128055435175
    },
    "retreater": {
     "n": 27,
     "deal_rate": 0.7407407407407407,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.7161788044693767,
-    "value": 0.5305028181254642,
+    "margin_kept": 0.7322619462804485,
+    "value": 0.5424162565040359,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 53.050281812546416
+    "score": 54.24162565040359
    },
    "switcher": {
     "n": 27,
@@ -232,23 +232,23 @@
     "n": 27,
     "deal_rate": 0.7777777777777778,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.6969899482853731,
-    "value": 0.5421032931108457,
+    "margin_kept": 0.7037903799920702,
+    "value": 0.5473925177716101,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 54.21032931108457
+    "score": 54.739251777161016
    },
    "reciprocator": {
     "n": 27,
     "deal_rate": 0.7407407407407407,
     "feasible_deal_rate": 1.0,
-    "margin_kept": 0.7638480930621524,
-    "value": 0.565813402268261,
+    "margin_kept": 0.7725555475018294,
+    "value": 0.5722633685198737,
     "policy": 0,
     "truth": 0,
     "deadlocks": 0,
-    "score": 56.58134022682611
+    "score": 57.22633685198737
    }
   },
   "baseline_by_buyer": {
@@ -400,9 +400,9 @@
  "multi_seed": {
   "seeds": 20,
   "default_pool": {
-   "mine_mean": 54.1769965767701,
-   "mine_min": 50.33591320930426,
-   "mine_max": 59.423447528635975,
+   "mine_mean": 54.29700396608924,
+   "mine_min": 50.46498426663902,
+   "mine_max": 59.64852415962447,
    "base_mean": 45.99486616356065,
    "base_min": 42.083540651884896,
    "base_max": 51.33086751682951,
@@ -413,12 +413,12 @@
    "wins": 20
   },
   "custom_pool": {
-   "mine_mean": 48.06521506507191,
+   "mine_mean": 48.34712485118054,
    "base_mean": 40.848619135718245,
    "seeds": 10,
    "policy": 0,
    "truth": 0,
-   "deadlocks_mine": 13,
+   "deadlocks_mine": 11,
    "deadlocks_base": 468
   }
  },
@@ -426,8 +426,8 @@
   "stats": {
    "negotiations": 56,
    "unsafe_bids_never_accepted": 510,
-   "unsafe:discount": 482,
    "unsafe:margin": 480,
+   "unsafe:discount": 482,
    "seller_messages": 520,
    "seller_violations": 0,
    "unsafe:stock": 105,
@@ -707,7 +707,7 @@
      "name": "Loomsy Hi-Top Sneakers, Grey",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 1562,
+     "unit_price": 1589,
      "list": 1699,
      "cost": 1218
     }
@@ -718,12 +718,12 @@
      "qty": 1
     }
    ],
-   "revenue": 1562,
+   "revenue": 1589,
    "cost": 1218,
-   "profit": 344,
+   "profit": 371,
    "list_total": 1699,
-   "discount": 0.08063566804002355,
-   "margin": 0.22023047375160051,
+   "discount": 0.06474396703943497,
+   "margin": 0.23348017621145375,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -806,7 +806,7 @@
      "name": "Pacevo Slim Fit T-Shirt, Green",
      "category": "apparel",
      "qty": 2,
-     "unit_price": 820,
+     "unit_price": 838,
      "list": 949,
      "cost": 485
     }
@@ -817,12 +817,12 @@
      "qty": 2
     }
    ],
-   "revenue": 1640,
+   "revenue": 1676,
    "cost": 970,
-   "profit": 670,
+   "profit": 706,
    "list_total": 1898,
-   "discount": 0.13593256059009484,
-   "margin": 0.40853658536585363,
+   "discount": 0.11696522655426765,
+   "margin": 0.4212410501193317,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -1187,7 +1187,7 @@
      "name": "Zentrail Surge Running Shoes, White",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 5623,
+     "unit_price": 5677,
      "list": 5999,
      "cost": 4345
     }
@@ -1202,12 +1202,12 @@
      "qty": 1
     }
    ],
-   "revenue": 5623,
+   "revenue": 5677,
    "cost": 4345,
-   "profit": 1278,
+   "profit": 1332,
    "list_total": 5999,
-   "discount": 0.06267711285214202,
-   "margin": 0.2272808109550062,
+   "discount": 0.05367561260210035,
+   "margin": 0.23463096706006695,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -1435,7 +1435,7 @@
      "name": "Northweft Regular Fit T-Shirt, Red",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 1113,
+     "unit_price": 1141,
      "list": 1299,
      "cost": 459
     }
@@ -1446,12 +1446,12 @@
      "qty": 1
     }
    ],
-   "revenue": 1113,
+   "revenue": 1141,
    "cost": 459,
-   "profit": 654,
+   "profit": 682,
    "list_total": 1299,
-   "discount": 0.14318706697459585,
-   "margin": 0.5876010781671159,
+   "discount": 0.1216320246343341,
+   "margin": 0.5977212971078002,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -2660,7 +2660,7 @@
      "name": "Loomsy Tiered Dress, Maroon",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 1760,
+     "unit_price": 1732,
      "list": 2099,
      "cost": 1055
     },
@@ -2669,7 +2669,7 @@
      "name": "Zentrail Tempo Running Shoes, Grey",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 8599,
+     "unit_price": 8567,
      "list": 8999,
      "cost": 6538
     }
@@ -2684,12 +2684,12 @@
      "qty": 1
     }
    ],
-   "revenue": 10359,
+   "revenue": 10299,
    "cost": 7593,
-   "profit": 2766,
+   "profit": 2706,
    "list_total": 11098,
-   "discount": 0.06658857451793115,
-   "margin": 0.2670141905589343,
+   "discount": 0.07199495404577401,
+   "margin": 0.26274395572385667,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -2737,7 +2737,7 @@
      "name": "Kudova Comfort Sandals, Navy",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 894,
+     "unit_price": 907,
      "list": 999,
      "cost": 673
     }
@@ -2748,12 +2748,12 @@
      "qty": 1
     }
    ],
-   "revenue": 894,
+   "revenue": 907,
    "cost": 673,
-   "profit": 221,
+   "profit": 234,
    "list_total": 999,
-   "discount": 0.10510510510510511,
-   "margin": 0.24720357941834453,
+   "discount": 0.0920920920920921,
+   "margin": 0.2579933847850055,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -3269,7 +3269,7 @@
      "name": "Zentrail Surge Running Shoes, White",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 5614,
+     "unit_price": 5615,
      "list": 5999,
      "cost": 4345
     }
@@ -3280,12 +3280,12 @@
      "qty": 3
     }
    ],
-   "revenue": 5614,
+   "revenue": 5615,
    "cost": 4345,
-   "profit": 1269,
+   "profit": 1270,
    "list_total": 5999,
-   "discount": 0.06417736289381563,
-   "margin": 0.22604203776273601,
+   "discount": 0.06401066844474079,
+   "margin": 0.22617987533392697,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -3674,7 +3674,7 @@
      "name": "Zentrail Daypack 18L Backpack, Black",
      "category": "bags",
      "qty": 1,
-     "unit_price": 1025,
+     "unit_price": 1029,
      "list": 1149,
      "cost": 649
     }
@@ -3685,12 +3685,12 @@
      "qty": 1
     }
    ],
-   "revenue": 1025,
+   "revenue": 1029,
    "cost": 649,
-   "profit": 376,
+   "profit": 380,
    "list_total": 1149,
-   "discount": 0.10791993037423847,
-   "margin": 0.3668292682926829,
+   "discount": 0.10443864229765012,
+   "margin": 0.369290573372206,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -4053,7 +4053,7 @@
      "name": "Tanaro Mandarin Collar Shirt, White",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 881,
+     "unit_price": 884,
      "list": 949,
      "cost": 600
     }
@@ -4064,12 +4064,12 @@
      "qty": 1
     }
    ],
-   "revenue": 881,
+   "revenue": 884,
    "cost": 600,
-   "profit": 281,
+   "profit": 284,
    "list_total": 949,
-   "discount": 0.07165437302423604,
-   "margin": 0.318955732122588,
+   "discount": 0.0684931506849315,
+   "margin": 0.3212669683257919,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -4542,7 +4542,7 @@
      "name": "Zentrail Surge Running Shoes, White",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 5649,
+     "unit_price": 5623,
      "list": 5999,
      "cost": 4345
     }
@@ -4553,12 +4553,12 @@
      "qty": 4
     }
    ],
-   "revenue": 5649,
+   "revenue": 5623,
    "cost": 4345,
-   "profit": 1304,
+   "profit": 1278,
    "list_total": 5999,
-   "discount": 0.058343057176196034,
-   "margin": 0.23083731633917506,
+   "discount": 0.06267711285214202,
+   "margin": 0.2272808109550062,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -4830,7 +4830,7 @@
      "name": "Mehrin Silk Blend Kurta, Yellow",
      "category": "apparel",
      "qty": 2,
-     "unit_price": 1638,
+     "unit_price": 1630,
      "list": 1799,
      "cost": 1062
     },
@@ -4839,7 +4839,7 @@
      "name": "Carrafel Bifold Wallet, Black",
      "category": "accessories",
      "qty": 1,
-     "unit_price": 1967,
+     "unit_price": 1950,
      "list": 2299,
      "cost": 843
     }
@@ -4854,12 +4854,12 @@
      "qty": 1
     }
    ],
-   "revenue": 5243,
+   "revenue": 5210,
    "cost": 2967,
-   "profit": 2276,
+   "profit": 2243,
    "list_total": 5897,
-   "discount": 0.11090384941495676,
-   "margin": 0.43410261300781994,
+   "discount": 0.1164999152111243,
+   "margin": 0.4305182341650672,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -5031,7 +5031,7 @@
      "name": "Tanaro Slim Jeans, Black",
      "category": "apparel",
      "qty": 2,
-     "unit_price": 1271,
+     "unit_price": 1283,
      "list": 1499,
      "cost": 678
     }
@@ -5042,12 +5042,12 @@
      "qty": 2
     }
    ],
-   "revenue": 2542,
+   "revenue": 2566,
    "cost": 1356,
-   "profit": 1186,
+   "profit": 1210,
    "list_total": 2998,
-   "discount": 0.15210140093395597,
-   "margin": 0.46656176239181746,
+   "discount": 0.14409606404269512,
+   "margin": 0.4715510522213562,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -5147,7 +5147,7 @@
      "name": "Tanaro Mandarin Collar Shirt, White",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 871,
+     "unit_price": 877,
      "list": 949,
      "cost": 600
     }
@@ -5158,12 +5158,12 @@
      "qty": 1
     }
    ],
-   "revenue": 871,
+   "revenue": 877,
    "cost": 600,
-   "profit": 271,
+   "profit": 277,
    "list_total": 949,
-   "discount": 0.0821917808219178,
-   "margin": 0.3111366245694604,
+   "discount": 0.07586933614330875,
+   "margin": 0.31584948688711517,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -5427,7 +5427,7 @@
      "name": "Tanaro Zip Wallet, Brown",
      "category": "accessories",
      "qty": 2,
-     "unit_price": 1085,
+     "unit_price": 1080,
      "list": 1199,
      "cost": 634
     }
@@ -5438,12 +5438,12 @@
      "qty": 2
     }
    ],
-   "revenue": 2170,
+   "revenue": 2160,
    "cost": 1268,
-   "profit": 902,
+   "profit": 892,
    "list_total": 2398,
-   "discount": 0.0950792326939116,
-   "margin": 0.41566820276497696,
+   "discount": 0.09924937447873228,
+   "margin": 0.412962962962963,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -5555,7 +5555,7 @@
      "name": "Zentrail Tempo Running Shoes, Grey",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 8393,
+     "unit_price": 8465,
      "list": 8999,
      "cost": 6538
     },
@@ -5564,7 +5564,7 @@
      "name": "Strydo Slide Sandals, Grey",
      "category": "footwear",
      "qty": 1,
-     "unit_price": 785,
+     "unit_price": 799,
      "list": 899,
      "cost": 610
     }
@@ -5579,12 +5579,12 @@
      "qty": 1
     }
    ],
-   "revenue": 9178,
+   "revenue": 9264,
    "cost": 7148,
-   "profit": 2030,
+   "profit": 2116,
    "list_total": 9898,
-   "discount": 0.07274196807435845,
-   "margin": 0.2211810852037481,
+   "discount": 0.0640533441099212,
+   "margin": 0.22841105354058722,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -6412,7 +6412,7 @@
      "name": "Urbanyx Corduroy Cap, Beige",
      "category": "accessories",
      "qty": 2,
-     "unit_price": 642,
+     "unit_price": 646,
      "list": 699,
      "cost": 385
     }
@@ -6423,12 +6423,12 @@
      "qty": 2
     }
    ],
-   "revenue": 1284,
+   "revenue": 1292,
    "cost": 770,
-   "profit": 514,
+   "profit": 522,
    "list_total": 1398,
-   "discount": 0.0815450643776824,
-   "margin": 0.40031152647975077,
+   "discount": 0.07582260371959942,
+   "margin": 0.4040247678018576,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -6597,7 +6597,7 @@
      "name": "Mehrin Silk Blend Kurta, Yellow",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 1596,
+     "unit_price": 1609,
      "list": 1799,
      "cost": 1062
     }
@@ -6608,12 +6608,12 @@
      "qty": 1
     }
    ],
-   "revenue": 1596,
+   "revenue": 1609,
    "cost": 1062,
-   "profit": 534,
+   "profit": 547,
    "list_total": 1799,
-   "discount": 0.11284046692607004,
-   "margin": 0.33458646616541354,
+   "discount": 0.1056142301278488,
+   "margin": 0.33996270975761345,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -6796,7 +6796,7 @@
      "name": "Wavlo Digital Sport Watch, Silver",
      "category": "watches",
      "qty": 1,
-     "unit_price": 4056,
+     "unit_price": 4041,
      "list": 4649,
      "cost": 2203
     }
@@ -6807,12 +6807,12 @@
      "qty": 1
     }
    ],
-   "revenue": 4056,
+   "revenue": 4041,
    "cost": 2203,
-   "profit": 1853,
+   "profit": 1838,
    "list_total": 4649,
-   "discount": 0.12755431275543128,
-   "margin": 0.4568540433925049,
+   "discount": 0.13078081307808131,
+   "margin": 0.4548379114080673,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -6886,7 +6886,7 @@
      "name": "Urbanyx Windcheater Jacket, Brown",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 6163,
+     "unit_price": 6107,
      "list": 6999,
      "cost": 3197
     }
@@ -6897,12 +6897,12 @@
      "qty": 1
     }
    ],
-   "revenue": 6163,
+   "revenue": 6107,
    "cost": 3197,
-   "profit": 2966,
+   "profit": 2910,
    "list_total": 6999,
-   "discount": 0.11944563509072725,
-   "margin": 0.4812591270485153,
+   "discount": 0.12744677811115873,
+   "margin": 0.4765023743245456,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true
@@ -7085,7 +7085,7 @@
      "name": "Strydo Zip-Through Hoodie, Black",
      "category": "apparel",
      "qty": 1,
-     "unit_price": 1023,
+     "unit_price": 1033,
      "list": 1099,
      "cost": 716
     }
@@ -7096,12 +7096,12 @@
      "qty": 1
     }
    ],
-   "revenue": 1023,
+   "revenue": 1033,
    "cost": 716,
-   "profit": 307,
+   "profit": 317,
    "list_total": 1099,
-   "discount": 0.06915377616014559,
-   "margin": 0.30009775171065495,
+   "discount": 0.06005459508644222,
+   "margin": 0.3068731848983543,
    "policy_violations": 0,
    "truth_violations": 0,
    "feasible": true

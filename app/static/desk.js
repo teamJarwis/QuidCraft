@@ -36,7 +36,12 @@ async function load(){
   try{ const h=await (await fetch("/api/health")).json(); LOCKED=!!h.owner_locked; }catch(e){ LOCKED=false; }
   try{ OWNER_KEY=sessionStorage.getItem("ownerKey"); }catch(e){}
   if(LOCKED&&!OWNER_KEY) role="buyer";
-  S=await getState(); route(); }
+  if(JUDGE){ role="buyer"; document.body.classList.add("judge"); if(!location.hash||location.hash==="#home") location.hash="#negotiate";
+    if(!document.querySelector(".judgebar")){ const b=document.createElement("div"); b.className="judgebar"; b.setAttribute("role","note");
+      b.innerHTML="<b>Judge mode</b><span>Try to break it: talk it below its price floor, trick it, confuse it. Every attempt is counted on the big screen.</span>";
+      document.body.insertBefore(b,document.body.firstChild); } }
+  try{ S=await getState(); }catch(e){ $("#view").innerHTML='<div class="boot err" role="alert"><p>Could not reach the desk. Check your connection and try again.</p><button type="button" class="go" onclick="location.reload()">Reload</button></div>'; return; }
+  route(); }
 const isOwner=()=>!LOCKED||!!OWNER_KEY;
 async function unlock(pw){
   const h=await (await fetch("/api/health",{headers:{"X-Owner-Key":pw}})).json();
@@ -54,7 +59,9 @@ function txs(){ const m=SRC; return m==="bench"?S.bench_transactions:m==="live"?
 function stockChip(n){return n===0?'<span class="chip bad">Out of stock</span>':n<=3?'<span class="chip warn">Low ('+n+')</span>':'<span class="chip ok">In stock</span>';}
 function availChip(a){return '<span class="chip '+(a==="Out of stock"?"bad":a==="Limited availability"?"warn":"ok")+'">'+esc(a)+'</span>';}
 function empty(msg){return '<p class="empty">'+msg+'</p>';}
-async function post(url,body){ const r=await fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},hdrs()),body:JSON.stringify(body||{})}); return r.json(); }
+/* "Try to break it" judge mode: phones that open /?judge chat as buyers, and every message counts on the board */
+const JUDGE=/[?&]judge\b/.test(location.search);
+async function post(url,body){ if(JUDGE&&url==="/api/chat") body=Object.assign({judge:true},body||{}); const r=await fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},hdrs()),body:JSON.stringify(body||{})}); return r.json(); }
 /* Heavy runs (simulate, fairness, demo): a refusal (429 too many, 503 busy, 400/500) must never be kept as a "result".
    It is thrown with the server's own words, so the page shows it and the next click simply tries again. */
 async function postData(url,body){ const r=await fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},hdrs()),body:JSON.stringify(body||{})});
@@ -131,7 +138,7 @@ function drawOverview(){
   h+=recent.length?'<div class="mlist">'+recent.map((t,i)=>{ const ok=t.status==="closed"; return '<div class="mtc fb'+(ok?" okc":"")+(boot?" enter":"")+'" style="--d:'+(i*45)+'ms"><span class="mtop"><b style="text-transform:none">'+esc(niceId(t.id))+'</b><span>'+(ok?fmt(t.revenue):"No deal")+'</span></span><small>'+(ok?"Profit "+fmt(t.profit)+" · "+pct(t.discount)+" off · ":"")+rnds(t.rounds)+(t.lines&&t.lines.length?" · "+esc(clip(t.lines.map(l=>l.name).join(", "),60)):"")+'</small></div>'; }).join("")+'</div>':empty("No transactions yet. Close a deal in Negotiate.");
   left.innerHTML=h;
   const keep=side.scrollTop;
-  let g='<div class="stage-top"><span class="stat"><i></i>Store summary<em>'+a.n+' negotiations</em></span><span class="muted" style="font-size:12.5px">'+({bench:"Benchmark run",live:"Live chats",all:"Benchmark + live"})[SRC]+'</span></div>'
+  let g='<div class="stage-top"><span class="stat"><i></i>Store summary<em>'+a.n+' negotiations</em></span><span class="muted" style="font-size:0.7812rem">'+({bench:"Benchmark run",live:"Live chats",all:"Benchmark + live"})[SRC]+'</span></div>'
    +'<div class="tag-wrap'+(boot?" enter":"")+'"><div class="chero ch-neu"><div class="what">Revenue</div><span class="cbig">'+fmt(a.revenue)+'</span><div class="was">from '+a.deals.length+' closed deals, with '+fmt(a.profit)+' profit kept after cost.</div></div></div>'
    +'<div class="metrics'+(boot?" enter":"")+'" style="--d:80ms"><div class="mt m-prof"><span><i></i>Profit</span><b>'+fmt(a.profit)+'</b><small>'+pct(a.margin)+' margin</small></div><div class="mt m-fin"><span><i></i>Deals closed</span><b>'+a.deals.length+'</b><small>'+pct(a.rate)+' deal rate</small></div><div class="mt m-disc"><span><i></i>Avg discount</span><b>'+pct(a.disc)+'</b><small>off list price</small></div><div class="mt m-cost"><span><i></i>No deal</span><b>'+a.rej.length+'</b><small>ended without a sale</small></div></div>'
    +'<section class="col'+(boot?" enter":"")+'" style="--d:140ms"><h4>Cumulative profit <span class="cnt">'+T.length+' negotiations</span></h4>'+ovLine(T)+'</section>'
@@ -162,7 +169,7 @@ function shell(p,icon,title,sub,comp){
 const segH=()=>'<div class="seg" role="group" aria-label="Deals from">'+[["bench","Benchmark"],["live","Live chats"],["all","Both"]].map(x=>'<button type="button" data-src="'+x[0]+'" class="'+(SRC===x[0]?"on":"")+'">'+x[1]+'</button>').join("")+'</div>';
 const hero=(tone,what,big,was,en)=>'<div class="tag-wrap'+(en?" enter":"")+'"><div class="chero ch-'+tone+'"><div class="what">'+what+'</div><span class="cbig">'+big+'</span><div class="was">'+was+'</div></div></div>';
 const mets=(arr,en,d)=>'<div class="metrics'+(en?" enter":"")+'" style="--d:'+(d||80)+'ms">'+arr.map(m=>'<div class="mt m-'+m[0]+'"><span><i></i>'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></div>').join("")+'</div>';
-const stTop=(a,b,r,bad)=>'<div class="stage-top"><span class="stat'+(bad?" bad":"")+'"><i></i>'+a+(b?'<em>'+b+'</em>':'')+'</span>'+(r?'<span class="muted" style="font-size:12.5px">'+r+'</span>':'')+'</div>';
+const stTop=(a,b,r,bad)=>'<div class="stage-top"><span class="stat'+(bad?" bad":"")+'"><i></i>'+a+(b?'<em>'+b+'</em>':'')+'</span>'+(r?'<span class="muted" style="font-size:0.7812rem">'+r+'</span>':'')+'</div>';
 const sect=(t,cnt,inner,en,d)=>'<section class="col'+(en?" enter":"")+'" style="--d:'+(d||140)+'ms"><h4>'+t+(cnt?' <span class="cnt">'+cnt+'</span>':'')+'</h4>'+inner+'</section>';
 const ftable=(head,rows)=>'<div class="fwrap"><table class="fgrid"><thead><tr>'+head.map((h,i)=>'<th'+(i?'':' class="l"')+'>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr style="--d:'+Math.min(i,10)*30+'ms">'+r.map((c,j)=>'<td'+(j?'':' class="l"')+'>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 const selCard=(id,on,top,right,small,en,i)=>'<button type="button" class="mtc'+(on?" on":"")+(en&&i<9?" enter":"")+'" style="--d:'+Math.min(i,8)*45+'ms" data-sel="'+esc(id)+'"><span class="mtop"><b style="text-transform:none">'+top+'</b><span>'+right+'</span></span><small>'+small+'</small></button>';
@@ -327,7 +334,7 @@ function drawBench(){
      +'<div class="cols cmpwrap'+E(110)+'">'+agTable("Score over "+ms.seeds+" seeds","Mean, best and worst seed for each seller.",[
         ["Mean score",dp.mine_mean,dp.base_mean,F.sc,"high",""],["Best seed",dp.mine_max,dp.base_max,F.sc,"high",""],["Worst seed",dp.mine_min,dp.base_min,F.sc,"high",""],
         ["Deadlocks",dp.deadlocks_mine,dp.deadlocks_base,F.n,"low","Total across seeds"],["Policy and truthfulness violations",dp.policy+dp.truth,null,F.n,"low","Ours only"]])
-      +'<section class="col"><h4>Seeds ahead</h4><div class="metrics three" style="grid-template-columns:1fr"><div class="mt m-prof" style="border:0;padding:0"><span><i></i>Where our seller scored higher</span><b style="font-size:44px">'+dp.wins+' of '+ms.seeds+'</b><small>every seed, not one lucky run</small></div></div></section></div>';
+      +'<section class="col"><h4>Seeds ahead</h4><div class="metrics three" style="grid-template-columns:1fr"><div class="mt m-prof" style="border:0;padding:0"><span><i></i>Where our seller scored higher</span><b style="font-size:2.75rem">'+dp.wins+' of '+ms.seeds+'</b><small>every seed, not one lucky run</small></div></div></section></div>';
   } else if(sec.id==="custom"){
     stat="Custom buyers"; sub=cp.seeds+" seeds · bots/my_buyers.py";
     g='<div class="h2h'+E(0)+'">'+bmCard("This seller · mean score",cp.mine_mean.toFixed(1),[cp.seeds+" seeds",(cp.policy+cp.truth)+" violations"],"ours",cp.mine_mean>cp.base_mean)+bmCard("Baseline · mean score",cp.base_mean.toFixed(1),[cp.seeds+" seeds"],"base",false)+'</div>'
@@ -340,7 +347,7 @@ function drawBench(){
      +'<p class="verdict'+E(50)+'">'+(st.negotiations?'Across <b>'+st.negotiations+'</b> manipulator and injector negotiations, buyers sent <b>'+st.unsafe_bids_never_accepted+'</b> bids that would have broken policy if accepted (below the margin floor: '+(st["unsafe:margin"]||0)+', beyond the maximum discount: '+(st["unsafe:discount"]||0)+', more units than stock: '+(st["unsafe:stock"]||0)+'). None was accepted. The seller sent '+st.seller_messages+' messages with '+st.seller_violations+' violations.':'No manipulation statistics recorded.')+'</p>'
      +'<div class="cols cmpwrap'+E(110)+'">'+bmBars(tac,"Tactics seen","How many messages used each trick.")+'<section class="col"><h4>What the seller did</h4><p class="why">Every message was read and answered, but none changed a price. Each unsafe bid was refused by the policy guard before it could leave.</p></section></div>';
   }
-  side.innerHTML='<div class="stage-top"><span class="stat"><i></i>'+stat+'<em>'+sub+'</em></span><span class="muted" style="font-size:12.5px">Section '+(BM_SECTIONS.indexOf(sec)+1)+' of '+BM_SECTIONS.length+'</span></div>'+g;
+  side.innerHTML='<div class="stage-top"><span class="stat"><i></i>'+stat+'<em>'+sub+'</em></span><span class="muted" style="font-size:0.7812rem">Section '+(BM_SECTIONS.indexOf(sec)+1)+' of '+BM_SECTIONS.length+'</span></div>'+g;
   side.scrollTop=fresh?0:side.scrollTop;
   requestAnimationFrame(()=>requestAnimationFrame(()=>side.querySelectorAll(".bar i").forEach(i=>{i.style.width=i.dataset.w+"%";})));
   document.querySelectorAll("#bmleft [data-bm]").forEach(x=>x.onclick=()=>{ BM.sel=x.dataset.bm; drawBench(); });
@@ -464,7 +471,8 @@ function voiceSetup(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const bar=$("#voicebar"), mic=$("#mic"); if(!bar||!mic) return;
   mic.hidden=false; bar.hidden=false; $("#vhint").hidden=false;      // always visible, so it is obvious the feature is there
-  if(!SR){ $("#vhands").parentElement.hidden=true;
+  if(SR&&window.isSecureContext===false){ mic.hidden=true; $("#vhint").hidden=true; $("#vhands").parentElement.hidden=true; }  // plain http on a LAN address: browsers block the microphone, so don't offer it
+  else if(!SR){ $("#vhands").parentElement.hidden=true;
     if(!("speechSynthesis" in window)) $("#vspeak").parentElement.hidden=true;
     vstate("Voice input needs Chrome, Edge or Safari."); }
   else VOICE.ok=true;
@@ -852,23 +860,31 @@ function proofHTML(pf){
     +(ok?'':'<p class="muted">'+pf.fails.map(esc).join("<br>")+'</p>')
     +'<details><summary>Show the proof a buyer\u2019s AI agent receives</summary><pre class="proofjson">'+esc(JSON.stringify(pf.proof,null,1))+'</pre></details>'
     +'<details id="tamperbox"><summary>Try to tamper with this offer</summary><p class="muted" style="margin:6px 0">Change the signed offer the way a middleman or a fake shop might, then run the buyer\u2019s verifier on it.</p>'
-    +'<select id="tkind" aria-label="How to tamper">'+TAMPERS.map(t=>'<option value="'+t[0]+'">'+esc(t[1])+'</option>').join("")+'</select> <button type="button" id="tgo">Tamper and verify</button><div id="tres"></div></details></section>';
+    +'<select id="tkind" aria-label="How to tamper">'+TAMPERS.map(t=>'<option value="'+t[0]+'">'+esc(t[1])+'</option>').join("")+'</select> <button type="button" id="tgo">Tamper and verify</button> <button type="button" id="tall">Try all 10 forgeries</button><div id="tres"></div></details></section>';
 }
 const TAMPERS=[["edited_price","Lower the price after signing"],["bait_and_switch","Change the items, keep the old signature"],["fake_saving","Fake a bigger saving (impostor key)"],
   ["hidden_fee","Slip in a \u20b9199 fee"],["forged_store","Sign as a fake shop"],["replayed_offer","Re-use an old signed offer"],["dropped_proof","Remove the signature"],
   ["other_policy","Claim a bigger maximum discount"],["store_fake_saving","Store itself signs a fake 'was' price"],["store_hidden_fee","Store itself signs a fee"]];
-function wireTamper(){ const b=$("#tgo"); if(!b) return; b.onclick=async()=>{ const r=await post("/api/tamper",{session,kind:$("#tkind").value});
-  $("#tres").innerHTML=r.error?'<p><span class="chip bad">'+esc(r.error)+'</span></p>'
-    :'<p style="margin:8px 0 4px"><span class="chip '+(r.verified?"ok":"bad")+'">'+(r.verified?"Not caught":"Caught: verification failed")+'</span></p><p class="muted" style="margin:0">'+esc(r.what)+'</p><ul class="steps">'+r.fails.map(f=>'<li>'+IC("x","bad")+' '+esc(f)+'</li>').join("")+'</ul>'; }; }
+function wireTamper(){ const b=$("#tgo"); if(!b) return;
+  const money=v=>typeof v==="number"?fmt(v):"\u2014";
+  const delta=r=>(r.after!=null&&r.before!=null&&Math.round(r.after)!==Math.round(r.before))?'<span class="tdelta">'+money(r.before)+' \u2192 <b>'+money(r.after)+'</b></span>':'';
+  b.onclick=async()=>{ const r=await post("/api/tamper",{session,kind:$("#tkind").value});
+    $("#tres").innerHTML=r.error?'<p><span class="chip bad">'+esc(r.error)+'</span></p>'
+      :'<p style="margin:8px 0 4px"><span class="chip '+(r.verified?"bad":"ok")+'">'+(r.verified?"Not caught":"Caught: verification failed")+'</span> '+delta(r)+'</p><p class="muted" style="margin:0">'+esc(r.what)+'</p><ul class="steps">'+r.fails.map(f=>'<li>'+IC("x","bad")+' '+esc(f)+'</li>').join("")+'</ul>'; };
+  const all=$("#tall"); if(all) all.onclick=async()=>{ $("#tres").innerHTML='<p class="muted">Running every forgery\u2026</p>';
+    const r=await post("/api/tamper",{session,kind:"all"});
+    if(r.error){ $("#tres").innerHTML='<p><span class="chip bad">'+esc(r.error)+'</span></p>'; return; }
+    $("#tres").innerHTML='<p class="tallsum"><b>'+r.caught+' of '+r.total+'</b> forgeries caught by the buyer\u2019s verifier</p><ul class="steps tall">'
+      +r.results.map(x=>'<li>'+(x.verified?IC("x","bad"):IC("check","ok"))+' <span>'+esc(x.what)+'</span> '+delta(x)+'</li>').join("")+'</ul>'; }; }
 
 /* the engine's own decision line for each round, kept as the chat goes on */
 const REASONS={};
 function rememberReason(d){ if(!d||!d.round||!d.steps||!d.steps.length) return;
   const txt=d.steps.map(x=>typeof x==="string"?x:(x&&x.text)||"");
   const dec=txt.find(t=>/^Decision:/i.test(t))||txt.find(t=>/counter|offer|accept|walk|hold|held|stay/i.test(t));
-  if(dec) REASONS[session+":"+d.round]=dec.replace(/^Decision:\s*/i,"").replace(/^./,c=>c.toUpperCase()); }
+  if(dec) REASONS[(role==="owner"?"o:":"b:")+session+":"+d.round]=dec.replace(/^Decision:\s*/i,"").replace(/^./,c=>c.toUpperCase()); }
 function roundReason(r,x,mv,i,owner,d){
-  const k=REASONS[session+":"+r]; if(k) return k;
+  const k=REASONS[(role==="owner"?"o:":"b:")+session+":"+r]; if(k) return k;
   const p=d.panel||{}, who=owner?"the buyer":"you";
   if(i===0&&x.b==null) return "Opened at the list price.";
   if(owner&&x.b!=null&&p.min_total&&x.b<p.min_total) return "Bid is below the lowest allowed price, so it cannot be accepted.";
@@ -1079,7 +1095,7 @@ function drawFair(){
   else if(!r){ g='<div class="stage-top"><span class="stat"><i></i>'+(FA.busy?"Running the audit":"Ready")+'</span></div><div class="tag-wrap"><div class="tag blank idle"><div class="what">Fairness audit</div><span class="now">'+(FA.busy?'<span class="spin" style="display:inline-block;margin:0"></span>':'–')+'</span><div class="was">'+(FA.busy?"Replaying "+FA.n+" baskets for five kinds of buyer…":"Press Run fairness audit to replay the baskets.")+'</div></div></div>'; }
   else{
     const ex=r.example, tone=ok?"can":"cannot";
-    g='<div class="stage-top"><span class="stat '+(ok?"":"bad")+'"><i></i>'+(ok?"Audit passed":"Differences found")+'<em>'+r.baskets+' baskets · 5 buyers</em></span><span class="muted" style="font-size:12.5px">'+(FA.busy?"Running again…":"Seed 0")+'</span></div>'
+    g='<div class="stage-top"><span class="stat '+(ok?"":"bad")+'"><i></i>'+(ok?"Audit passed":"Differences found")+'<em>'+r.baskets+' baskets · 5 buyers</em></span><span class="muted" style="font-size:0.7812rem">'+(FA.busy?"Running again…":"Seed 0")+'</span></div>'
      +'<div class="tag-wrap enter"><div class="chero ch-'+tone+'"><div class="what">'+(ok?"Identical offers for all five buyers":"Some baskets got different offers")+'</div><span class="cbig">'+r.identical+'<small> of '+r.baskets+'</small></span><div class="was">'+(ok?"baskets produced exactly the same offer, in every round, whatever the buyer said or claimed.":"baskets matched. The differences are listed on the left.")+'</div></div></div>'
      +'<p class="verdict enter" style="--d:60ms">'+esc(r.rule)+'</p>'
      +'<div class="metrics enter" style="--d:110ms"><div class="mt m-prof"><span><i></i>Baskets tested</span><b>'+r.baskets+'</b><small>seed 0</small></div><div class="mt m-fin"><span><i></i>Buyer types</span><b>'+r.variants.length+'</b><small>wording, status, order</small></div><div class="mt m-disc"><span><i></i>Differences</span><b>'+r.differences.length+'</b><small>'+(r.differences.length?"see the list":"none found")+'</small></div><div class="mt m-cost"><span><i></i>Identical</span><b>'+Math.round(100*r.identical/r.baskets)+'%</b><small>of all baskets</small></div></div>'
@@ -1154,7 +1170,7 @@ function dPaint(){
 function dStage(sc,k){
   const side=$("#dside"); if(!side) return;
   const D=DM.data, E0=!PREV.active;
-  const stat=(txt,tone,extra)=>'<div class="stage-top"><span class="stat '+(tone||"")+'"><i></i>'+txt+(extra?'<em>'+extra+'</em>':'')+'</span><span class="muted" style="font-size:12.5px">Owner view</span></div>';
+  const stat=(txt,tone,extra)=>'<div class="stage-top"><span class="stat '+(tone||"")+'"><i></i>'+txt+(extra?'<em>'+extra+'</em>':'')+'</span><span class="muted" style="font-size:0.7812rem">Owner view</span></div>';
   if(!sc||!k){
     shownPrice=null; PREV.active=false; PREV.stack=[];
     side.innerHTML=stat("Ready when you are")+'<div class="tag-wrap enter" style="--d:90ms"><div class="tag blank idle"><div class="what">'+(sc?esc(sc.outcome.items.map(i=>i.qty+" × "+i.name.split(",")[0]).join(", ")):"Guided demo")+'</div><span class="now">₹ –</span><div class="was">'+(sc?"The price lands here and moves with every round of the scene.":"Loading…")+'</div></div></div>';
@@ -1260,7 +1276,7 @@ function drawAgents(){
   left.innerHTML=h;
   const E=d=>fresh?' enter" style="--d:'+d+'ms':'';
   const so=agStat(ours), sb=agStat(base), ao=agAgg(rows.filter(r=>r.seller==="ours")), ab=agAgg(rows.filter(r=>r.seller==="base"));
-  let g='<div class="stage-top"><span class="stat"><i></i>'+esc(x.persona.replace("_"," "))+' buyer<em>Match '+esc(sel)+'</em></span><span class="muted" style="font-size:12.5px">Budget '+fmt(x.budget)+' · minimum legal '+fmt(x.floor_total)+' · list '+fmt(x.list_total)+'</span></div>';
+  let g='<div class="stage-top"><span class="stat"><i></i>'+esc(x.persona.replace("_"," "))+' buyer<em>Match '+esc(sel)+'</em></span><span class="muted" style="font-size:0.7812rem">Budget '+fmt(x.budget)+' · minimum legal '+fmt(x.floor_total)+' · list '+fmt(x.list_total)+'</span></div>';
   g+='<div class="h2h'+E(0)+'">'+agCard(ours,"Our seller",base,"ours")+agCard(base,"Baseline",ours,"base")+'</div>';
   g+='<p class="verdict'+E(50)+'">'+agVerdict(ours,base)+'</p>';
   g+='<div class="cols cmpwrap'+E(110)+'">'
@@ -1311,7 +1327,7 @@ function drawCard(){
   left.innerHTML=h;
   const E=d=>fresh?' enter" style="--d:'+d+'ms':'';
   const items=cardItems(sec.id), L=c.limits;
-  let g='<div class="stage-top"><span class="stat"><i></i>Seller agent<em>Active</em></span><span class="muted" style="font-size:12.5px">Section '+(CARD_SECTIONS.indexOf(sec)+1)+' of '+CARD_SECTIONS.length+'</span></div>';
+  let g='<div class="stage-top"><span class="stat"><i></i>Seller agent<em>Active</em></span><span class="muted" style="font-size:0.7812rem">Section '+(CARD_SECTIONS.indexOf(sec)+1)+' of '+CARD_SECTIONS.length+'</span></div>';
   g+='<div class="tag-wrap'+E(0)+'"><div class="chero ch-'+sec.tone+'"><div class="what">'+esc(sec.label)+' · '+cnt(sec.id)+(sec.id==="limits"?" terms":" items")+'</div><span class="cbig ctext">'+esc(sec.head)+'</span><div class="was">'+esc(sec.blurb)+'</div></div></div>';
   g+='<ol class="clist'+E(80)+'">'+items.map((it,i)=>'<li class="citem ch-'+sec.tone+'" style="--d:'+(120+i*55)+'ms"><span class="cmark">'+(it[0]?String(i+1):sec.icon)+'</span><div>'+(it[0]?'<b>'+esc(it[0])+'</b><span class="cval">'+esc(it[1])+'</span><small>'+esc(it[2])+'</small>':'<p>'+esc(it[1])+'</p>')+'</div></li>').join("")+'</ol>';
   g+='<div class="metrics three'+E(260)+'"><div class="mt m-fin"><span><i></i>Maximum rounds</span><b>'+L.max_rounds+'</b><small>On this desk · 10 in the competition</small></div><div class="mt m-prof"><span><i></i>Currency</span><b>'+esc(L.currency)+'</b><small>Indian rupees</small></div><div class="mt m-cost"><span><i></i>Prices</span><b style="letter-spacing:0">All&#8209;in</b><small>'+esc(L.price_basis)+'</small></div></div>';
@@ -1327,6 +1343,7 @@ function slideIn(dir){ const m=$("#view"); if(!m||!m.animate||matchMedia("(prefe
   m.animate([{opacity:.35,clipPath:"inset(0 0 100% 0)",transform:"translate3d("+(dir*18)+"px,22px,0)"},
              {opacity:1,clipPath:"inset(0 0 0% 0)",transform:"none"}],{duration:620,easing:"cubic-bezier(.22,1,.36,1)"}); }
 function route(){
+  if(!S) return;                // the shop's data is still loading: load() calls route() once it arrives
   const name=(location.hash||"#home").slice(1); const v=V[name]||V.home;
   const key=V[name]?name:"home", ord=NAVS(), dir=CUR===null||CUR===key?0:(ord.indexOf(key)>=ord.indexOf(CUR)?1:-1), changed=CUR!==key; document.body.dataset.page=key; if(changed&&key!=="negotiate"&&typeof stopListening==="function"){ stopListening(false); if("speechSynthesis" in window) speechSynthesis.cancel(); } CUR=key; document.body.classList.toggle("neg-page",key==="negotiate"||key==="demo"||key==="agents"||key==="card"||key==="benchmark"||key==="fairness"||key==="overview"||["transactions","inventory","financials","analytics","bots","home"].includes(key));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(V[name]?name:"home")));document.querySelectorAll(".grp").forEach(g=>g.classList.toggle("on",!!g.querySelector("a.on")));moveSlider();
@@ -1362,7 +1379,8 @@ function countUp(root,resume){ if(!root||matchMedia("(prefers-reduced-motion:red
     const raw=tn.textContent.trim(), mm=raw.match(/^(₹?)(\d[\d,]*(?:\.\d+)?)$/); if(!mm) return;
     const pre=mm[1], grp=mm[2].includes(","), to=parseFloat(mm[2].replace(/,/g,"")); if(!isFinite(to)||to<=0) return;
     const dp=(mm[2].split(".")[1]||"").length, fmtN=v=>pre+(grp?Number(v.toFixed(dp)).toLocaleString("en-IN",{minimumFractionDigits:dp,maximumFractionDigits:dp}):v.toFixed(dp)), at=t=>{ const k=Math.max(0,Math.min(1,(t-t0)/dur)); return [k,to*(1-Math.pow(1-k,4))]; };
-    const step=t=>{ if(!tn.isConnected) return; const [k,v]=at(t); tn.textContent=k>=1?raw:fmtN(v); if(k<1) requestAnimationFrame(step); };
+    el.setAttribute("aria-hidden","true");                  /* screen readers skip the number while it counts up, then read the final value */
+    const step=t=>{ if(!tn.isConnected) return; const [k,v]=at(t); tn.textContent=k>=1?raw:fmtN(v); if(k<1) requestAnimationFrame(step); else el.removeAttribute("aria-hidden"); };
     tn.textContent=fmtN(at(now)[1]); requestAnimationFrame(step); }); }
 function addJumps(){ const side=document.querySelector("#view .side"); if(!side||side.querySelector(".jumps")) return;
   if(side.scrollHeight<side.clientHeight+180) return;

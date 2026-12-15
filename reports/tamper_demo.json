@@ -2,16 +2,16 @@
  "honest": {
   "negotiations": 210,
   "identical_outcomes": 210,
-  "offers_checked": 1388,
+  "offers_checked": 1398,
   "offers_rejected": 0,
-  "ms_per_check": 4.37,
+  "ms_per_check": 4.05,
   "deal_receipts": 58,
   "receipt_or_offer_failures": 0,
-  "score_plain": 55.8,
-  "score_checked": 55.8,
+  "score_plain": 56.7,
+  "score_checked": 56.7,
   "deal_rate_plain": 0.7714285714285715,
   "deal_rate_checked": 0.7714285714285715,
-  "seconds": 8.2
+  "seconds": 7.9
  },
  "tamper": {
   "edited_price": {

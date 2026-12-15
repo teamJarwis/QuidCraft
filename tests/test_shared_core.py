@@ -141,9 +141,9 @@ class StaticRoute(unittest.TestCase):
             return e.code, "", b""
 
     def test_every_referenced_asset_is_served_with_its_type(self):
-        page = (_ROOT / "app" / "index.html").read_text()
+        page = (_ROOT / "app" / "index.html").read_text() + (_ROOT / "app" / "judge.html").read_text()
         for f in sorted((_ROOT / "app" / "static").iterdir()):
-            self.assertIn(f"/static/{f.name}", page, f"{f.name} is not referenced by index.html")
+            self.assertIn(f"/static/{f.name}", page, f"{f.name} is not referenced by index.html or judge.html")
             code, ctype, body = self.get(f"/static/{f.name}")
             self.assertEqual(code, 200, f.name)
             want = {".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg"}[f.suffix]

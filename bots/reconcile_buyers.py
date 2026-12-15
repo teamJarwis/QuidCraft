@@ -1,4 +1,4 @@
-"""Buyers for the basket-reconciliation experiment (research/v523/reconcile_eval.py). Three families, each wrapping an
+"""Buyers for basket-reconciliation tests. Three families, each wrapping an
 existing basket-changing bot unchanged:
 
   * BASE      the official-style bots. They never read optional fields, so the original-basket alternative cannot

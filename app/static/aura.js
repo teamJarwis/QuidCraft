@@ -40,7 +40,7 @@
     let off=false; try{ off=localStorage.getItem("qcMotion")==="off"; }catch(e){}
     const b=document.createElement("button"); b.type="button"; b.id="motionbtn";
     const paint=()=>{ body.classList.toggle("motion-off",off); b.setAttribute("aria-pressed",String(off)); b.innerHTML="<i></i>"+(off?"Motion off":"Motion on");
-      b.title=off?"Resume the background animation":"Pause the background animation"; };
+      b.title=off?"Resume the background animation":"Pause the background animation"; b.setAttribute("aria-label",b.title); };
     b.onclick=()=>{ off=!off; try{ localStorage.setItem("qcMotion",off?"off":"on"); }catch(e){} paint(); };
     body.appendChild(b); paint();
   }

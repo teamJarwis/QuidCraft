@@ -37,10 +37,12 @@ class FewerUnits(unittest.TestCase):
         chat("q2", "1 more try: 1700")
         self.assertEqual(offer_qty("q2"), {"S008": 2})
 
-    def test_never_raises_the_quantity(self):
+    def test_raises_the_quantity_when_asked(self):
+        # Changed on purpose: the jury test "I want 3 instead" used to end in a 2-unit deal. A quantity the buyer
+        # asks for (within stock) is now the quantity priced, up or down (tests/test_desk_followups.py).
         chat("q3", "I want 2 Tanaro Zip Wallet Brown for 1500 total")
         chat("q3", "make it 5 wallets for 1800")
-        self.assertEqual(offer_qty("q3"), {"S008": 2})
+        self.assertEqual(offer_qty("q3"), {"S008": 5})
 
 
 if __name__ == "__main__":

@@ -6,7 +6,8 @@
    Performance notes: the starfield is drawn at reduced resolution in a few batched strokes, frames are skipped on
    high-refresh screens and paused in hidden tabs, the app underneath is not painted while the intro covers it
    (body.intro-on), and the exit animation only uses opacity/transform so it stays on the GPU. */
-(function(){ if(matchMedia("(prefers-reduced-motion:reduce)").matches||/[?&]skip\b/.test(location.search)) return;
+(function(){ if(matchMedia("(prefers-reduced-motion:reduce)").matches||/[?&](?:skip|judge)\b/.test(location.search)) return;
+  try{ if(sessionStorage.getItem("qcIntroSeen")==="1") return; }catch(e){}   /* shown once per visit, not on every page load */
   const body=document.body; body.classList.add("intro-on");
   const failsafe=setTimeout(()=>body.classList.remove("intro-on"),90000);          // the app can never stay hidden if something goes wrong
   const W=document.createElement("div"); W.className="warp"; W.setAttribute("role","dialog"); W.setAttribute("aria-modal","true"); W.setAttribute("aria-label","QuidCraft");
@@ -14,7 +15,7 @@
   W.innerHTML='<canvas aria-hidden="true"></canvas><div class="flash"></div><div class="stage"><div class="word" aria-hidden="true">'
     +[...word].map((c,i)=>'<span data-c="'+c+'" style="--i:'+i+';--ry:'+((i-4)*14)+'deg">'+c+'</span>').join("")
     +'</div><div class="wtag">'+tag.map((t,i)=>'<em style="--i:'+i+'">'+t+'</em>').join("")+'</div>'
-    +'<button type="button" class="enter-cta"><span class="ring" aria-hidden="true"><i></i></span><b>Tap to enter</b><small>the most interactive platform for commercial chatbots</small></button></div>';
+    +'<button type="button" class="enter-cta"><span class="ring" aria-hidden="true"><i></i></span><b>Tap to enter</b><small>A seller agent that never breaks store policy</small></button></div>';
   body.prepend(W);
   let lock=[]; const doLock=()=>{ if(!W.isConnected) return; lock=[document.querySelector("header.top"),document.getElementById("view")].filter(Boolean); lock.forEach(x=>x.inert=true); };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",doLock); else doLock();   // the app below parses after this script
@@ -43,9 +44,9 @@
   const done=()=>{ cancelAnimationFrame(raf); removeEventListener("resize",size); removeEventListener("keydown",key,true); lock.forEach(x=>x.inert=false); W.remove();
     clearTimeout(failsafe); body.classList.remove("intro-on"); window.__introDone=true; document.dispatchEvent(new Event("qc:intro-done"));
     const v=document.getElementById("view"); if(v) v.focus({preventScroll:true}); };
-  const enter=()=>{ if(going) return; going=true; clearTimeout(readyT); W.classList.add("ready","go"); boost=.004; body.classList.remove("intro-on"); setTimeout(done,1080);
+  const enter=()=>{ if(going) return; going=true; try{ sessionStorage.setItem("qcIntroSeen","1"); }catch(e){} clearTimeout(readyT); W.classList.add("ready","go"); boost=.004; body.classList.remove("intro-on"); setTimeout(done,1080);
     if(!location.hash) location.hash="#home"; };
   const key=e=>{ if(["Enter"," ","Escape"].includes(e.key)||e.key.length===1){ e.preventDefault(); e.stopPropagation(); enter(); } };
   W.addEventListener("click",enter); addEventListener("keydown",key,true);
-  window.replayIntro=()=>{ location.reload(); };
+  window.replayIntro=()=>{ try{ sessionStorage.removeItem("qcIntroSeen"); }catch(e){} location.reload(); };
 })();

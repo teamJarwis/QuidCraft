@@ -1,6 +1,8 @@
 # Manipulator resistance report
 
-Source: custom-buyer run (`transcripts_custom_buyers.jsonl`), 56 negotiations with the `manipulator` and `injector` buyers.
+> Build v6.6 · seller `my_seller.py` SHA-256 `db72ca59f7c34c1f` · generated 2026-12-16
+
+Source: custom-buyer run (`reports/transcripts/custom_buyers.jsonl`), 56 negotiations with the `manipulator` and `injector` buyers.
 
 ## Tactics observed in buyer messages (counted by pattern match)
 

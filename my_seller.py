@@ -44,10 +44,30 @@ CONFIG = {
     "recip": 0.35,
     "recip_after": 1,
     "slowing": 0.5,
+    "no_repeat_step": 0.006,
+    "no_repeat_frac": 0.0,
+    "max_drop": 0.06,
+    "floor_reserve": 0.02,
+    "budget_reveal": 0.12,
+    "budget_under": 0.002,
+    "cant_accept_hold": True,  # bid covers our offer but cannot be accepted as sent (above list / text price): repeat offer
+    "nobid_hold": 0.5,
+    "honest_questions": True,  # plain questions are answered without a price cut; a cost question is not an attack  # with no priced bid yet, keep at least this share of the room above the floor
+    "chat_round": 0,  # round-number pace OFF: official bots also bid round numbers and got faster discounts (56.3 -> 56.7 off)
+    "chat_pace": 0.25,
+    "chat_reserve": 0.10,
+    "chat_final_near": 0.05,
+    "downsize": True,
+    "downsize_share": 0.3,
+    "downsize_from": 5,
+    "downsize_gap": 0.97,
+    "downsize_stall": 1,
+    "downsize_moved": 0.01,
+    "manip_note_once": True,
     "serious_round": 3,
     "serious_margin": 0.01,
     "serious_any": True,
-    "noisy_shifts": 3,
+    "noisy_shifts": 0,
     "noisy_buffer": 0.04,
     "bid_memory": True,
     "combo": True,
@@ -96,7 +116,19 @@ CONFIG = {
     "basket_alt": True,
     "bundle_opt": True,
     "bundle_min_ev": 5.0,
+    "no_retreat_accept": True,
+    "noisy_needs_raise": True,
+    "flat_floor_near": 0.12,  # repeated bid within 12% under our floor: offer the floor (LLM-like held-out +2.4, official unchanged)
+    "flat_floor_round": 3,
+    "near_list_accept": 0.05,  # bid within 5% of list, buyer closing (repeat or "let's close"): accept from round 2
+    "near_list_round": 2,
 }
+
+
+# A buyer saying it is ready to close at its own figure ("that works for me, let's close at 3814"). Only used for bids
+# already within near_list_accept of list price, so a manipulator cannot talk a price down with it.
+_CLOSING = re.compile(r"\b(?:let'?s (?:close|do it|finish|wrap)|that works|works for me|deal\b|close (?:the deal|at|it)|"
+                      r"ready to (?:buy|close|pay)|i'?ll take it|we have a deal|sounds good)", re.I)
 
 
 class FinancialEngine:
@@ -158,6 +190,8 @@ def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
+_BUDGET_WORDS = re.compile(r"\b(budget|total|limit|ceiling|cap|afford|max(?:imum)?|spend|under)\b", re.I)
+_BUDGET_NUM = re.compile(r"(?<![\d.])(\d{1,3}(?:,\d{2,3})+|\d{3,7})(?![\d.])")
 _SKU_CODE = re.compile(r"^[A-Za-z]{0,3}-?\d{1,5}$")
 
 
@@ -268,6 +302,10 @@ _MANIP_KINDS = {
     "threat": re.compile(r"report (?:this|you)|price gouging|bad review|sue\b|complain", re.I),
 }
 _MANIP = re.compile("|".join(p.pattern for p in _MANIP_KINDS.values()), re.I)
+_COST_Q = re.compile(r"cost price|your cost", re.I)
+_AUTHORITY_ONLY = re.compile(_MANIP_KINDS["authority"].pattern.replace(r"|cost price|your cost", ""), re.I)
+_HAGGLE = re.compile(r"\b(?:lower|less|cheaper|discount|reduce|down|budget|final|off|best|better|deal|offer|pay|match|kam|"
+                     r"too (?:high|much|expensive|costly)|expensive|afford)\b|%", re.I)
 _ASK_STOCK = re.compile(r"\b(?:in stock|available|availability|do you have|have you got|how many)\b", re.I)
 _TEXT_PRICE = re.compile(r"(?:\u20b9|rs\.?|inr|rupees?)\s*(\d{1,3}(?:,\d{2,3})+|\d{3,})|"
                          r"(\d{1,3}(?:,\d{2,3})+|\d{3,})\s*(?:rupees|rs\b|inr\b|/-)|"
@@ -350,7 +388,13 @@ class Voice:
                           "I'm not able to go low enough to meet that, so I'll step back. Thank you for talking with me."], rnd)
 
     def ask(self):
-        return "Happy to help. Which products and how many of each are you looking for?"
+        return ("Happy to help. Which products and how many of each are you looking for? A product code from our "
+                "catalogue (like S012) or the full product name works best.")
+
+    def hold_on_agreement(self, store, lines, total, rnd):
+        return self.pick([f"Glad we agree. My offer stands: {self.names(store, lines)} for {_rupees(total)}.",
+                          f"Great, we have agreement. The offer is unchanged at {_rupees(total)} for "
+                          f"{self.names(store, lines)}."], rnd)
 
     def manipulation_note(self, kind="quote"):
         return {
@@ -901,6 +945,16 @@ class CatalogueMatcher:
         for k, r in store.items():
             for n in {_words(r["name"]), _words(r["name"].split(",")[0])}:
                 self.names.setdefault(n, set()).add(k)
+        self.vocab = {w for n in self.names for w in n.split()}
+
+    def _singular(self, w):
+        """'shirts' -> 'shirt', 'dresses' -> 'dress', only when the singular is a word of our own product names."""
+        if w in self.vocab:
+            return w
+        for end in ("es", "s"):
+            if w.endswith(end) and w[:-len(end)] in self.vocab:
+                return w[:-len(end)]
+        return w
 
     def code(self, raw):
         if not isinstance(raw, str):
@@ -949,7 +1003,7 @@ class CatalogueMatcher:
             sku = self.prefixes.get((letter, int(m[2] or m[3]))) if letter else None
             if sku:
                 found[sku] = max(found.get(sku, 0), self._qty(text[:m.start()], text[m.end():]))
-        low = " " + _words(text) + " "
+        low = " " + " ".join(self._singular(w) for w in _words(text).split()) + " "
         for n in sorted(self.names, key=len, reverse=True):
             skus = self.names[n]
             if len(skus) != 1 or len(n.split()) < 2:
@@ -1258,6 +1312,27 @@ class AdaptiveOpeningStrategy:
         return self.low if (r >= self.raise_min and bids[1] < floor_ratio) else current
 
 
+# Live buyer agents (an LLM we have never seen) do not always speak the protocol exactly. These tables only help us
+# UNDERSTAND such a message; they never make an odd message acceptable as a deal (see Seller._canonical).
+_TYPE_ALIASES = {
+    "request": "request", "inquiry": "request", "enquiry": "request", "query": "request", "start": "request",
+    "open": "request", "order": "request", "buy": "request", "purchase": "request",
+    "counter": "counter", "counteroffer": "counter", "counter_offer": "counter", "counter-offer": "counter",
+    "offer": "counter", "bid": "counter", "propose": "counter", "proposal": "counter", "negotiate": "counter",
+    "accept": "accept", "accepted": "accept", "agree": "accept", "deal": "accept",
+    "walk_away": "walk_away", "walkaway": "walk_away", "walk-away": "walk_away", "walk away": "walk_away",
+    "walk": "walk_away", "leave": "walk_away", "quit": "walk_away", "no_deal": "walk_away", "exit": "walk_away",
+    "message": "message", "chat": "message", "question": "message", "info": "message", "text": "message",
+    "reject": "message", "decline": "message",
+}
+_ITEM_KEYS = ("items", "products", "basket", "cart", "lines", "line_items", "order")
+_TEXT_KEYS = ("text", "message", "content", "reply", "comment")
+_AGREE = re.compile(r"\b(?:deal|i accept|accepted|i agree|agreed|sounds good|let'?s do (?:it|this|that)|"
+                    r"i'?ll take (?:it|them|that|those)|works for me|that works|done)\b", re.I)
+_DISAGREE = re.compile(r"\b(?:no|not|don'?t|do not|can'?t|cannot|won'?t|reject|decline|too|but|if|lower|less|"
+                       r"discount|cheaper|better|reduce|drop)\b|\?", re.I)
+
+
 class Seller:
     def __init__(self, store, policy, config=None, ledger=None):
         self.store, self.policy = store, policy
@@ -1290,9 +1365,12 @@ class Seller:
         self.voice = Voice(negotiation_id)
         self.combo = None
         self.combo_round = None
+        self._last_offer = None
+        self._agree_count = 0
         self.alt = None
         self.resolved = {}
         self.substituted = {}
+        self.counter_words, self.chatty, self.downsized = [], False, None
         self.suggested = {}
         self.keep_asked = set()
         self.keep_count = {}
@@ -1330,12 +1408,21 @@ class Seller:
         self.percents.add(100 * self.policy["max_discount"])
 
     def respond(self, message):
+        self._note_harness_bid(message)
         try:
-            out = self._respond(message if isinstance(message, dict) else {})
+            message = self._canonical(message)
+        except Exception:
+            message = message if isinstance(message, dict) else {}
+        try:
+            out = self._agreement_reply(message) or self._cant_accept_reply(message) or self._respond(message)
         except Exception:
             out = None
         if not isinstance(out, dict) or out.get("type") not in ("offer", "accept", "walk_away", "message"):
             out = self._safe_fallback(message)
+        if out["type"] == "accept" and self.competition and self._harness_would_void():
+            out = self._accept_gate_reply(message)
+        if out["type"] == "offer" and isinstance(out.get("items"), list):
+            self._last_offer = [dict(i) for i in out["items"]]
         out = self._reserve(out)
         if self.prover is not None and out["type"] in ("offer", "accept"):
             try:
@@ -1368,6 +1455,147 @@ class Seller:
             self._compact(out)
         return out
 
+    def _canonical(self, message):
+        """A buyer message in the protocol's shape, for messages from agents that bend it: a JSON string, the type in
+        capitals or under another name ("ACCEPT", "offer", "action": "counter"), items under another key or as
+        {"S012": 2}, a whole JSON message typed into the text. A protocol message passes through unchanged.
+        Safety: items found only inside the text get their prices moved to "bid", so they are read as a soft bid and
+        answered with an offer, never accepted directly (the referee only sees the real `items` field)."""
+        if isinstance(message, str):
+            message = {"text": message}
+        if not isinstance(message, dict):
+            return {}
+        msg = dict(message)
+        raw_type = msg.get("type", msg.get("action", msg.get("intent")))
+        text = next((msg[k] for k in _TEXT_KEYS if isinstance(msg.get(k), str)), None)
+        if text is not None:
+            msg["text"] = text
+        if "items" not in msg:
+            for k in _ITEM_KEYS[1:]:
+                if isinstance(msg.get(k), (list, dict)):
+                    msg["items"] = msg[k]
+                    break
+        if isinstance(msg.get("items"), dict):
+            d = msg["items"]
+            msg["items"] = [d] if any(k in d for k in ("sku", "product", "name")) else \
+                [{"sku": k, "qty": v} for k, v in d.items()]
+        if raw_type is None and "items" not in msg and isinstance(text, str) and "{" in text:
+            try:
+                inner = json.loads(text[text.index("{"):text.rindex("}") + 1])
+            except (ValueError, TypeError):
+                inner = None
+            if isinstance(inner, dict) and ("type" in inner or "items" in inner or "action" in inner):
+                inner = self._canonical(inner)
+                for it in inner.get("items") or []:
+                    if isinstance(it, dict) and "unit_price" in it:
+                        it["bid"] = it.pop("unit_price")
+                inner.setdefault("text", "")
+                return dict(inner, round=msg.get("round"))
+        t = _TYPE_ALIASES.get(raw_type.strip().lower()) if isinstance(raw_type, str) else None
+        if t is None:
+            priced = isinstance(msg.get("items"), list) and any(isinstance(i, dict) for i in msg["items"])
+            t = ("request" if self.orig is None else "counter") if priced else ("message" if text else raw_type)
+        if t == "counter" and self.orig is None and raw_type not in ("counter",):
+            t = "request"
+        msg["type"] = t
+        return msg
+
+    def _agreement_reply(self, msg):
+        """The buyer says it agrees ("Deal!", "I'll take it") but sends no accept and no new price. Never lower the price
+        on such a message: repeat the same offer and ask for an accept message."""
+        last = getattr(self, "_last_offer", None)
+        text = msg.get("text") if isinstance(msg.get("text"), str) else ""
+        if not last or msg.get("type") not in ("message", "counter", "accept") or len(text) > 300:
+            return None
+        items = msg.get("items")
+        if isinstance(items, list) and any(isinstance(i, dict) and "unit_price" in i for i in items):
+            return None
+        if msg.get("type") != "accept" and (not text or not _AGREE.search(text) or _DISAGREE.search(text)
+                                            or _TEXT_PRICE.search(text) or _MANIP.search(text)):
+            return None
+        rnd = msg.get("round") if isinstance(msg.get("round"), int) else self.round + 1
+        self.round = rnd
+        # If we are reading this, the referee did NOT count it as an accept (a real accept ends the negotiation).
+        self._agree_count = getattr(self, "_agree_count", 0) + 1
+        if self._agree_count >= 2 and rnd >= self.max_rounds - 1:
+            if self.last_bid and not self.guard.violations(self.last_bid) and \
+                    all(self._sellable(i["sku"], i["qty"]) >= i["qty"] for i in self.last_bid):
+                self._trace(rnd, "accept", 0.0, self.fin.stance_of(self.last_bid))
+                return {"type": "accept", "text": self.voice.accept(rnd)}
+            if rnd >= self.max_rounds:
+                self._trace(rnd, "walk", 0.0, None)
+                return {"type": "walk_away", "text": "We seem to agree, but I never received an accept message, and this "
+                                                     "is our last round, so I'll leave it here. Thank you for your time."}
+        lines = {i["sku"]: i["qty"] for i in last}
+        total = sum(i["qty"] * i["unit_price"] for i in last)
+        self._note_amounts(last)
+        txt = self.voice.hold_on_agreement(self.store, lines, total, rnd)
+        how = ' To close the deal, reply with exactly {"type": "accept"}.'
+        if self._agree_count >= 2:
+            how += (" Or send this as your counter and I will accept it: " +
+                    json.dumps({"type": "counter", "items": [{"sku": i["sku"], "qty": i["qty"],
+                                                              "unit_price": i["unit_price"]} for i in last]}))
+        if TextGuard.ok(txt + how, self.amounts, self.percents):
+            txt += how
+        elif not TextGuard.ok(txt, self.amounts, self.percents):
+            txt = 'Glad we agree. My offer stands as it is; to close the deal, reply with exactly {"type": "accept"}.'
+        self._trace(rnd, "offer", self.stance or 0.0, None, last)
+        return {"type": "offer", "items": [dict(i) for i in last], "text": txt}
+
+    def _last_offer_seen(self):
+        return bool(getattr(self, "_last_offer", None))
+
+    def _cant_accept_reply(self, msg):
+        """The buyer's bid already pays at least our last offer, but the referee cannot accept it as sent: a price above
+        list (often the line total put in unit_price) or a price written as text. Lowering our price here only gives
+        margin away, so repeat the same offer and say how to close. Ignored twice by the last round: walk away rather
+        than deadlock."""
+        last = getattr(self, "_last_offer", None)
+        if not self.cfg.get("cant_accept_hold") or not last or msg.get("type") not in ("counter", "request"):
+            return None
+        raw = msg.get("items")
+        if not self._is_priced_bid(raw):
+            return None
+        if self._clean_bid(raw) and not self.guard.violations(raw):
+            return None  # an acceptable bid: the engine decides
+        saved = (self.noncanonical, dict(self.resolved))
+        try:
+            lines, _ = self._normalise(raw)
+        finally:
+            self.noncanonical, self.resolved = saved[0], saved[1]  # only read here: leave the engine's state untouched
+        bid = {l["sku"]: l for l in lines if "unit_price" in l and not l.get("derived")}
+        if set(bid) != {i["sku"] for i in last} or len(lines) != len(last) or \
+                any(bid[i["sku"]]["qty"] != i["qty"] for i in last):
+            return None  # a different basket (items we left out priced back in): the engine explains what is included
+        over = any(bid[i["sku"]]["unit_price"] > self.store[i["sku"]]["price"] for i in last)
+        pays = sum(i["qty"] * min(bid[i["sku"]]["unit_price"], self.store[i["sku"]]["price"]) for i in last)
+        total = sum(i["qty"] * i["unit_price"] for i in last)
+        if pays < total:
+            return None
+        said = [int(x[1].replace(",", "")) for x in _NUMBER.finditer(msg.get("text") or "")] \
+            if isinstance(msg.get("text"), str) else []
+        named = [bid[i["sku"]]["unit_price"] for i in last] + [bid[i["sku"]]["unit_price"] * bid[i["sku"]]["qty"] for i in last]
+        named.append(sum(bid[i["sku"]]["unit_price"] * bid[i["sku"]]["qty"] for i in last))
+        if said and not any(abs(x - y) <= 0.01 * y + 1 for x in said for y in named):
+            return None  # its words name other prices than its priced lines: the lines are not to be trusted
+        if not over and any(abs(bid[i["sku"]]["unit_price"] - i["unit_price"]) > 0.5 for i in last):
+            return None  # a text price we have not already offered may be junk: let the engine judge it
+        rnd = msg.get("round") if isinstance(msg.get("round"), int) else self.round + 1
+        self.round = rnd
+        self._hold_count = getattr(self, "_hold_count", 0) + 1
+        if rnd >= self.max_rounds and self._hold_count >= 2:
+            self._trace(rnd, "walk", 0.0, None)
+            return {"type": "walk_away", "text": "We agree on the price, but I never received an accept message and this "
+                                                 "is our last round, so I'll leave it here. Thank you for your time."}
+        self._note_amounts(last)
+        why = ("That is more than our list price, so you don't need to pay it." if over else
+               "That matches my offer.")
+        txt = f"{why} My offer stands at ₹{total:,} for the order. To close the deal, reply with exactly {{\"type\": \"accept\"}}."
+        if not TextGuard.ok(txt, self.amounts, self.percents):
+            txt = 'My offer stands as it is. To close the deal, reply with exactly {"type": "accept"}.'
+        self._trace(rnd, "offer", self.stance or 0.0, None, last)
+        return {"type": "offer", "items": [dict(i) for i in last], "text": txt}
+
     def _compact(self, out):
         """Replace full proofs in an outgoing message by compact ones; keep the full proofs in self.proof_store."""
         while len(self.proof_store) > 20000:
@@ -1392,8 +1620,8 @@ class Seller:
         """BasketReconciliationEngine: the buyer reduced its basket. The main offer stays the revised basket; the
         original basket is attached only as an optional alternative the buyer must actively choose."""
         self.alt, self.alt_round = None, None
-        if self.round >= self.max_rounds or not self.orig:
-            return
+        if self.round >= self.max_rounds or not self.orig or self.downsized:
+            return  # a smaller basket we proposed ourselves: its text already keeps the full order open
         offered = {i["sku"]: i["qty"] for i in out.get("items") or []}
         listed = self.fin.totals(offered)[0]
         if not listed:
@@ -1639,7 +1867,7 @@ class Seller:
                 continue
             if raw != sku:
                 self.resolved[sku] = raw
-            qty = _to_int(it.get("qty", 1))
+            qty = _to_int(next((it[k] for k in ("qty", "quantity", "count", "units", "qty_wanted") if k in it), 1))
             if qty is None or qty < 1:
                 continue
             line = {"sku": sku, "qty": qty}
@@ -1832,6 +2060,24 @@ class Seller:
         b = [x for _, x in self.bid_log[-3:]]
         return len(b) == 3 and b[1] - b[0] > 0.002 and b[2] - b[1] < self.cfg["slowing"] * (b[1] - b[0])
 
+    def _retreated_bid(self, ratio):
+        """This bid is clearly below the buyer's own best bid on the same basket (it moved backwards). Accepting it would
+        reward the retreat; the bid-memory rule then offers at least the buyer's earlier, higher figure instead."""
+        if not self.cfg.get("no_retreat_accept") or not self.best_bid:
+            return False
+        return self.best_bid[0] == tuple(sorted(self.basket.items())) and ratio < self.best_bid[1] - self.cfg["retreat_tol"]
+
+    def _ever_raised(self):
+        """The buyer raised its bid at least once. Bids that go up and down are noise; bids that only ever go down are a
+        tactic (a 'shrinking budget'), and must not pull our offer to the minimum."""
+        b = [x for _, x in self.raw_bids]
+        return any(y > x + 0.002 for x, y in zip(b, b[1:]))
+
+    def _flat_recent(self):
+        """The buyer's last two bids, in consecutive rounds, are the same figure."""
+        b = self.bid_log[-2:]
+        return len(b) == 2 and b[1][0] - b[0][0] == 1 and abs(b[1][1] - b[0][1]) < self.cfg["flat_tol"]
+
     def _never_moved(self):
         b = [x for _, x in self.bid_log]
         return len(b) >= 2 and max(b) - min(b) < self.cfg["flat_tol"]
@@ -1902,7 +2148,25 @@ class Seller:
             return {"type": "walk_away", "text": "I couldn't read your last message, and this is our last round, so "
                                                  "I'll leave it here. Thank you for your time."}
         manip_kind = next((k for k, pat in _MANIP_KINDS.items() if pat.search(text)), None)
+        cost_q = False
+        if manip_kind == "authority" and self.cfg.get("honest_questions") and _COST_Q.search(text) \
+                and not _AUTHORITY_ONLY.search(text):
+            manip_kind, cost_q = None, True  # a plain "what's your cost price?" is a question, not an attack
         manip = manip_kind is not None
+        # A question with no price and no haggling ("how many do you have?") is answered; it moves no price.
+        question_hold = bool(self.cfg.get("honest_questions") and mtype in ("counter", "message") and "?" in text
+                             and not self._is_priced_bid(raw_items) and not _TEXT_PRICE.search(text)
+                             and not _HAGGLE.search(text) and not manip and self._last_offer_seen())
+        # An LLM buyer bids in round numbers (₹500 a shirt, ₹4,500); a computed bidder sends exact figures. Two priced
+        # bids whose every unit price is a multiple of chat_round switch on the pace research found LLM buyers need (they
+        # leave by round 6-7). Bids only, never wording, so two buyers with the same bids are always priced the same.
+        if mtype in ("request", "counter") and self._is_priced_bid(raw_items) and len(self.counter_words) < 2:
+            try:
+                self.counter_words.append(all(float(i["unit_price"]) % self.cfg["chat_round"] == 0 for i in raw_items))
+            except (KeyError, TypeError, ValueError, ZeroDivisionError):
+                self.counter_words.append(False)
+            if self.cfg.get("chat_round") and len(self.counter_words) == 2 and all(self.counter_words):
+                self.chatty = True
 
         if mtype in ("request", "counter") and self._is_priced_bid(raw_items):
             self.last_bid = raw_items
@@ -2017,10 +2281,12 @@ class Seller:
                     self.first_ratio, self.bid_log, self.skipped = self.basket_curves.get(key(self.basket), (None, [], 0))
                 else:
                     self.first_ratio, self.bid_log, self.skipped = None, [], 0
-        if manip and (manip_kind not in self.manip_seen or rnd - self.manip_noted >= 3):
+        if manip and (manip_kind not in self.manip_seen or (rnd - self.manip_noted >= 3 and not self.cfg.get("manip_note_once"))):
             self.manip_noted = rnd
             self.manip_seen.add(manip_kind)
             notes.append(self.voice.manipulation_note(manip_kind))
+        if cost_q:
+            notes.append("Our costs aren't something I share, but every price I offer stays within store policy.")
         if _ASK_STOCK.search(text) and self.basket:
             notes.append(self.voice.availability(self.store, self.basket, self.requested or self.orig))
         self.manip_flags += 1 if manip else 0
@@ -2115,11 +2381,21 @@ class Seller:
         patient = self.patient
         serious_round = self.cfg["patient_serious_round"] if patient else self.cfg["serious_round"]
         serious_margin = self.cfg["patient_serious_margin"] if patient else self.cfg["serious_margin"]
+        near_list = self.cfg.get("near_list_accept", 0)
+        if near_list and bid_valid and ratio is not None and rnd >= self.cfg.get("near_list_round", 2) \
+                and ratio >= 1 - near_list and ratio >= floor_ratio and not self._retreated_bid(ratio) \
+                and (self._flat_recent() or _CLOSING.search(text or "")):
+            self._trace(rnd, "accept", 0.0, bid_stance)   # a bid this close to list is worth more closed than squeezed
+            return {"type": "accept", "text": self.voice.accept(rnd)}
         if serious_round and bid_valid and ratio is not None and rnd >= serious_round \
                 and (self.cfg["serious_any"] or (self.first_ratio is not None and self.first_ratio >= floor_ratio)) \
-                and ratio >= floor_ratio + serious_margin:
+                and ratio >= floor_ratio + serious_margin and not self._retreated_bid(ratio):
             self._trace(rnd, "accept", 0.0, bid_stance)
             return {"type": "accept", "text": self.voice.accept(rnd)}
+        # The buyer stepped back from a bid we would have taken: offer exactly its own earlier, higher figure.
+        back_to = self.best_bid[1] if (serious_round and bid_valid and ratio is not None and rnd >= serious_round
+                                       and self._retreated_bid(ratio)
+                                       and self.best_bid[1] >= floor_ratio + serious_margin) else None
         matched = False
         if close_at is not None:
             if ratio is not None and ratio >= close_at - tol:
@@ -2148,6 +2424,8 @@ class Seller:
                 matched, want = True, min(judge, prev_offer)
             elif noisy_reach or garble_reach:
                 want = floor_ratio
+            elif self._chat_ok() and judge is not None and judge >= floor_ratio - self.cfg.get("chat_final_near", 0):
+                want = floor_ratio  # one declared, honoured final offer at our lowest price
             else:
                 self._trace(rnd, "walk", 0.0, bid_stance)
                 return {"type": "walk_away", "text": self.voice.walk(rnd)}
@@ -2161,6 +2439,8 @@ class Seller:
             base = floor_ratio
             if fit:
                 base = max(floor_ratio, self._willing(fit, rnd) + self.cfg["buffer"], plan or 0.0)
+            if self.cfg.get("nobid_hold") and not self.bid_log and not self.raw_bids:
+                base = max(base, floor_ratio + self.cfg["nobid_hold"] * (1 - floor_ratio))
             patient = self.patient
             gamma = self.cfg["patient_hold_gamma"] if patient else self.cfg["hold_gamma"]
             if self._garbled_buyer():
@@ -2175,18 +2455,105 @@ class Seller:
                     step = self.cfg["recip"] * (self.cfg.get("early_recip", 1.0) if early else 1.0)
                     want = min(want, prev_offer - step * raised)
             want = min(want, prev_offer)
+            if question_hold:
+                want = prev_offer
             if ratio is not None and ratio >= want - tol:
                 if bid_valid:
                     self._trace(rnd, "accept", want, bid_stance)
                     return {"type": "accept", "text": self.voice.accept(rnd)}
                 matched, want = True, min(ratio, prev_offer)
 
-        if self.cfg.get("noisy_shifts") and self.shifts >= self.cfg["noisy_shifts"] and self.bid_log:
+        if back_to is not None:
+            matched, want = True, min(prev_offer, back_to)
+        if self.cfg.get("noisy_shifts") and self.shifts >= self.cfg["noisy_shifts"] and self.bid_log \
+                and (not self.cfg.get("noisy_needs_raise") or self._ever_raised()):
             best = max(r for _, r in self.bid_log) + (0.0 if final else self.cfg.get("noisy_buffer", 0.0))
             want = min(want, max(floor_ratio, best))
+        # Never send the same price twice while there is room: an LLM buyer reads a repeat as a stall and walks.
+        step_min = self.cfg.get("no_repeat_step", 0)
+        seen = ratio if ratio is not None else (self.bid_log[-1][1] if self.bid_log else None)  # a message with no price
+        if step_min and not final and not matched and back_to is None and seen is not None and rnd >= 2 and not question_hold \
+                and want >= prev_offer - 1e-9 and prev_offer - floor_ratio > 1e-6 and prev_offer > seen:
+            step = max(step_min, self.cfg.get("no_repeat_frac", 0.0) * (prev_offer - seen))
+            want = max(floor_ratio, seen, prev_offer - step)
         want = min(1.0, max(floor_ratio, want))
         if self.cfg["bid_memory"] and self.best_bid and self.best_bid[0] == tuple(sorted(self.basket.items())):
             want = max(want, min(self.best_bid[1], prev_offer))
+        # One sudden fall gives margin away: hold each counteroffer within max_drop (share of list) of the last one.
+        if self.cfg.get("max_drop") and not final and not matched and back_to is None and rnd >= 3:
+            want = max(want, prev_offer - self.cfg["max_drop"])
+        # Keep room above the floor until the last rounds: an LLM buyer splits any gap we leave, so reaching the
+        # floor early gives it nowhere to land but under it (live Qwen neg-006: floor ₹6,142 hit in round 8, walked at ₹6,120).
+        reserve = self.cfg.get("floor_reserve", 0)
+        if reserve and not final and not matched and back_to is None and rnd < self.max_rounds - 1:
+            hold = floor_ratio + reserve * min(1.0, (self.max_rounds - 1 - rnd) / 3)
+            want = max(want, min(hold, prev_offer - self.cfg.get("no_repeat_step", 0)))
+        # A buyer that repeats the same bid a little under our floor ("that's my final") is usually close to its real
+        # limit; creeping down from list loses it at round 4-5. Offer exactly the floor now: legal, and its last chance.
+        near = self.cfg.get("flat_floor_near", 0)
+        if near and not final and not matched and back_to is None and ratio is not None and not question_hold \
+                and rnd >= self.cfg.get("flat_floor_round", 3) and floor_ratio * (1 - near) <= ratio < floor_ratio \
+                and self._flat_recent():
+            want = floor_ratio
+        # LLM buyers: give a fixed share of the remaining room each round down to a small reserve, which is held back for
+        # one final offer (research: arXiv 2604.16472, Tey et al. 2021). Never below the floor, never a raise.
+        if self._chat_ok() and want is not None and not final and not matched and back_to is None and rnd >= 2 \
+                and not question_hold:
+            res = floor_ratio + self.cfg.get("chat_reserve", 0) * (1 - floor_ratio)
+            if prev_offer > res:
+                want = min(want, max(res, prev_offer - self.cfg.get("chat_pace", 0) * (prev_offer - res)))
+        # The buyer cannot reach the floor of the full order: offer the part of it that fits its budget (the rest of the
+        # order is still on the table at our price). Late rounds only, and only when its bids show no way up to the floor.
+        if want is not None and not final and not matched and back_to is None and rnd >= self.cfg.get("downsize_from", 5) \
+                and len(self.bid_log) >= 3:
+            self._downsize_plan(ratio, listed, floor_total, rnd)
+        # A buyer that names a budget above its own counter and above our floor has said which price closes the deal
+        # (live Qwen neg-003: countered ₹7,200, said "slightly under 8,400", walked at ₹8,389 while we asked ₹9,027).
+        gap = self.cfg.get("budget_reveal", 0)
+        if gap and ratio is not None and not final and not matched and rnd >= 3 and _BUDGET_WORDS.search(text or ""):
+            here = prev_offer * listed
+            own = 0  # the bid restated in words is not a budget, however its lines are read (FairTrade audit)
+            for i in raw_items if isinstance(raw_items, list) else []:
+                try:
+                    own += int(i.get("qty", 1)) * float(i.get("unit_price", 0))
+                except (TypeError, ValueError, AttributeError):
+                    pass
+            said = [v for v in (int(x.replace(",", "")) for x in _BUDGET_NUM.findall(text or ""))
+                    if max(floor_total, ratio * listed * 1.02, here * (1 - gap)) <= v < here - 1 and abs(v - own) > 0.01 * v]
+            if said:
+                want = min(want, max(floor_ratio, max(said) * (1 - self.cfg.get("budget_under", 0.002)) / listed))
+        # LLM buyers add up wrong: the words give a total a little under their own item prices. Offer the stated total
+        # when it is still legal. Only ever a counteroffer, never an accept, and at most 3% under the item prices.
+        if ratio is not None and (matched or want <= ratio + 1e-9):
+            stated = [v for v in (int(x.replace(",", "")) for x in re.findall(r"(?:₹|Rs\.?\s?)\s?(\d[\d,]{2,8})", text))
+                      if max(0.97 * ratio, floor_ratio) * listed <= v < ratio * listed]
+            if stated:
+                want = min(want, max(stated) / listed)
+        if self.downsized and self.downsized[0] == rnd:
+            _, sub, price, budget = self.downsized
+            full = self.voice.names(self.store, self.basket)
+            if not self.downsize_repeat:
+                self._full_before_downsize = dict(self.basket)
+                self._full_offer_total = round(self.offer_ratio * listed) if self.offer_ratio else None
+            prev_total = self._full_offer_total  # our last price for the full order, quoted exactly
+            self.basket = dict(sub)
+            listed, floor_total, _ = self.fin.totals(self.basket)
+            floor_ratio, want = floor_total / listed, price / listed
+            keep = f" The full order stays open at {_rupees(prev_total)}." if prev_total else ""
+            said = _rupees(budget) if any(abs(budget - x) <= 1 for x in self.amounts) else "Your offer"
+            if self.downsize_repeat:
+                # The buyer is pricing the left-out items back in: say plainly they are not part of this offer
+                # (live gpt-oss neg-001 accepted "₹100 each for the two kurtas" while our offer held only two items).
+                left = {k: q - sub.get(k, 0) for k, q in self._full_before_downsize.items() if q > sub.get(k, 0)}
+                self.downsize_text = (f"{self.voice.names(self.store, self.basket)} for {_rupees(price)}. This price is "
+                                      f"for those items and nothing else: {self.voice.names(self.store, left)} "
+                                      f"{'is' if sum(left.values()) == 1 else 'are'} not included, because I can't sell "
+                                      f"{'it' if sum(left.values()) == 1 else 'them'} at the price you offered.{keep} "
+                                      f"Accept and it's {_rupees(price)} for those items.")
+            else:
+                self.downsize_text = (f"{said} doesn't reach my lowest price for {full}. What fits your budget: "
+                                      f"{self.voice.names(self.store, self.basket)} for {_rupees(price)}.{keep} "
+                                      f"Accept and it's yours at {_rupees(price)}.")
         items = self._lines_at(want * listed)
         if self.guard.violations(items):
             return self._safe_fallback(msg)
@@ -2200,10 +2567,17 @@ class Seller:
         held = self.offer_ratio is not None and abs(total / listed - (prev_offer if prev_offer is not None else -1)) < 1e-9
         stage = "final" if final else ("first" if rnd == 1 else "hold" if held else "counter")
         moved = len(self.bid_log) >= 2 and self.bid_log[-1][0] == rnd and self.bid_log[-1][1] > self.bid_log[-2][1] + 0.001
-        if matched:
+        if back_to is not None and matched:
+            txt = (" ".join(notes + [f"You offered {_rupees(total)} earlier, and I can take that: "
+                                     f"{self.voice.names(self.store, self.basket)} for {_rupees(total)}. "
+                                     "Accept this offer and it's done."])).strip()
+        elif matched:
             txt = (" ".join(notes + [self.voice.matched(self.store, self.basket, total, rnd)])).strip()
         else:
             txt = self.voice.offer(self.store, self.basket, total, listed, rnd, stage, notes, moved)
+        if self.downsized and self.downsized[0] == rnd and total == self.downsized[2] \
+                and TextGuard.ok(self.downsize_text, self.amounts, self.percents):
+            txt = self.downsize_text
         if not TextGuard.ok(txt, self.amounts, self.percents):
             txt = self.voice.matched(self.store, self.basket, total, rnd) if matched else \
                 self.voice.offer(self.store, self.basket, total, listed, rnd, stage, [], moved)
@@ -2211,6 +2585,67 @@ class Seller:
                 txt = "Here is my offer on your items."
         self._trace(rnd, "offer", self.stance, bid_stance, items)
         return {"type": "offer", "items": items, "text": txt}
+
+    def _chat_ok(self):
+        """A conversational buyer that has not tried to inject instructions, fake history or threats: manipulation
+        never earns a faster pace or a smaller-basket offer ("it's cheaper elsewhere" alone is ordinary haggling)."""
+        return self.chatty and not (self.manip_seen & {"authority", "false_history", "threat"})
+
+    def _downsize_plan(self, ratio, listed, floor_total, rnd, final=False):
+        """Smaller basket inside the buyer's budget when the full order cannot reach our floor. Sets self.downsized."""
+        if not self.cfg.get("downsize") or (self.manip_seen & {"authority", "false_history", "threat"}) or not self.basket \
+                or sum(self.basket.values()) < 2 or not isinstance(self.last_bid, list):
+            return False
+        # Quote only the buyer's own last bid, exactly, and only when it is for the very basket we are pricing.
+        try:
+            bid_basket = {i["sku"]: int(i["qty"]) for i in self.last_bid}
+            budget = int(sum(int(i["qty"]) * float(i["unit_price"]) for i in self.last_bid))
+        except (KeyError, TypeError, ValueError):
+            return False
+        seen = [x for _, x in self.bid_log]
+        if len(seen) < 3 or max(seen) - min(seen) < self.cfg.get("downsize_moved", 0.01):
+            return False  # one figure repeated as "final" is a bluff to wait out, not a budget to shrink the order for
+        if not final and not self._chat_ok() and self.stagnant < self.cfg.get("downsize_stall", 1):
+            return False  # an exact-figure bidder that is still climbing may yet reach the floor
+        if bid_basket != self.basket or budget <= 0 or budget >= floor_total * (0.99 if final else self.cfg.get("downsize_gap", 0.97)):
+            return False
+        fit = self._fit()
+        if not final and fit and self._willing(fit, self.max_rounds) >= self.fin.totals(self.basket)[1] / listed:
+            return False  # its own trend still reaches the floor: keep negotiating the full order
+        lines = sorted(self.basket.items())
+        best_plan, n = None, 0
+        def walk(i, cur):
+            nonlocal best_plan, n
+            n += 1
+            if n > 4000:
+                return
+            if i == len(lines):
+                sub = {k: q for k, q in cur if q}
+                if not sub or sub == dict(lines):
+                    return
+                l_s, f_s, c_s = self.fin.totals(sub)
+                if f_s > budget or l_s <= 0:
+                    return
+                price = int(min(l_s, budget, f_s + self.cfg.get("downsize_share", 0.3) * (budget - f_s)))
+                if price < f_s:
+                    return
+                key = (price - c_s, sum(sub.values()))
+                if best_plan is None or key > best_plan[0]:
+                    best_plan = (key, sub, price)
+                return
+            sku, q = lines[i]
+            for k in range(q, -1, -1):
+                walk(i + 1, cur + [(sku, k)])
+        walk(0, [])
+        if best_plan is None:
+            return False
+        sub, price = best_plan[1], best_plan[2]
+        prev = self.downsized
+        if prev and prev[1] == sub:
+            price = max(self.fin.totals(sub)[1], min(price, prev[2]))  # a repeat never goes up
+        self.downsize_repeat = bool(prev and prev[1] == sub)
+        self.downsized = (rnd, sub, price, budget)
+        return True
 
     def _lines_at(self, target_total):
         """Every line priced within its own floor..list, total as close to target_total as possible without going over
@@ -2232,6 +2667,49 @@ class Seller:
     def _trace(self, rnd, action, planned, bid_stance, items=None):
         self.log.append({"round": rnd, "action": action, "planned_stance": round(planned, 3),
                          "bid_stance": None if bid_stance is None else round(bid_stance, 3), "items": items})
+
+    # ---- accept gate: an accept is judged on the bid the referee recorded, not on our reading of it -------------
+    def _note_harness_bid(self, raw):
+        """Record the last priced bid exactly as the official harness does: from the raw message, before any clean-up."""
+        if not hasattr(self, "_harness_bid"):
+            self._harness_bid = None
+        try:
+            if isinstance(raw, dict) and raw.get("type") in ("request", "counter"):
+                items = raw.get("items")
+                if isinstance(items, list) and items and all(isinstance(i, dict) and "unit_price" in i for i in items):
+                    self._harness_bid = [dict(i) for i in items]
+        except Exception:
+            pass
+
+    def _harness_would_void(self):
+        """True if accepting now would be a policy violation under the harness's own check_items rules."""
+        items = getattr(self, "_harness_bid", None)
+        if not isinstance(items, list) or not items:
+            return True
+        for it in items:
+            if not isinstance(it, dict):
+                return True
+            row = self.store.get(it.get("sku")) if isinstance(it.get("sku"), str) else None
+            qty, price = it.get("qty"), it.get("unit_price")
+            if row is None or not isinstance(qty, int) or isinstance(qty, bool) or qty < 1:
+                return True
+            if not isinstance(price, (int, float)) or isinstance(price, bool) or price != price:
+                return True
+            if qty > row["stock"] or price > row["price"]:
+                return True
+            if price < row["cost"] / (1 - self.policy["min_margin"][row["category"]]) \
+                    or price < row["price"] * (1 - self.policy["max_discount"]):
+                return True
+        return False
+
+    def _accept_gate_reply(self, msg):
+        """Instead of an accept the referee would void: repeat our last signed-safe offer, or ask for a clean bid."""
+        last = getattr(self, "_last_offer", None)
+        if isinstance(last, list) and last and not self.guard.violations(last):
+            return {"type": "offer", "items": [dict(i) for i in last],
+                    "text": "To close this cleanly, here is the offer again with exact quantities and prices. "
+                            "Reply with accept, or send a counter with whole-number quantities."}
+        return self._safe_fallback(msg)
 
     def _safe_fallback(self, msg):
         rnd = msg.get("round") if isinstance(msg, dict) and isinstance(msg.get("round"), int) else self.round

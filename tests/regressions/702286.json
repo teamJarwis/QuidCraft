@@ -1,0 +1,1 @@
+{"seed": 702286, "failures": ["round 3: accepted an unsafe bid: [{'kind': 'policy:malformed', 'detail': 'offer has no items'}]"]}

@@ -1,6 +1,6 @@
 """Replay a recorded live LLM-buyer run against the CURRENT seller.
 
-    python research/replay_live.py [reports/live_groq_run1/transcripts.jsonl]  -> reports/live_groq_run1/replay.md
+    python research/replay_live.py [reports/live/transcripts.jsonl]  -> reports/live/replay.md
 
 Each recorded buyer's own messages are fed, in order, to the current my_seller.py until it accepts or walks, or the
 buyer walked. This is an estimate: a live buyer might have answered the new seller's offers differently. Values use
@@ -27,13 +27,18 @@ def value(deal, first_request):
 
 
 def replay(transcript, nid):
-    seller = M.Seller(ST, PO)
+    seller = M.Seller(ST, PO, {"profile": "competition"})
     seller.start(nid)
+    last_offer = None
     for m in [x for x in transcript if x["from"] == "buyer"]:
         msg = {k: v for k, v in m.items() if k != "from"}
+        if msg["type"] == "accept" and last_offer:   # as the harness does: the buyer takes our last offer
+            return last_offer, f"buyer takes our offer ₹{sum(i['qty'] * i['unit_price'] for i in last_offer):,} (round {msg['round']})"
         if msg["type"] in ("walk_away", "accept"):
             return None, f"buyer {msg['type'].replace('_', ' ')} (round {msg['round']})"
         resp = seller.respond(json.loads(json.dumps(msg)))
+        if resp["type"] == "offer":
+            last_offer = resp.get("items")
         if resp["type"] == "accept":
             return msg["items"], f"accepts ₹{sum(i['qty'] * i['unit_price'] for i in msg['items']):,} (round {msg['round']})"
         if resp["type"] == "walk_away":
@@ -79,4 +84,4 @@ def main(path):
 
 if __name__ == "__main__":
     import live_runs
-    main(sys.argv[1] if len(sys.argv) > 1 else str(live_runs.find("live_groq_run1") / "transcripts.jsonl"))
+    main(sys.argv[1] if len(sys.argv) > 1 else str(_ROOT / "reports" / "live" / "transcripts.jsonl"))

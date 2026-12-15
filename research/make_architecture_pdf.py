@@ -76,6 +76,8 @@ html = markdown.markdown(md_text, extensions=["tables"]) if FULL else mini_markd
 html = html.replace('src="architecture.svg"', f'src="{(DOCS / "architecture.svg").as_uri()}"')
 if not FULL:
     CSS += "\n@page{size:A4;margin:11mm}\nbody{font-size:10pt;line-height:1.33}\nimg{max-height:150px}"
+    if sys.platform == "darwin":  # WebKit sets type a little larger than Chrome
+        CSS += "\nbody{font-size:9.6pt;line-height:1.3}\ntable{font-size:9pt}"
 page = DOCS / "_architecture_note.html"
 page.write_text(f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{html}</body></html>", encoding="utf-8")
 out = DOCS / "architecture_note.pdf"
@@ -93,14 +95,22 @@ try:
                       r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
                       r"C:\Program Files\Google\Chrome\Application\chrome.exe")
         browser = next((c for c in candidates if c and Path(c).exists()), None)
-        if not browser:
+        mac_pages = None
+        if not browser and sys.platform == "darwin" and shutil.which("swift"):  # macOS: its own WebKit, nothing to install
+            r = subprocess.run(["swift", str(ROOT / "research" / "macos_print_pdf.swift"), str(page), str(out)],
+                               capture_output=True, text=True, timeout=300)
+            mac_pages = int((r.stdout.strip().splitlines() or ["0"])[-1])
+        elif not browser:
             sys.exit("no markdown/playwright and no Edge or Chrome found")
-        subprocess.run([browser, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
+        if browser:
+          subprocess.run([browser, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
                         f"--print-to-pdf={out}", page.as_uri()], check=True, capture_output=True, timeout=120)
 finally:
     page.unlink(missing_ok=True)
 if FULL:
     n = len(PdfReader(str(out)).pages)
+elif mac_pages is not None:
+    n = mac_pages
 else:
     import fitz
     n = fitz.open(str(out)).page_count

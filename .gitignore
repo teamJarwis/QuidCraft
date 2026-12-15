@@ -7,3 +7,10 @@ reports/**/partial/
 .env
 data/errors.log*
 data/outbox/
+# runtime state of the live desk (recreated on start)
+data/inventory.db*
+data/conversations/
+# interrupted live runs and local launchers' status
+reports/**/partial/
+reports/live_v2_status.txt
+.pytest_cache/

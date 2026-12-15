@@ -4,8 +4,8 @@
    "negotiations": 210,
    "deals": 162,
    "deadlocks": 0,
-   "profit": 228506,
-   "profit_per_1000": 1088124,
+   "profit": 228619,
+   "profit_per_1000": 1088662,
    "profit_per_deal": 1411
   },
   "baseline": {
@@ -16,17 +16,17 @@
    "profit_per_1000": 984471,
    "profit_per_deal": 1300
   },
-  "extra_profit_per_1000": 103653,
-  "extra_profit_pct": 10.5
+  "extra_profit_per_1000": 104191,
+  "extra_profit_pct": 10.6
  },
  "seeds_0_19": {
   "quidcraft": {
    "negotiations": 4200,
    "deals": 3083,
    "deadlocks": 2,
-   "profit": 4683846,
-   "profit_per_1000": 1115201,
-   "profit_per_deal": 1519
+   "profit": 4694089,
+   "profit_per_1000": 1117640,
+   "profit_per_deal": 1523
   },
   "baseline": {
    "negotiations": 4200,
@@ -36,7 +36,7 @@
    "profit_per_1000": 997744,
    "profit_per_deal": 1378
   },
-  "extra_profit_per_1000": 117457,
-  "extra_profit_pct": 11.8
+  "extra_profit_per_1000": 119896,
+  "extra_profit_pct": 12.0
  }
 }

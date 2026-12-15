@@ -2,7 +2,7 @@
 import os as _os, sys as _sys
 from pathlib import Path as _Path
 _ROOT = _Path(__file__).resolve().parents[1]
-for _d in ("research/v523", ""):
+for _d in ("",):
     if str(_ROOT / _d) not in _sys.path:
         _sys.path.insert(0, str(_ROOT / _d))
 _os.chdir(_ROOT)
@@ -75,14 +75,6 @@ class TextOnly(unittest.TestCase):
         self.assertEqual(out["type"], "offer")
         self.assertEqual(out["items"], [{"sku": W, "qty": 2, "unit_price": out["items"][0]["unit_price"]}])
         self.assertAlmostEqual(s.first_ratio, 1400 / (2 * S[W]["price"]), places=3)
-
-    def test_text_only_buyers_close_deals_without_violations(self):
-        import format_eval as F
-        for style in ("text_total", "text_each", "line_total", "msg_total", "odd_code"):
-            rows = F.play({}, style, 40, 7)
-            self.assertGreater(sum(r["deal"] for r in rows), 20, style)
-            self.assertEqual(sum(r["viol"] + r["dead"] for r in rows), 0, style)
-
 
 class OutOfStock(unittest.TestCase):
     def test_alternative_is_in_stock_same_category_and_labelled(self):

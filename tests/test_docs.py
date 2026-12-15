@@ -38,7 +38,9 @@ class Docs(unittest.TestCase):
     def test_no_live_claim_without_a_run(self):
         if not any((_ROOT / "reports").glob("live_attack*/report.md")):
             self.assertNotRegex(ABSTRACT.lower(), r"live llm red team")
-        if not any((_ROOT / "reports").glob("live_*qwen*/report.md")):
+        if not any((_ROOT / "reports").glob("live*/transcripts.jsonl")):
+            self.assertIn("No live LLM-buyer run is recorded", ABSTRACT)   # no live claim without a recorded run
+        elif not any((_ROOT / "reports").glob("live_*qwen*/report.md")):
             self.assertIn("One model family so far", ABSTRACT)
 
     def test_rupee_figures_match_their_report(self):

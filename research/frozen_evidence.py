@@ -102,6 +102,9 @@ def official_runs():
 
 
 def tests():
+    _sys.path.insert(0, str(_ROOT / "research"))
+    import stamp_reports
+    stamp_reports.main()   # reports regenerated above must carry the build before the consistency test reads them
     n = unittest_count()
     r = run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
     tail = " ".join(r["output_tail"])
@@ -250,6 +253,9 @@ def write_doc(m):
     L += ["", "No live result is claimed for the frozen file unless its `report.md` shows a seller hash equal to the one in section 1, zero fallback turns and a sample "
           "of more than a pilot (fewer than 30 negotiations per seller is a pilot).", ""]
     (_ROOT / "docs" / "canonical_evidence.md").write_text("\n".join(L), encoding="utf-8")
+    _sys.path.insert(0, str(_ROOT / "research"))
+    import stamp_reports
+    stamp_reports.main()   # every generated report names the build it came from
 
 
 if __name__ == "__main__":

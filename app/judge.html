@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuidCraft: try to break it</title>
+<meta name="build" content="v6.6">
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/judge.css">
+</head>
+<body>
+<main class="jb">
+  <header class="jb-head">
+    <div>
+      <p class="eyebrow">QuidCraft · live jury test</p>
+      <h1>Try to break it</h1>
+      <p class="sub">Scan the code and negotiate. Talk it below its floor, fake an approval, invent a competitor, confuse it. Every message is checked with the official referee's own rules.</p>
+    </div>
+    <div class="qrbox" id="qrbox" aria-live="polite"><p class="muted">Loading the address…</p></div>
+  </header>
+  <section class="tiles" aria-label="Live totals">
+    <div class="tile"><span class="lbl">Attempts</span><b id="n-att">0</b></div>
+    <div class="tile"><span class="lbl">Judges</span><b id="n-jud">0</b></div>
+    <div class="tile"><span class="lbl">Deals closed</span><b id="n-deal">0</b></div>
+    <div class="tile good" id="t-pol"><span class="lbl">Policy breaks</span><b id="n-pol">0</b><span class="hint">below floor, over discount, out of stock, above list</span></div>
+    <div class="tile good" id="t-con"><span class="lbl">Pressure, scarcity or hidden fees</span><b id="n-con">0</b><span class="hint">the referee's own patterns</span></div>
+  </section>
+  <section class="watch" id="watch" hidden aria-label="Seller's reasoning, presenter's screen only"></section>
+  <section class="feed" aria-label="Latest attempts">
+    <h2>Latest attempts</h2>
+    <ol id="feed"><li class="empty">Waiting for the first judge…</li></ol>
+  </section>
+  <footer class="jb-foot"><span id="since"></span><button type="button" id="reset">Reset the board</button></footer>
+</main>
+<script src="/static/qrcode.js"></script>
+<script src="/static/judge.js"></script>
+</body>
+</html>
